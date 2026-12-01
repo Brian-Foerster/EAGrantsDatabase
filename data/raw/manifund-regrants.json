@@ -7234,5 +7234,41 @@
     "regrant_of": [
       "Manifund"
     ]
+  },
+  {
+    "id": "mf-01495",
+    "title": "American Food & Farm Alliance",
+    "recipient": "American Food & Farm Alliance",
+    "amount": 50000,
+    "currency": "USD",
+    "date": "2026-09-16",
+    "grantmaker": "Manifund",
+    "description": "Falcon Fund",
+    "category": "AW",
+    "focus_area": "Falcon Fund",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/american-food--farm-alliance",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01494",
+    "title": "PhD application fees for an AI safety researcher (NeurIPS 2026 oral)",
+    "recipient": "PhD application fees for an AI safety researcher (NeurIPS 2026 oral)",
+    "amount": 1000,
+    "currency": "USD",
+    "date": "2026-11-26",
+    "grantmaker": "Manifund",
+    "description": "Science & technology, Technical AI safety, AI safety fieldbuilding",
+    "category": "LTXR",
+    "focus_area": "Science & technology, Technical AI safety, AI safety fieldbuilding",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/phd-application-fees-for-an-ai-safety-researcher-neurips-2026-oral",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
   }
 ]

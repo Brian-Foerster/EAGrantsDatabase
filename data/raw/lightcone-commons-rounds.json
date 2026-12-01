@@ -17,7 +17,7 @@
     "SS",
     "ZM"
    ],
-   "scrapedAt": "2026-11-27T04:51:20.331Z",
+   "scrapedAt": "2026-12-01T21:19:26.258Z",
    "targets": [
     {
      "id": "a6d6aef0-cb19-4b62-80c4-d7db4917d175",
@@ -599,7 +599,7 @@
     },
     {
      "id": "b5bc6def-0a44-43d1-bea7-a9bd3699ca63",
-     "name": "SARI",
+     "name": "Science of Agency Research Institute",
      "type": "fiscally_sponsored_501c3",
      "amount": 100000,
      "evaluators": {
@@ -1075,7 +1075,7 @@
     },
     {
      "id": "233966d4-0345-47bd-b212-b94296418c0e",
-     "name": "Pause IA: Advocacy Lead",
+     "name": "Pause IA: general funding application",
      "type": "foreign_charity_no_equivalence",
      "amount": 9126,
      "evaluators": {

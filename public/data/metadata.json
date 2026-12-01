@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.1",
-  "totalGrants": 8496,
-  "totalAmount": 8337405737.341449,
+  "totalGrants": 8561,
+  "totalAmount": 8618933914.34145,
   "grantmakers": [
     "Coefficient Giving",
+    "GiveWell",
     "Lightcone Commons",
     "Founders Pledge",
-    "GiveWell",
     "Sentinel Bio",
     "OpenAI Foundation",
     "SFF",
@@ -37,11 +37,11 @@
     "CLR Fund"
   ],
   "categories": [
+    "AW",
     "Other",
+    "GH",
     "LTXR",
     "Meta",
-    "AW",
-    "GH",
     "Science"
   ],
   "subCategories": [
@@ -215,5 +215,5 @@
     "earliest": "2012-07-01",
     "latest": "2026-12-01"
   },
-  "lastUpdated": "2026-11-27T05:19:51.264Z"
+  "lastUpdated": "2026-12-01T21:24:57.848Z"
 }
