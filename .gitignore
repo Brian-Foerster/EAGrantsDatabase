@@ -52,6 +52,7 @@ index-old.tsx
 !/data/raw/bluedot-regrants.json
 !/data/raw/manifund-regrants.json
 !/data/raw/aistof-regrants.json
+!/data/raw/sunlight-regrants.json
 # ...and the Lightcone Commons round archive (the site only shows the current round).
 !/data/raw/lightcone-commons-rounds.json
 

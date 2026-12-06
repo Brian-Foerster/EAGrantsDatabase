@@ -272,8 +272,7 @@ Dual-licensed:
   "EA Grants Database (www.eagrantsdatabase.org)".
 
 Grant facts are compiled from the upstream sources credited in
-[DATA_SOURCES.md](DATA_SOURCES.md); each has its own terms. Records ingested
-from Manifund's [Trace](https://trace.manifund.org) are CC0 (public domain).
+[DATA_SOURCES.md](DATA_SOURCES.md); each has its own terms.
 Residual and regrant-apportioned figures are derived estimates produced by this
 project's methodology — attribute those to the EA Grants Database.
 
@@ -283,9 +282,8 @@ This project aggregates publicly available grants data from EA Funds, GiveWell,
 Coefficient Giving, the Survival and Flourishing Fund, Animal Charity
 Evaluators, Founders Pledge, FLI, Meta Charity Funders, the Navigation Fund,
 BlueDot Impact, Manifund, Sentinel Bio, the CLR Fund, the Cooperative AI
-Foundation, Macroscopic Ventures, AISTOF, Longview Philanthropy, Lightcone Commons, and Manifund's Trace
-(which supplied the ACX Grants, Audacious Project, and OpenAI Foundation
-records). See [DATA_SOURCES.md](DATA_SOURCES.md) for
+Foundation, Macroscopic Ventures, AISTOF, the Sunlight Fund, Longview Philanthropy, Lightcone
+Commons, Lightcone Foundation, ACX Grants, The Audacious Project and the OpenAI Foundation. See [DATA_SOURCES.md](DATA_SOURCES.md) for
 per-source detail, credit, and terms.
 
 Please respect each source's terms of service and rate limits.

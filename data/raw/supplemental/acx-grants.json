@@ -28,20 +28,6 @@
     "description": "Research introduction of new antibiotics"
   },
   {
-    "id": "acx-0004",
-    "title": "Help AIs create AI safety tools",
-    "recipient": "Jacob Arbeid",
-    "amount": 80000,
-    "currency": "USD",
-    "date": "2025-12-20",
-    "grantmaker": "ACX Grants",
-    "category": "LTXR",
-    "focus_area": "ACX Grants",
-    "fund": "ACX Grants",
-    "url": "https://manifund.org/projects/help-ais-create-ai-safety-tools",
-    "description": "Help AIs create AI safety tools"
-  },
-  {
     "id": "acx-0005",
     "title": "Building Effective Giving ecosystem in India",
     "recipient": "Chetan Kharbanda",
@@ -518,20 +504,6 @@
     "description": "Normie-friendly prediction market interfaces"
   },
   {
-    "id": "acx-0039",
-    "title": "Support early career journalists covering AI by providing training, funding, and placement",
-    "recipient": "Tarbell Center for AI Journalism",
-    "amount": 32000,
-    "currency": "USD",
-    "date": "2024-09-27",
-    "grantmaker": "ACX Grants",
-    "category": "LTXR",
-    "focus_area": "ACX Grants",
-    "fund": "ACX Grants",
-    "url": "https://manifund.org/projects/support-early-ca",
-    "description": "Support early career journalists covering AI by providing training, funding, and placements at major news outlets."
-  },
-  {
     "id": "acx-0040",
     "title": "Develop an app or website to help parents choose between IVF clinics",
     "recipient": "Samuel Celarek",
@@ -740,20 +712,6 @@
     "fund": "ACX Grants",
     "url": "https://manifund.org/projects/conduct-field-re",
     "description": "Conduct field research on informal lead-acid battery recycling supply chains in Nigeria"
-  },
-  {
-    "id": "acx-0055",
-    "title": "Regrant to charities working on developing country nutrition",
-    "recipient": "Joel Tan",
-    "amount": 100000,
-    "currency": "USD",
-    "date": "2024-02-13",
-    "grantmaker": "ACX Grants",
-    "category": "GH",
-    "focus_area": "ACX Grants",
-    "fund": "ACX Grants",
-    "url": "https://manifund.org/projects/regrant-to-chari",
-    "description": "Regrant to charities working on developing country nutrition"
   },
   {
     "id": "acx-0056",

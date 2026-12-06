@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
-  "totalGrants": 8561,
-  "totalAmount": 8618933914.34145,
+  "totalGrants": 8385,
+  "totalAmount": 8645911914.34142,
   "grantmakers": [
     "Coefficient Giving",
     "GiveWell",
@@ -18,23 +18,26 @@
     "Longview Philanthropy",
     "FLI",
     "Meta Charity Funders",
-    "The Audacious Project",
     "Navigation Fund",
+    "Lightcone Foundation",
+    "The Audacious Project",
     "Macroscopic Ventures",
     "BlueDot Impact",
     "Manifund",
-    "AISTOF"
+    "AISTOF",
+    "Sunlight Fund"
   ],
   "smallGrantmakerThreshold": 15000000,
   "smallGrantmakers": [
     "Manifund",
     "BlueDot Impact",
-    "ACX Grants",
     "Cooperative AI Foundation",
+    "ACX Grants",
     "AISTOF",
     "Longview Philanthropy",
     "Meta Charity Funders",
-    "CLR Fund"
+    "CLR Fund",
+    "Sunlight Fund"
   ],
   "categories": [
     "AW",
@@ -215,5 +218,5 @@
     "earliest": "2012-07-01",
     "latest": "2026-12-01"
   },
-  "lastUpdated": "2026-12-01T21:24:57.848Z"
+  "lastUpdated": "2026-12-01T22:47:10.541Z"
 }

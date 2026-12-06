@@ -8,15 +8,13 @@
  *   grants.getAllPublicRapidGrantees        -> [{granteeName, projectTitle, amountUsd, monthLabel}]
  *   grants.getCareerTransitionGrantStats    -> {count, totalAmountUsd}   (cumulative)
  *   grants.getAllPublicCareerTransitionGrantees -> names/bios only, NO amounts or dates
- * This replaces the earlier Trace-derived import; Trace's BlueDot copy lags BlueDot's
- * own list by weeks.
+ * BlueDot's own list is the only source.
  *
- * RAPID GRANTS — append-only. Existing rows are never modified or removed: BlueDot's
- * public list drops some older grantees over time (≈170 of our rows no longer appear),
- * so a full replace would silently lose real grants. A public grantee is "already held"
- * if we have a row with the same first name, amount and month (multiset matching, so
- * two identical-looking grants both count). Trace paraphrased project titles, so titles
- * can't be used as the key.
+ * RAPID GRANTS — a public grantee is "already held" if we have a row with the same first
+ * name, amount and month (multiset matching, so two identical-looking grants both count);
+ * titles can't be the key because older rows have paraphrased titles. New grantees are
+ * added; held rows BlueDot no longer lists are removed and logged to the local
+ * no-longer-public record (see scripts/no-longer-public.ts).
  *
  * CAREER TRANSITION GRANTS — BlueDot publishes only a cumulative count and total, so
  * these are carried as unitemized residual rows. Each refresh adds one row for the
@@ -117,28 +115,9 @@ async function main() {
   const byMonth: Record<string, number> = {};
   for (const a of additions) byMonth[a.date.slice(0, 7)] = (byMonth[a.date.slice(0, 7)] || 0) + 1;
   if (additions.length) console.log(`  by month: ${JSON.stringify(byMonth)}`);
-  // Held rapid grants BlueDot no longer lists. Its list drops some grantees over time, but many
-  // of those stay public in Trace (where our earlier rows came from), so a grant only leaves the
-  // public data when neither source has it. Matching is loose (amount within 1%, month ±1)
-  // because Trace's copies differ slightly.
-  const notOnBlueDot = [...held.values()].flat();
-  const unlisted: Row[] = [];
-  if (notOnBlueDot.length) {
-    const trace = (await (await fetch('https://trace.manifund.org/grants.json', { headers: UA })).json()) as
-      { amountUsd?: number; amount?: number; date?: string; funderSlug?: string; funderName?: string }[];
-    const monthIdx = (ym: string) => { const [y, m] = ym.split('-').map(Number); return y * 12 + m; };
-    const candidates = [
-      ...trace.filter(g => /bluedot/i.test(`${g.funderSlug} ${g.funderName}`))
-        .map(g => ({ amount: Number(g.amountUsd ?? g.amount ?? 0), ym: String(g.date || '').slice(0, 7) })),
-      ...rapid.map(g => ({ amount: Number(g.amountUsd), ym: (monthToDate(g.monthLabel) || '').slice(0, 7) })),
-    ].filter(c => /^\d{4}-\d{2}$/.test(c.ym));
-    for (const r of notOnBlueDot) {
-      const stillPublic = candidates.some(c => Math.abs(c.amount - r.amount) <= Math.max(5, r.amount * 0.01)
-        && Math.abs(monthIdx(c.ym) - monthIdx(r.date.slice(0, 7))) <= 1);
-      if (!stillPublic) unlisted.push(r);
-    }
-    console.log(`  not on BlueDot's list but still public in Trace: ${notOnBlueDot.length - unlisted.length} (kept)`);
-  }
+  // Held rapid grants BlueDot no longer lists publicly leave the public data. (If BlueDot only
+  // re-dated or re-worded one, it was added above as a new row, so it isn't lost.)
+  const unlisted = [...held.values()].flat();
   if (unlisted.length) {
     console.log(`  NO LONGER PUBLIC: ${unlisted.length} held rapid grant(s), $${unlisted.reduce((s, r) => s + r.amount, 0).toLocaleString(undefined, { maximumFractionDigits: 0 })} — removed on --write:`);
     unlisted.forEach(r => console.log(`    ${r.date}  $${String(r.amount).padStart(8)}  ${r.title.slice(0, 60)}`));

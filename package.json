@@ -15,6 +15,7 @@
     "lint": "next lint",
     "refresh:manifund": "tsx scripts/refresh-manifund.ts",
     "refresh:aistof": "tsx scripts/refresh-aistof.ts",
+    "refresh:sunlight": "tsx scripts/refresh-sunlight.ts",
     "refresh:bluedot": "tsx scripts/refresh-bluedot.ts"
   },
   "keywords": [],

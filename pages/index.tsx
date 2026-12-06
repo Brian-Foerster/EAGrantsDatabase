@@ -1072,6 +1072,8 @@ export default function Home() {
     'Meta Charity Funders': '#d51635',  // brand red
     'CLR Fund': '#2b5e8a',              // accent blue
     'AISTOF': '#78716c',                // no published branding
+    'Lightcone Foundation': '#8a6d3b',  // no branding of its own; a brown distinct from FLI and Lightcone Commons
+    'Sunlight Fund': '#e0a800',         // sunlight gold
   };
 
   // Fixed per-cause palette, matching the org-financials database so a funder's

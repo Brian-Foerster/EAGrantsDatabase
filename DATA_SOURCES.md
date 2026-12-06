@@ -32,22 +32,24 @@ records.
 | BlueDot Impact public grants API | BlueDot (regrants) | Publicly listed grantees and program totals. |
 | Manifund public API | Manifund | Public project data. |
 | Sentinel Bio grant pages; CLR Fund grantmaking page | Sentinel Bio, CLR Fund | Publicly published grant listings. |
-| Cooperative AI Foundation grant summaries; Macroscopic Ventures grants page; Manifund project pages | Cooperative AI Foundation, Macroscopic Ventures, AISTOF | Publicly published grant listings and donation records. |
-| **Manifund / Trace** (`trace.manifund.org`) | ACX Grants, The Audacious Project, OpenAI Foundation (and BlueDot's earlier rows) | **CC0 / public domain** — no attribution required (credit appreciated). |
+| Cooperative AI Foundation grant summaries; Macroscopic Ventures grants page; Manifund project pages | Cooperative AI Foundation, Macroscopic Ventures, AISTOF, Sunlight Fund | Publicly published grant listings and donation records. |
+| ACX Grants results posts (astralcodexten.com) and Manifund project pages | ACX Grants | Publicly published grant announcements and donation records. |
+| Grantee announcements (METR, SecureBio) | The Audacious Project, OpenAI Foundation | Publicly published announcements by the grantees. |
+| IRS Form 990 filings via ProPublica | Lightcone Foundation, Navigation Fund | Public record. |
 | FLI grant program pages | FLI | Publicly published grant listings; manually curated into `data/raw/supplemental/`. |
 | Meta Charity Funders; Navigation Fund | Meta Charity Funders, Navigation Fund | Publicly published grant listings; manually curated. |
 | Longview Emerging Challenges Fund reports (GWWC, longview.org, public Google Drive PDFs) | Longview Philanthropy | Publicly published grant reports; manually curated. |
 | Lightcone Commons public evaluator profiles (`lightconecommons.com/profiles/<code>`) | Lightcone Commons | Publicly published funding orders and round totals. |
 
-Records ingested from **Trace are CC0**, which is what makes the ACX Grants,
-Audacious Project, and OpenAI Foundation additions clean to redistribute.
+Every grant comes from its grantmaker's or grantee's own publication (or a public
+regulatory filing); aggregators such as Trace are not used as a source.
 Residual and regrant-apportioned figures are **derived estimates** produced by
 this project's methodology (below), not values reported by the grantmakers —
 attribute those to the EA Grants Database.
 
 > **Sources not yet detailed below:** FLI, Meta Charity Funders, Navigation
-> Fund, Manifund, and the Trace-sourced grantmakers (ACX, Audacious, OpenAI
-> Foundation) have no numbered section; "Refresh workflow & cadence" says how
+> Fund, Manifund, ACX Grants, The Audacious Project and the OpenAI Foundation
+> have no numbered section; "Refresh workflow & cadence" says how
 > each is maintained. The table above is the authoritative source list.
 
 ---
@@ -245,8 +247,8 @@ the description. The page states its own grant count, which the scraper checks.
 | **Category** | LTXR |
 
 Rapid grants are matched to existing rows by first name + amount + month (multiset),
-because BlueDot's public list drops some older grantees over time and the earlier
-Trace import paraphrased project titles. Career Transition Grants publish only a
+because older rows have paraphrased project titles. Grants BlueDot stops listing are
+removed (and logged locally). Career Transition Grants publish only a
 cumulative count and total, so they are carried as `Career Transition Grants
 (Unitemized)` residual rows: the backlog as one row, then one row per refresh for
 the increase. Rapid grants that BlueDot counts but does not list publicly are not
@@ -369,6 +371,37 @@ repeats (same recipient, close date, amount within 10%).
 
 ---
 
+### 5h. Sunlight Fund (regrants via Manifund)
+
+| Field | Value |
+|-------|-------|
+| **Source** | Donations from the Sunlight Fund's Manifund profile (`manifund.org/funds/sunlight`, username `sunlight`) on Manifund project pages |
+| **Script** | `npm run refresh:sunlight -- --write` (run after `refresh:manifund`; rewrites the file) |
+| **Data file** | `data/raw/sunlight-regrants.json` |
+| **Category** | From the Manifund project (LTXR fallback) |
+
+Austin Chen and Caroline Ellison's fast early-stage AI safety fund, launched November 2026. Same
+mechanism as AISTOF (shared code in `scripts/manifund-fund-shares.ts`): the fund's share of each
+project is moved off the Manifund row by `lib/aggregator.ts`, so it counts once. Only completed
+donations are counted; the fund page's "recommended" total also includes grants not yet paid.
+
+### 5i. Lightcone Foundation (Form 990)
+
+| Field | Value |
+|-------|-------|
+| **Source** | IRS Form 990 Schedule I, FY2023 and FY2024 (EIN 92-0636259, via ProPublica) |
+| **Data file** | `data/raw/supplemental/lightcone-foundation-grants.json` (curated) |
+| **Category** | LTXR |
+
+A foundation in the Future of Life Institute / Future of Life Foundation family (its filings call FLI,
+the Beneficial AI Foundation and Improve the News related organizations); unrelated to Lightcone
+Commons and Lightcone Infrastructure. Included: grants to FLI ($4.25M 2023, $21.05M 2024 non-cash)
+and the Beneficial AI Foundation ($1.765M, $0.125M), dated to the fiscal year-end. Excluded: transfers
+to its donor-advised fund at Silicon Valley Community Foundation ($10M 2022, $2.25M 2023, $8.5M 2024;
+no recipients named) and grants outside EA cause areas (Improve the News Foundation, Civil Liberties
+Foundation). Grants to FLI are not netted against FLI's own grants, consistent with Coefficient
+Giving's and SFF's earlier grants to FLI: FLI's grant program is funded from its endowment.
+
 ### 6. Animal Charity Evaluators (Movement Grants + Residuals)
 
 | Field | Value |
@@ -463,6 +496,7 @@ npm run scrape             # auto sources + source guard
 npm run refresh:manifund -- --write  # Manifund projects + ACX review list
 npm run refresh:bluedot -- --write   # BlueDot rapid grants + career-transition total
 npm run refresh:aistof -- --write    # AISTOF's share of Manifund projects (after refresh:manifund)
+npm run refresh:sunlight -- --write  # Sunlight Fund's share of Manifund projects (after refresh:manifund)
 npm run tag:subcats        # list NEW recipients needing sub-categories
                            #   → tag them, then: npm run tag:subcats validate
 npm run build              # rebuild public/data + the site
@@ -485,13 +519,15 @@ the run if any source returns zero or regresses more than 10%.
 |---|---|
 | **GiveWell** | No public API. Download the CSV from the Airtable shared view to `data/raw/givewell-grants.csv` (the file is gitignored), then re-scrape. This is the only step that cannot be automated. |
 | **Manifund** | `npm run refresh:manifund -- --write` — pages Manifund's own API, adds new funded projects and drops held ones whose page now says "403 Access denied" (made private). Do **not** import Manifund from Trace: our rows are project-level aggregates, while Trace stores the same money as per-donation rows keyed by individual donors, so a Trace import would double-count at the wrong granularity. |
-| **BlueDot** | `npm run refresh:bluedot -- --write` — BlueDot's own public API (Trace's copy lags by weeks). Adds new rapid grants; drops held ones that neither BlueDot nor Trace still publishes; follows the published career-transition total up or down. |
+| **BlueDot** | `npm run refresh:bluedot -- --write` — BlueDot's own public API, the only source. Adds new rapid grants; drops held ones BlueDot no longer lists; follows the published career-transition total up or down. |
 | **AISTOF** | `npm run refresh:aistof -- --write` after `refresh:manifund` — re-reads AISTOF's donations from Manifund project pages. |
+| **Sunlight Fund** | `npm run refresh:sunlight -- --write` after `refresh:manifund` — same mechanism as AISTOF. |
+| **Lightcone Foundation** | Each new Form 990 (filed roughly 10 months after the December year-end): add Schedule I grants to FLI / Beneficial AI Foundation (or other in-scope recipients) to `supplemental/lightcone-foundation-grants.json`. |
 | **Longview Philanthropy** | The ECF is winding down (final round for donations received by 30 Sep 2026). Add any final report's grants to `data/raw/supplemental/longview-grants.json`. |
 | **Lightcone Commons** | Automatic, but after each round check the scrape log: the archive should gain a round, and the LTFF-overlap warning lists grants to net out by hand. New recipients need sub-category tags (`npm run tag:subcats`). |
 | **Macroscopic Ventures** | Check `macroscopic.org/grants` for newly published amounts; add to `data/raw/supplemental/macroscopic-grants.json`. |
 | **ACX Grants** | `refresh:manifund` prints an **ACX REVIEW** list of funded ACX-tagged Manifund projects we don't hold. Manifund's API doesn't say which transactions were ACX's, so confirm ACX's grant (results post / project page) and add rows to `data/raw/supplemental/acx-grants.json` by hand. Some listed projects are ACX Forecasting mini-grants / impact certificates, not ACX Grants. |
-| **Audacious, OpenAI Foundation** | No feed; curated in `data/raw/supplemental/trace-funders.json`. Optionally re-check `https://trace.manifund.org/grants.json`. OpenAI's People-First AI Fund is out of EA scope. |
+| **Audacious, OpenAI Foundation** | No feed; curated in `data/raw/supplemental/audacious-openai-grants.json` from the grantees' own announcements (METR: ~$17M of the Canary commitment; SecureBio: $17.2M). Check the OpenAI Foundation for a published grants list. OpenAI's People-First AI Fund is out of EA scope. |
 | **FLI, Meta Charity Funders, Navigation Fund** | Hand-curated in `data/raw/supplemental/`; check the funders' pages for new rounds. FLI publishes grant *year* only, so dates are set to mid-year. |
 
 ### IRS Form 990 timing (Founders Pledge + Org Financials)

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "aud-001",
+    "title": "Canary: evaluations to monitor AI systems for dangerous capabilities (with RAND)",
+    "recipient": "METR",
+    "amount": 17000000,
+    "currency": "USD",
+    "date": "2024-10-09",
+    "grantmaker": "The Audacious Project",
+    "category": "LTXR",
+    "focus_area": "AI evaluations",
+    "fund": "The Audacious Project",
+    "url": "https://metr.org/blog/2024-10-09-new-support-through-the-audacious-project/",
+    "description": "METR's share (\"approximately $17 million\") of the ~$38 million The Audacious Project catalyzed for Canary, a collaboration with RAND, per METR's October 2024 announcement. A commitment, paid over several years."
+  },
+  {
+    "id": "oaif-002",
+    "title": "Cutting end-to-end pathogen detection from fourteen days to three, expanding collection, and further validating the detection system",
+    "recipient": "SecureBio",
+    "amount": 17200000,
+    "currency": "USD",
+    "date": "2026-08-20",
+    "grantmaker": "OpenAI Foundation",
+    "category": "LTXR",
+    "focus_area": "biosecurity",
+    "fund": "AI Resilience",
+    "url": "https://securebio.org/blog/three-day-early-warning-system/",
+    "description": "\"The OpenAI Foundation has granted SecureBio Detection $17.2M to reduce our end-to-end time from fourteen to three days, expand our collection footprint, and further validate our detection system\" (SecureBio, August 2026)."
+  }
+]

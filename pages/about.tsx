@@ -321,6 +321,16 @@ export default function About({ stats }: { stats: AboutStats }) {
               outside Manifund are not captured.
             </p>
 
+            <h3 style={styles.subheading}>Sunlight Fund</h3>
+            <p style={styles.paragraph}>
+              Grants from the{' '}
+              <a href="https://manifund.org/funds/sunlight" target="_blank" rel="noopener noreferrer" style={styles.link}>
+                Sunlight Fund
+              </a>, Austin Chen and Caroline Ellison's fund for fast, early-stage AI safety grants,
+              launched in November 2026. Its grants are donations to Manifund projects, so as with
+              AISTOF its share is moved off the Manifund entry rather than added on top.
+            </p>
+
             <h3 style={styles.subheading}>Longview Philanthropy (Emerging Challenges Fund)</h3>
             <p style={styles.paragraph}>
               Every grant in the public reports of Longview's{' '}
@@ -346,6 +356,17 @@ export default function About({ stats }: { stats: AboutStats }) {
               10 of its 17 evaluators publish their orders, which itemize 109 grants ($32.6 million).
               The remaining $12.5 million is one unitemized entry. The Long-Term Future Fund is one of
               the round's funders, so its share may later appear again in EA Funds' own grants.
+            </p>
+
+            <h3 style={styles.subheading}>Lightcone Foundation</h3>
+            <p style={styles.paragraph}>
+              Grants in Lightcone Foundation's{' '}
+              <a href="https://projects.propublica.org/nonprofits/organizations/920636259" target="_blank" rel="noopener noreferrer" style={styles.link}>
+                IRS Form 990 filings
+              </a>{' '}(2023–2024) to the Future of Life Institute and the Beneficial AI Foundation,
+              made in support of the Future of Life Foundation's mission. Transfers to its
+              donor-advised fund, which name no recipients, and grants outside EA cause areas are
+              not included. It is unrelated to Lightcone Commons and Lightcone Infrastructure.
             </p>
 
             <h3 style={styles.subheading}>BlueDot Impact and Manifund (regrants)</h3>
@@ -386,11 +407,14 @@ export default function About({ stats }: { stats: AboutStats }) {
 
             <h3 style={styles.subheading}>The Audacious Project and OpenAI Foundation</h3>
             <p style={styles.paragraph}>
-              Individual EA-relevant grants sourced from{' '}
-              <a href="https://trace.manifund.org/" target="_blank" rel="noopener noreferrer" style={styles.link}>Trace</a>:
-              The Audacious Project's support for METR, and the OpenAI Foundation's biosecurity
-              grant to SecureBio. The OpenAI Foundation's People-First AI Fund (community
-              nonprofits) is out of scope and not included.
+              Individual EA-relevant grants announced by their recipients: The Audacious
+              Project's support for{' '}
+              <a href="https://metr.org/blog/2024-10-09-new-support-through-the-audacious-project/" target="_blank" rel="noopener noreferrer" style={styles.link}>METR</a>{' '}
+              (about $17 million of a commitment shared with RAND), and the OpenAI Foundation's
+              biosecurity grant to{' '}
+              <a href="https://securebio.org/blog/three-day-early-warning-system/" target="_blank" rel="noopener noreferrer" style={styles.link}>SecureBio</a>.
+              The OpenAI Foundation's People-First AI Fund (community nonprofits) is out of scope
+              and not included.
             </p>
 
             <h3 style={styles.subheading}>Founders Pledge</h3>

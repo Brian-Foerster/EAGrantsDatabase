@@ -9,27 +9,35 @@ const REGRANT_PROTOTYPE_PATHS = [
   path.join(process.cwd(), 'data', 'raw', 'bluedot-regrants.json'),
   path.join(process.cwd(), 'data', 'raw', 'manifund-regrants.json'),
   path.join(process.cwd(), 'data', 'raw', 'aistof-regrants.json'),
+  path.join(process.cwd(), 'data', 'raw', 'sunlight-regrants.json'),
 ];
 
 /**
- * AISTOF's grants are its donations to Manifund projects, which the Manifund rows
- * already count at their all-donor total. Move AISTOF's share off each matching
- * Manifund row (by project URL) so the money counts once, under AISTOF.
+ * Funds that give through Manifund (AISTOF, Sunlight Fund — rows with fund "Via Manifund")
+ * make donations to Manifund projects, which the Manifund rows already count at their
+ * all-donor total. Move each fund's share off the matching Manifund row (by project URL)
+ * so the money counts once, under the fund.
  */
-function splitAistofFromManifund(grants: Grant[]): Grant[] {
-  const share = new Map<string, number>();
-  for (const g of grants) if (g.grantmaker === 'AISTOF' && g.url) share.set(g.url, (share.get(g.url) || 0) + g.amount);
+function splitFundsFromManifund(grants: Grant[]): Grant[] {
+  const share = new Map<string, { amount: number; funds: Set<string> }>();
+  for (const g of grants) {
+    if (g.fund !== 'Via Manifund' || g.grantmaker === 'Manifund' || !g.url) continue;
+    const s = share.get(g.url) || { amount: 0, funds: new Set<string>() };
+    s.amount += g.amount; s.funds.add(g.grantmaker);
+    share.set(g.url, s);
+  }
   if (share.size === 0) return grants;
   const out: Grant[] = [];
   let moved = 0;
   for (const g of grants) {
     const s = g.grantmaker === 'Manifund' && g.url ? share.get(g.url) : undefined;
     if (!s) { out.push(g); continue; }
-    const rest = Math.max(0, g.amount - s);
+    const rest = Math.max(0, g.amount - s.amount);
     moved += g.amount - rest;
-    if (rest > 0) out.push({ ...g, amount: rest, description: `${g.description || ''} (Excludes $${s.toLocaleString('en-US')} from AISTOF, listed under AISTOF.)`.trim() });
+    const names = [...s.funds].join(' and ');
+    if (rest > 0) out.push({ ...g, amount: rest, description: `${g.description || ''} (Excludes $${s.amount.toLocaleString('en-US')} from ${names}, listed under ${names}.)`.trim() });
   }
-  console.log(`[prototype] Moved $${(moved / 1e6).toFixed(2)}M of AISTOF donations off ${share.size} Manifund rows`);
+  console.log(`[prototype] Moved $${(moved / 1e6).toFixed(2)}M of fund donations off ${share.size} Manifund rows`);
   return out;
 }
 
@@ -47,7 +55,7 @@ function loadRegrantPrototypes(): Grant[] {
       console.error(`[prototype] Failed to read ${p}:`, err);
     }
   }
-  return splitAistofFromManifund(extra);
+  return splitFundsFromManifund(extra);
 }
 
 /**
