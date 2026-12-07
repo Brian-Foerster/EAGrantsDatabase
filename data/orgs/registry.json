@@ -1,0 +1,838 @@
+{
+  "_comment": "Organisations shown in Org Financials. country US = ProPublica (IRS Form 990) by EIN; GB = Charity Commission by charity number. grant_aliases: recipient names in the grants database that refer to this organisation, beyond what name normalisation already matches. category: detail category (see CATEGORY_MAP in scripts/build-orgs.ts).",
+  "orgs": [
+    {
+      "name": "1Day Sooner",
+      "legal_name": "1 Day Sooner Inc",
+      "country": "US",
+      "ein": "851103820",
+      "category": "global_health_delivery",
+      "notes": "Advocacy for human challenge trials and pandemic preparedness; Open Phil grantee"
+    },
+    {
+      "name": "80,000 Hours Foundation",
+      "legal_name": "80,000 Hours Foundation",
+      "country": "GB",
+      "cc_number": "1212431",
+      "category": "ea_meta",
+      "notes": "Career advice for social impact; UK entity registered March 2025",
+      "grant_aliases": [
+        "80,000 Hours"
+      ]
+    },
+    {
+      "name": "Against Malaria Foundation",
+      "legal_name": "The Against Malaria Foundation",
+      "country": "GB",
+      "cc_number": "1105319",
+      "category": "global_health_delivery",
+      "notes": "Malaria net distribution; GiveWell top charity (UK entity is primary)"
+    },
+    {
+      "name": "Agency Fund",
+      "legal_name": "Agency Fund",
+      "country": "US",
+      "ein": "932219314",
+      "category": "global_health_delivery",
+      "notes": "Cash-plus and economic inclusion programs; GiveWell grantee"
+    },
+    {
+      "name": "AI Futures Project",
+      "legal_name": "Ai Futures Project Inc",
+      "country": "US",
+      "ein": "994320292",
+      "category": "ai_safety",
+      "notes": "AI policy and futures; SFF grantee"
+    },
+    {
+      "name": "Alignment Research Center",
+      "legal_name": "Alignment Research Center",
+      "country": "US",
+      "ein": "863605182",
+      "category": "ai_safety",
+      "notes": null
+    },
+    {
+      "name": "ALIMA USA",
+      "legal_name": "Alima Usa Inc",
+      "country": "US",
+      "ein": "260397519",
+      "category": "global_health_delivery",
+      "notes": "US affiliate of ALIMA (humanitarian medical care in Africa)"
+    },
+    {
+      "name": "Animal Equality",
+      "legal_name": "Animal Equality",
+      "country": "US",
+      "ein": "472420444",
+      "category": "animal_welfare",
+      "notes": "International farm animal advocacy; CG/EA Funds grantee"
+    },
+    {
+      "name": "Animal Equality UK",
+      "legal_name": "Animal Equality",
+      "country": "GB",
+      "cc_number": "1168309",
+      "category": "animal_welfare",
+      "notes": "Farm animal welfare investigations and campaigns; ACE top charity (UK entity)"
+    },
+    {
+      "name": "Apollo Research",
+      "legal_name": "Apollo Research Ai Foundation",
+      "country": "US",
+      "ein": "994122618",
+      "category": "ai_safety",
+      "notes": "AI safety evaluations and dangerous capabilities research"
+    },
+    {
+      "name": "Aquatic Life Institute",
+      "legal_name": "Aquatic Life Institute Inc",
+      "country": "US",
+      "ein": "873020380",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "Atlas Fellowship",
+      "legal_name": "Atlas Fellowship",
+      "country": "US",
+      "ein": "881678673",
+      "category": "ea_meta",
+      "notes": "EA student fellowship program; high school and early college"
+    },
+    {
+      "name": "Berkeley Existential Risk Initiative",
+      "legal_name": "Berkeley Existential Risk Initiative",
+      "country": "US",
+      "ein": "814820272",
+      "category": "ai_safety",
+      "notes": null
+    },
+    {
+      "name": "BlueDot Impact",
+      "legal_name": "Bluedot Impact Us Inc",
+      "country": "US",
+      "ein": "994885308",
+      "category": "biosecurity_nuclear",
+      "notes": "Pandemic preparedness; AI-driven disease surveillance"
+    },
+    {
+      "name": "Blueprint Biosecurity",
+      "legal_name": "Blueprint Biosecurity",
+      "country": "US",
+      "ein": "932385426",
+      "category": "biosecurity_nuclear",
+      "notes": "Biosecurity policy org; funded by CG and SFF"
+    },
+    {
+      "name": "Cambridge Boston Alignment Initiative",
+      "legal_name": "Cambridge Boston Alignment Initiative Inc",
+      "country": "US",
+      "ein": "921463153",
+      "category": "ai_safety",
+      "notes": "AI alignment research hub in Cambridge MA"
+    },
+    {
+      "name": "Center for Applied Rationality",
+      "legal_name": "Center For Applied Rationality",
+      "country": "US",
+      "ein": "453100226",
+      "category": "ea_meta",
+      "notes": "EA/rationality workshops (CFAR); funded by CG, EA Funds, SFF"
+    },
+    {
+      "name": "Center for Global Development",
+      "legal_name": "Center For Global Development",
+      "country": "US",
+      "ein": "522351337",
+      "category": "global_health_research",
+      "notes": null
+    },
+    {
+      "name": "Charity Entrepreneurship",
+      "legal_name": "Charity Entrepreneurship",
+      "country": "GB",
+      "cc_number": "1195850",
+      "category": "ea_meta",
+      "notes": "Incubates new high-impact charities; EA meta org",
+      "grant_aliases": [
+        "Ambitious Impact"
+      ]
+    },
+    {
+      "name": "Clinton Health Access Initiative",
+      "legal_name": "Clinton Health Access Initiative Inc",
+      "country": "US",
+      "ein": "271414646",
+      "category": "global_health_delivery",
+      "notes": "Global health access and medicine pricing; Open Phil/GW grantee",
+      "grant_aliases": [
+        "Clinton Health Access Initiative, Inc."
+      ]
+    },
+    {
+      "name": "Compassion in World Farming",
+      "legal_name": "Compassion in World Farming International",
+      "country": "GB",
+      "cc_number": "1095050",
+      "category": "animal_welfare",
+      "notes": "Farm animal welfare advocacy; Open Phil and EA Funds grantee"
+    },
+    {
+      "name": "Constellation",
+      "legal_name": "Constellation Research Center Inc",
+      "country": "US",
+      "ein": "932465256",
+      "category": "ai_safety",
+      "notes": "AI safety research hub in Berkeley; Open Phil grantee"
+    },
+    {
+      "name": "Convergent Research",
+      "legal_name": "Convergent Research Inc",
+      "country": "US",
+      "ein": "883013217",
+      "category": "global_health_research",
+      "notes": "Focused research organization model; CG/SFF grantee"
+    },
+    {
+      "name": "Council on Strategic Risks",
+      "legal_name": "Council On Strategic Risks",
+      "country": "US",
+      "ein": "823106472",
+      "category": "biosecurity_nuclear",
+      "notes": "Nuclear and biosecurity risk policy; Open Phil grantee"
+    },
+    {
+      "name": "Effective Institutions Project",
+      "legal_name": "Effective Institutions Project Inc",
+      "country": "US",
+      "ein": "932725003",
+      "category": "ea_meta",
+      "notes": null
+    },
+    {
+      "name": "Effective Ventures Foundation",
+      "legal_name": "Effective Ventures Foundation",
+      "country": "GB",
+      "cc_number": "1149828",
+      "category": "ea_meta",
+      "notes": null,
+      "grant_aliases": [
+        "Centre for Effective Altruism",
+        "CEA",
+        "Community Health and Special Projects team at the Centre for Effective Altruism"
+      ]
+    },
+    {
+      "name": "Effective Ventures Foundation USA",
+      "legal_name": "Effective Ventures Foundation Usa",
+      "country": "US",
+      "ein": "471988398",
+      "category": "ea_meta",
+      "notes": "US entity of Effective Ventures (CEA umbrella); fiscal sponsor for many EA projects",
+      "grant_aliases": [
+        "Centre for Effective Altruism,Effective Ventures Foundation USA"
+      ]
+    },
+    {
+      "name": "Eleanor Crook Foundation",
+      "legal_name": "Eleanor Crook Foundation",
+      "country": "US",
+      "ein": "742857866",
+      "category": "global_health_delivery",
+      "notes": "Global nutrition advocacy; Open Phil grantee"
+    },
+    {
+      "name": "END Fund",
+      "legal_name": "End Fund Inc",
+      "country": "US",
+      "ein": "273941186",
+      "category": "global_health_delivery",
+      "notes": "Neglected tropical disease control; GiveWell grantee"
+    },
+    {
+      "name": "Evidence Action",
+      "legal_name": "Evidence Action Inc",
+      "country": "US",
+      "ein": "900874591",
+      "category": "global_health_delivery",
+      "notes": null,
+      "grant_aliases": [
+        "Evidence Action Beta"
+      ]
+    },
+    {
+      "name": "FAR AI",
+      "legal_name": "Far Ai Inc",
+      "country": "US",
+      "ein": "920692207",
+      "category": "ai_safety",
+      "notes": "AI safety research org; adversarial robustness and evaluation",
+      "grant_aliases": [
+        "FAR AI, Inc."
+      ]
+    },
+    {
+      "name": "Fish Welfare Initiative",
+      "legal_name": "Fish Welfare Initiative",
+      "country": "US",
+      "ein": "852065536",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "Forecasting Research Institute",
+      "legal_name": "Forecasting Research Institute",
+      "country": "US",
+      "ein": "920693558",
+      "category": "ea_meta",
+      "notes": "Forecasting tournaments and research; CG/GW grantee"
+    },
+    {
+      "name": "Foundation for Food and Agriculture Research",
+      "legal_name": "Foundation For Food And Agriculture Research",
+      "country": "US",
+      "ein": "471559027",
+      "category": "animal_welfare",
+      "notes": "Alt-protein and food science R&D; Open Phil grantee"
+    },
+    {
+      "name": "Future of Life Institute",
+      "legal_name": "Future Of Life Institute",
+      "country": "US",
+      "ein": "471052538",
+      "category": "ai_safety",
+      "notes": "2021 income spike (~$550M) and 2022 negative revenue (-$86M) reflect a one-time Vitalik Buterin cryptocurrency donation: crypto appreciated on receipt then crashed in 2022. Normal annual income is $2-3M."
+    },
+    {
+      "name": "GiveDirectly",
+      "legal_name": "Givedirectly Inc",
+      "country": "US",
+      "ein": "271661997",
+      "category": "global_health_delivery",
+      "notes": null
+    },
+    {
+      "name": "Giving What We Can",
+      "legal_name": "Giving What We Can UK",
+      "country": "GB",
+      "cc_number": "1207964",
+      "category": "ea_meta",
+      "notes": "Effective giving pledge and research platform (UK entity)"
+    },
+    {
+      "name": "Global Animal Partnership",
+      "legal_name": "Global Animal Partnership",
+      "country": "US",
+      "ein": "202234609",
+      "category": "animal_welfare",
+      "notes": "Animal welfare certification (farms); Open Phil grantee"
+    },
+    {
+      "name": "Global Challenges Project",
+      "legal_name": "Global Challenges Project Inc",
+      "country": "US",
+      "ein": "874656811",
+      "category": "ea_meta",
+      "notes": null
+    },
+    {
+      "name": "Global Development Incubator",
+      "legal_name": "The Global Development Incubator Inc",
+      "country": "US",
+      "ein": "141945286",
+      "category": "global_health_meta",
+      "notes": "Incubates global development organizations; Open Phil grantee"
+    },
+    {
+      "name": "Global Food Partners",
+      "legal_name": "Global Food Partners Inc",
+      "country": "US",
+      "ein": "834490695",
+      "category": "animal_welfare",
+      "notes": "Supports corporate cage-free transitions globally"
+    },
+    {
+      "name": "Good Food Institute",
+      "legal_name": "Good Food Institute Inc",
+      "country": "US",
+      "ein": "810840578",
+      "category": "animal_welfare",
+      "notes": null,
+      "grant_aliases": [
+        "The Good Food Institute"
+      ]
+    },
+    {
+      "name": "Helen Keller International",
+      "legal_name": "Helen Keller International",
+      "country": "US",
+      "ein": "135562162",
+      "category": "global_health_delivery",
+      "notes": null
+    },
+    {
+      "name": "High Impact Athletes",
+      "legal_name": "High Impact Athletes",
+      "country": "US",
+      "ein": "873955308",
+      "category": "ea_meta",
+      "notes": null
+    },
+    {
+      "name": "Humane America Animal Foundation",
+      "legal_name": "Humane America Animal Foundation",
+      "country": "US",
+      "ein": "954761276",
+      "category": "animal_welfare",
+      "notes": "Farm animal welfare advocacy; Open Phil grantee"
+    },
+    {
+      "name": "Humane World for Animals",
+      "legal_name": "Humane World For Animals Inc",
+      "country": "US",
+      "ein": "530225390",
+      "category": "animal_welfare",
+      "notes": "Formerly Humane Society of the United States; too large/mainstream for some EA contexts â€” keep for completeness"
+    },
+    {
+      "name": "ID Insight Inc",
+      "legal_name": "Id Insight Inc",
+      "country": "US",
+      "ein": "274933181",
+      "category": "global_health_research",
+      "notes": "Development economics research and consulting; GiveWell grantee",
+      "grant_aliases": [
+        "IDinsight"
+      ]
+    },
+    {
+      "name": "Innovations for Poverty Action",
+      "legal_name": "Innovations For Poverty Action",
+      "country": "US",
+      "ein": "61660068",
+      "category": "global_health_research",
+      "notes": null
+    },
+    {
+      "name": "Institute for Law & AI",
+      "legal_name": "Legal Priorities Inc",
+      "country": "US",
+      "ein": "851024198",
+      "category": "ai_safety",
+      "notes": "AI law & governance research (legal entity Legal Priorities Inc); Open Phil grantee",
+      "grant_aliases": [
+        "Legal Priorities"
+      ]
+    },
+    {
+      "name": "International AIDS Vaccine Initiative",
+      "legal_name": "International Aids Vaccine Initiative Inc",
+      "country": "US",
+      "ein": "133870223",
+      "category": "global_health_delivery",
+      "notes": "HIV vaccine research and advocacy; Open Phil grantee"
+    },
+    {
+      "name": "International Rescue Committee",
+      "legal_name": "International Rescue Committee Inc",
+      "country": "US",
+      "ein": "135660870",
+      "category": "global_health_delivery",
+      "notes": "Humanitarian relief; GiveWell and CG grantee"
+    },
+    {
+      "name": "International Vaccine Institute",
+      "legal_name": "International Vaccine Institute",
+      "country": "US",
+      "ein": "311621592",
+      "category": "global_health_research",
+      "notes": "Vaccine R&D for low-income countries; Open Phil/GiveWell grantee"
+    },
+    {
+      "name": "Lead Exposure Elimination Project",
+      "legal_name": "Lead Exposure Elimination Project Inc",
+      "country": "US",
+      "ein": "873016729",
+      "category": "global_health_delivery",
+      "notes": "Lead poisoning elimination in LMICs; Open Phil grantee"
+    },
+    {
+      "name": "Legal Impact for Chickens",
+      "legal_name": "Legal Impact For Chickens",
+      "country": "US",
+      "ein": "871596873",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "Lightcone Infrastructure",
+      "legal_name": "Lightcone Infrastructure Inc",
+      "country": "US",
+      "ein": "920861538",
+      "category": "ea_meta",
+      "notes": "Runs LessWrong and EA Forum; funded by CG, EA Funds, SFF"
+    },
+    {
+      "name": "Machine Intelligence Research Institute",
+      "legal_name": "Machine Intelligence Research Institute Inc",
+      "country": "US",
+      "ein": "582565917",
+      "category": "ai_safety",
+      "notes": null
+    },
+    {
+      "name": "Malaria Consortium",
+      "legal_name": "Malaria Consortium",
+      "country": "GB",
+      "cc_number": "1099776",
+      "category": "global_health_delivery",
+      "notes": "Malaria and neglected tropical disease programs; GiveWell top charity"
+    },
+    {
+      "name": "Malaria No More",
+      "legal_name": "Malaria No More Fund",
+      "country": "US",
+      "ein": "205664575",
+      "category": "global_health_delivery",
+      "notes": "Malaria advocacy and program delivery; Open Phil grantee"
+    },
+    {
+      "name": "Malaria No More UK",
+      "legal_name": "Malaria No More United Kingdom",
+      "country": "GB",
+      "cc_number": "1126222",
+      "category": "global_health_delivery",
+      "notes": "Malaria advocacy and bed net programs; UK entity"
+    },
+    {
+      "name": "MATS Research",
+      "legal_name": "Mats Research Inc",
+      "country": "US",
+      "ein": "990648563",
+      "category": "ai_safety",
+      "notes": "ML Alignment Theory Scholars program; large CG grants include stipend distributions"
+    },
+    {
+      "name": "Mercy For Animals",
+      "legal_name": "Mercy For Animals",
+      "country": "US",
+      "ein": "542076145",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "MiracleFeet",
+      "legal_name": "Miraclefeet",
+      "country": "US",
+      "ein": "273764203",
+      "category": "global_health_delivery",
+      "notes": "Clubfoot treatment in LMICs; GiveWell grantee"
+    },
+    {
+      "name": "Mirror Biology Dialogues Fund",
+      "legal_name": "Mirror Biology Dialogues Fund",
+      "country": "US",
+      "ein": "993886393",
+      "category": "biosecurity_nuclear",
+      "notes": "Biosecurity/mirror life risk research; funded by CG"
+    },
+    {
+      "name": "MSI US",
+      "legal_name": "Msi Us",
+      "country": "US",
+      "ein": "541901882",
+      "category": "global_health_delivery",
+      "notes": "Marie Stopes International US; reproductive health; GiveWell grantee"
+    },
+    {
+      "name": "New Incentives",
+      "legal_name": "New Incentives",
+      "country": "US",
+      "ein": "452368993",
+      "category": "global_health_delivery",
+      "notes": null
+    },
+    {
+      "name": "Nuclear Threat Initiative",
+      "legal_name": "Nuclear Threat Initiative Inc",
+      "country": "US",
+      "ein": "522289435",
+      "category": "biosecurity_nuclear",
+      "notes": null
+    },
+    {
+      "name": "One Acre Fund",
+      "legal_name": "One Acre Fund",
+      "country": "US",
+      "ein": "203668110",
+      "category": "global_health_delivery",
+      "notes": null
+    },
+    {
+      "name": "One for the World",
+      "legal_name": "One For The World Inc",
+      "country": "US",
+      "ein": "842124550",
+      "category": "ea_meta",
+      "notes": "Workplace giving and student chapter network"
+    },
+    {
+      "name": "OpenMined",
+      "legal_name": "Openmined Foundation",
+      "country": "US",
+      "ein": "934965096",
+      "category": "ai_safety",
+      "notes": "Privacy-preserving AI and federated learning; funded by Open Phil"
+    },
+    {
+      "name": "Ought",
+      "legal_name": "Ought Inc",
+      "country": "US",
+      "ein": "812121304",
+      "category": "ai_safety",
+      "notes": "AI reasoning research org (now operating as Elicit); historical filings"
+    },
+    {
+      "name": "Palisade Research",
+      "legal_name": "Palisade Research Inc",
+      "country": "US",
+      "ein": "931591014",
+      "category": "ai_safety",
+      "notes": "AI safety research"
+    },
+    {
+      "name": "PATH",
+      "legal_name": "Path",
+      "country": "US",
+      "ein": "911157127",
+      "category": "global_health_delivery",
+      "notes": "Large global health technology nonprofit (formerly Program for Appropriate Technology in Health)"
+    },
+    {
+      "name": "Plant Based Foods Association",
+      "legal_name": "Plant Based Foods Association",
+      "country": "US",
+      "ein": "810712013",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "Population Services International",
+      "legal_name": "Population Services International",
+      "country": "US",
+      "ein": "560942853",
+      "category": "global_health_delivery",
+      "notes": null
+    },
+    {
+      "name": "Probably Good",
+      "legal_name": "Probably Good Foundation Inc",
+      "country": "US",
+      "ein": "992361194",
+      "category": "ea_meta",
+      "notes": "EA career advice platform; Open Phil grantee"
+    },
+    {
+      "name": "Pure Earth",
+      "legal_name": "Blacksmith Institute Inc",
+      "country": "US",
+      "ein": "134075779",
+      "category": "global_health_delivery",
+      "notes": "Lead and toxic-pollution cleanup in low-income countries; Open Phil grantee (legal name Blacksmith Institute)",
+      "grant_aliases": [
+        "Pure Earth Blacksmith Institute Inc"
+      ]
+    },
+    {
+      "name": "Rational Animations",
+      "legal_name": "Rational Animations Inc",
+      "country": "US",
+      "ein": "991838037",
+      "category": "ea_meta",
+      "notes": "EA and rationality YouTube channel; Open Phil grantee"
+    },
+    {
+      "name": "Redwood Research",
+      "legal_name": "Redwood Research Group Inc",
+      "country": "US",
+      "ein": "871702255",
+      "category": "ai_safety",
+      "notes": null,
+      "grant_aliases": [
+        "Redwood Research Group Inc."
+      ]
+    },
+    {
+      "name": "Resolve to Save Lives",
+      "legal_name": "Resolve To Save Lives Inc",
+      "country": "US",
+      "ein": "862254152",
+      "category": "global_health_delivery",
+      "notes": null
+    },
+    {
+      "name": "Results for Development",
+      "legal_name": "Results For Development Institute Inc",
+      "country": "US",
+      "ein": "208530747",
+      "category": "global_health_research",
+      "notes": "Global health & development research and policy; Gates/Open Phil/GiveWell grantee"
+    },
+    {
+      "name": "Rethink Priorities",
+      "legal_name": "Rethink Priorities",
+      "country": "US",
+      "ein": "843896318",
+      "category": "ea_meta",
+      "notes": null
+    },
+    {
+      "name": "SecureBio",
+      "legal_name": "Securebio Inc",
+      "country": "US",
+      "ein": "883068255",
+      "category": "biosecurity_nuclear",
+      "notes": "Biosecurity research and policy; CG/EA Funds/SFF grantee"
+    },
+    {
+      "name": "SeedAI",
+      "legal_name": "Seedai Inc",
+      "country": "US",
+      "ein": "872823586",
+      "category": "ai_safety",
+      "notes": "AI policy and capacity-building; funded by Open Phil"
+    },
+    {
+      "name": "Sentience Institute",
+      "legal_name": "Sentience Institute Inc",
+      "country": "US",
+      "ein": "822537926",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "Sightsavers",
+      "legal_name": "Royal Commonwealth Society for the Blind",
+      "country": "GB",
+      "cc_number": "207544",
+      "category": "global_health_delivery",
+      "notes": "Global blindness prevention and treatment; GiveWell top charity"
+    },
+    {
+      "name": "Simplex",
+      "legal_name": "Simplex Sciences",
+      "country": "US",
+      "ein": "474509993",
+      "category": "biosecurity_nuclear",
+      "notes": "Biosecurity research; funded by CG and SFF"
+    },
+    {
+      "name": "Spark Microgrants",
+      "legal_name": "Spark Microgrants",
+      "country": "US",
+      "ein": "452275630",
+      "category": "global_health_delivery",
+      "notes": "Community-led development in Africa; GiveWell grantee"
+    },
+    {
+      "name": "The Accountability Board",
+      "legal_name": "Accountability Board Inc",
+      "country": "US",
+      "ein": "883831974",
+      "category": "animal_welfare",
+      "notes": "Shareholder advocacy for farm-animal welfare; Open Phil grantee"
+    },
+    {
+      "name": "The Humane League",
+      "legal_name": "The Humane League",
+      "country": "US",
+      "ein": "43817491",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "The Humane League UK",
+      "legal_name": "The Humane League UK",
+      "country": "GB",
+      "cc_number": "1177926",
+      "category": "animal_welfare",
+      "notes": "Farm animal welfare campaigns; ACE top charity (UK entity)"
+    },
+    {
+      "name": "The Taimaka Project",
+      "legal_name": "Taimaka Project",
+      "country": "US",
+      "ein": "843964208",
+      "category": "global_health_delivery",
+      "notes": "Child malnutrition treatment in Nigeria; GiveWell grantee"
+    },
+    {
+      "name": "Timaeus Research",
+      "legal_name": "Timaeus Research Inc",
+      "country": "US",
+      "ein": "333706538",
+      "category": "ai_safety",
+      "notes": "AI interpretability research"
+    },
+    {
+      "name": "Topos Institute",
+      "legal_name": "Topos Institute",
+      "country": "US",
+      "ein": "843431367",
+      "category": "ai_safety",
+      "notes": "Applied category theory and CS foundations; EA Funds/SFF grantee"
+    },
+    {
+      "name": "Transformative Futures Foresight Institute",
+      "legal_name": "Transformative Futures Foresight Institute Inc",
+      "country": "US",
+      "ein": "883391654",
+      "category": "ai_safety",
+      "notes": "Longtermist foresight research"
+    },
+    {
+      "name": "Unlimit Health",
+      "legal_name": "Unlimit Health",
+      "country": "GB",
+      "cc_number": "1182166",
+      "category": "global_health_delivery",
+      "notes": "Formerly SCI Foundation; school-based deworming; GiveWell top charity",
+      "grant_aliases": [
+        "Unlimit Health (formerly SCI Foundation)"
+      ]
+    },
+    {
+      "name": "Vital Strategies",
+      "legal_name": "Vital Strategies Inc",
+      "country": "US",
+      "ein": "223419667",
+      "category": "global_health_delivery",
+      "notes": "Global health programs: tobacco, road safety, air quality; GW/CG grantee"
+    },
+    {
+      "name": "Welfare Footprint Institute",
+      "legal_name": "Welfare Footprint Institute",
+      "country": "US",
+      "ein": "612245797",
+      "category": "animal_welfare",
+      "notes": "Animal welfare impact research; ACE/CG grantee"
+    },
+    {
+      "name": "Wild Animal Initiative",
+      "legal_name": "Wild Animal Initiative Inc",
+      "country": "US",
+      "ein": "822281466",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "World Animal Protection",
+      "legal_name": "World Animal Protection",
+      "country": "US",
+      "ein": "42718182",
+      "category": "animal_welfare",
+      "notes": "International animal welfare org; US entity; Open Phil grantee"
+    }
+  ]
+}

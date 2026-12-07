@@ -53,8 +53,10 @@ export function computeResiduals(grants: Grant[]): { residuals: Grant[]; stats: 
       if (effectivePublishedTotal > publishedTotal) staleBaselinesAdjusted++;
       const residualAmount = effectivePublishedTotal - knownTotal;
 
-      // Only create a residual if there's a meaningful gap (> $100k).
-      if (residualAmount > 100000) {
+      // Only create a residual for a meaningful gap: over $100K AND at least 5% of the
+      // baseline. Smaller gaps are mostly timing and rounding differences between the
+      // published total and the itemized grants (as the About page states).
+      if (residualAmount > 100000 && residualAmount >= 0.05 * effectivePublishedTotal) {
         const category = RESIDUAL_CATEGORIES[grantmakerKey] || 'Other';
         const pctNotItemized = ((residualAmount / effectivePublishedTotal) * 100).toFixed(0);
 

@@ -26,6 +26,7 @@ import { scrapeFoundersPledge } from './scrapers/founders-pledge';
 import { scrapeCooperativeAI } from './scrapers/cooperative-ai';
 import { scrapeLightconeCommons } from './scrapers/lightcone-commons';
 import { deduplicateGrants } from './dedup';
+import { netGiveWellCofunding, netSffFliShares } from './cofunded';
 import { recordNoLongerPublic } from './no-longer-public';
 import { computeResiduals } from './residuals';
 import { isOutOfScope } from './scope';
@@ -126,6 +127,15 @@ async function main() {
   const allGrants = results.flatMap(r => r.grants);
   console.log(`Combined: ${allGrants.length} total grants from ${results.length} sources`);
 
+  // Co-funders' shares of GiveWell grants stay under GiveWell (see cofunded.ts).
+  const { flagged: cofunded } = netGiveWellCofunding(allGrants);
+  if (cofunded.length) {
+    console.log(`GiveWell co-funding: ${cofunded.length} co-funder row(s), $${(cofunded.reduce((s, g) => s + g.amount, 0) / 1e6).toFixed(1)}M, counted under GiveWell`);
+  }
+
+  const { netted: sffNetted } = netSffFliShares(allGrants);
+  if (sffNetted.length) console.log(`SFF rows with FLI's share netted (FLI lists it): ${sffNetted.map(g => g.recipient).join(', ')}`);
+
   const outOfScope = allGrants.filter(isOutOfScope);
   const outOfScopeAmount = outOfScope.reduce((s, g) => s + g.amount, 0);
   console.log(`Out of scope (non-EA focus areas): ${outOfScope.length} grants, $${(outOfScopeAmount / 1e6).toFixed(1)}M dropped`);
@@ -135,7 +145,11 @@ async function main() {
 
   // ─── Phase 3: Residual Grants ───────────────────────────────
   console.log('── Phase 3: Residual Computation ──');
-  const { residuals, stats: residualStats } = computeResiduals([...dedupedGrants, ...outOfScope]);
+  // Rows shown under another funder (GiveWell) are still part of their own funder's
+  // published total, so they count as known when residuals are computed.
+  const attributedElsewhere = allGrants.filter(g => g.exclude_from_total && !isOutOfScope(g));
+  const knownForBaselines = [...dedupedGrants, ...outOfScope, ...attributedElsewhere];
+  const { residuals, stats: residualStats } = computeResiduals(knownForBaselines);
   console.log();
 
   // LTFF funds part of each Lightcone Commons round. Once EA Funds publishes those
@@ -173,9 +187,12 @@ async function main() {
   // Grants the previous run had that the sources no longer publish (removed, or renamed /
   // revised so they no longer match) go to the local no-longer-public record. Residual rows
   // are recomputed every run, so they're left out.
-  if (fs.existsSync(leanPath)) {
+  // Rows the pipeline itself drops (de-duplication, co-funding) are still published, so
+  // anything still in the raw scrape isn't logged. Pass --skip-public-diff when a pipeline
+  // change (not a source change) rewrites rows, e.g. a parser fix that changes amounts.
+  if (fs.existsSync(leanPath) && !process.argv.includes('--skip-public-diff')) {
     const key = (g: Grant) => [g.grantmaker, g.recipient, g.amount, g.date].join('|');
-    const now = new Set(finalGrants.map(key));
+    const now = new Set([...finalGrants, ...allGrants].map(key));
     const previous = JSON.parse(fs.readFileSync(leanPath, 'utf8')) as Grant[];
     const dropped = previous.filter(g => !g.is_residual && !now.has(key(g)));
     if (dropped.length) console.log(`\n${dropped.length} grant(s) from the previous run are no longer in the sources as published.`);
@@ -196,7 +213,7 @@ async function main() {
 
   // Summarize by grantmaker and year
   const byGM = new Map<string, Map<string, number>>();
-  const knownByGM = computeKnownTotals([...dedupedGrants, ...outOfScope]);
+  const knownByGM = computeKnownTotals(knownForBaselines);
   for (const g of finalGrants) {
     const year = g.date.slice(0, 4);
     if (!byGM.has(g.grantmaker)) byGM.set(g.grantmaker, new Map());
@@ -233,13 +250,16 @@ async function main() {
 
   console.log('-'.repeat(20 + years.length * 10));
 
-  // Grand totals
+  // Grand totals. Baselines include money each funder routed through GiveWell, which the
+  // database shows under GiveWell; it's added back here so coverage compares like with like.
   const yearTotals = years.map(y => {
     let total = 0;
     for (const [, ym] of byGM) total += ym.get(y) || 0;
+    for (const g of attributedElsewhere) if (g.date.startsWith(y)) total += g.amount;
     return total;
   });
   console.log(padR('TOTAL (scraped)', 20) + yearTotals.map(t => padL(fmtM(t), 10)).join(''));
+  console.log(padR('  incl. via GiveWell', 20) + years.map(y => padL(fmtM(attributedElsewhere.filter(g => g.date.startsWith(y)).reduce((s, g) => s + g.amount, 0)), 10)).join(''));
 
   const baselineTotals = years.map(y => {
     let total = 0;

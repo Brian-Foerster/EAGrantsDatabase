@@ -17,7 +17,7 @@
     "SS",
     "ZM"
    ],
-   "scrapedAt": "2026-12-01T22:46:56.075Z",
+   "scrapedAt": "2026-12-06T21:57:43.597Z",
    "targets": [
     {
      "id": "a6d6aef0-cb19-4b62-80c4-d7db4917d175",
@@ -104,11 +104,12 @@
      }
     },
     {
-     "id": "e61f07c5-962e-454b-93c8-fb7068d11ab0",
+     "id": "b8e4b0c0-3879-4483-80cd-d03f36a85fff",
      "name": "Secure AI Project",
      "type": "current_501c4",
      "amount": 858064,
      "evaluators": {
+      "LL": 315116,
       "SS": 858064,
       "ZM": 416667
      }
@@ -955,7 +956,7 @@
     },
     {
      "id": "186f0628-047e-4b98-815c-973995410cd2",
-     "name": "Rachel Farley starts an ambitious comms / special projects operation",
+     "name": "Rachel Farley+ / Proto-org",
      "type": "individual",
      "amount": 20000,
      "evaluators": {

@@ -8,7 +8,7 @@
     "scrape": "tsx scripts/scrape-all.ts",
     "import-csv": "tsx scripts/import-csv.ts",
     "export-csv": "tsx scripts/export-csv.ts",
-    "build:data": "tsx scripts/build-data.ts",
+    "build:data": "tsx scripts/build-data.ts && tsx scripts/build-orgs.ts",
     "tag:subcats": "tsx scripts/tag-subcategories.ts",
     "build": "npm run build:data && next build",
     "start": "next start",
@@ -16,7 +16,9 @@
     "refresh:manifund": "tsx scripts/refresh-manifund.ts",
     "refresh:aistof": "tsx scripts/refresh-aistof.ts",
     "refresh:sunlight": "tsx scripts/refresh-sunlight.ts",
-    "refresh:bluedot": "tsx scripts/refresh-bluedot.ts"
+    "refresh:bluedot": "tsx scripts/refresh-bluedot.ts",
+    "build:orgs": "tsx scripts/build-orgs.ts",
+    "refresh:orgs": "tsx scripts/refresh-orgs.ts"
   },
   "keywords": [],
   "author": "",

@@ -210,6 +210,82 @@ export function dedupeCoefficientDuplicates(grants: Grant[]): { grants: Grant[];
   return { grants: grants.filter(g => !drop.has(g.id)), removed: drop.size };
 }
 
+// The project part of a title: "Org — Project (2024)" -> "project". The archive CSV
+// prefixes titles with the organisation and often adds a year; the live index doesn't.
+function projectTitle(title: string): string {
+  return decodeHtmlEntities(title || '')
+    .replace(/^.+?\s+[—–]\s+/, '')
+    .toLowerCase()
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+// Titles that many unrelated grants share, so a title match alone proves nothing.
+const GENERIC_TITLE = /^(general support|general operating support|operating support|operating expenses|operating costs|core support|research|research expenses|project support|support)$/;
+
+/**
+ * Pair the archive CSV's rows with the live search index's rows for the same grant.
+ * The two list the same grant differently when Coefficient later revised the amount,
+ * renamed the grantee (a PI, a fiscal sponsor, a rebrand), or left the CSV's
+ * organisation blank, so the amount|month|org bucket above misses them.
+ *
+ * Two records are the same grant when they share the award month and project title
+ * and EITHER the recipients are compatible (by name, or by the CSV title's "Org —"
+ * prefix) OR the title is specific, the amounts are equal and only one CSV row fits.
+ * Matching is one-to-one, so two separate grants with the same title and month (two
+ * individuals, say) each keep their own row. The CSV row is kept for its richer title
+ * and co-funders; it takes the live index's amount, because the CSV is a frozen
+ * archive and the index shows the current figure.
+ */
+export function pairArchiveWithLiveIndex(grants: Grant[]): {
+  grants: Grant[]; removed: number; revised: { id: string; from: number; to: number }[];
+} {
+  const csv = grants.filter(g => !isAlgoliaGrant(g));
+  const byKey = new Map<string, Grant[]>();
+  for (const c of csv) {
+    const t = projectTitle(c.title);
+    if (t.length < 4) continue;
+    const k = `${c.date.slice(0, 7)}|${t}`;
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k)!.push(c);
+  }
+  const csvPrefix = (c: Grant) => c.title.match(/^(.+?)\s+[—–]\s+/)?.[1] || '';
+  // Programme grants paying many people: "Various recipients" (CSV) = "Various
+  // Individuals" (index) = "Scholarship (Various)".
+  const isVarious = (name: string) => /\bvarious\b/i.test(name);
+  const sameGrantee = (c: Grant, a: Grant) => orgCompatible(c.recipient, a.recipient)
+    || orgCompatible(csvPrefix(c), a.recipient) || (isVarious(c.recipient) && isVarious(a.recipient));
+  const used = new Set<string>();
+  const drop = new Set<string>();
+  const revised: { id: string; from: number; to: number }[] = [];
+  const pair = (c: Grant, a: Grant) => {
+    used.add(c.id);
+    drop.add(a.id);
+    if (Math.round(c.amount) !== Math.round(a.amount)) {
+      revised.push({ id: c.id, from: c.amount, to: a.amount });
+      c.amount = a.amount;
+    }
+    if (!c.url && a.url) c.url = a.url;
+    c.exclude_from_total = c.exclude_from_total || a.exclude_from_total;
+  };
+  const algolia = grants.filter(isAlgoliaGrant);
+  const candidates = (a: Grant) => (byKey.get(`${a.date.slice(0, 7)}|${projectTitle(a.title)}`) || []).filter(c => !used.has(c.id));
+  // Pass 1: compatible recipients (prefer an exact amount when several fit).
+  for (const a of algolia) {
+    const fits = candidates(a).filter(c => sameGrantee(c, a));
+    const c = fits.find(x => Math.round(x.amount) === Math.round(a.amount)) || fits[0];
+    if (c) pair(c, a);
+  }
+  // Pass 2: renamed grantee — specific title, same amount, a single candidate.
+  for (const a of algolia) {
+    if (drop.has(a.id) || GENERIC_TITLE.test(projectTitle(a.title))) continue;
+    const fits = candidates(a).filter(c => Math.round(c.amount) === Math.round(a.amount));
+    if (fits.length === 1) pair(fits[0], a);
+  }
+  return { grants: grants.filter(g => !drop.has(g.id)), removed: drop.size, revised };
+}
+
 /**
  * Coefficient's CSV lists some grants, mostly to individuals, under the organisation
  * "Unknown", but the title usually names the grantee: "Haindavi Kandarpa — Exploratory
@@ -232,9 +308,13 @@ function toMonthStartFromEpoch(epochSeconds?: number): string {
   return `${y}-${m}-01`;
 }
 
+// Grant pages on coefficientgiving.org are broken, and the index sometimes hands out
+// links on Coefficient's development host (env-coefficientgiving-dev.kinsta.cloud),
+// which 404. Either way the grant falls back to its fund page.
 function isBrokenCoefficientGrantUrl(url?: string): boolean {
   if (!url) return false;
-  return /^https?:\/\/coefficientgiving\.org\/grants\//i.test(url);
+  if (!/^https?:\/\/(www\.)?coefficientgiving\.org\//i.test(url)) return true;
+  return /^https?:\/\/(www\.)?coefficientgiving\.org\/grants\//i.test(url);
 }
 
 async function fetchAlgoliaGrants(): Promise<AlgoliaGrant[]> {
@@ -380,10 +460,15 @@ export async function scrapeOpenPhil(): Promise<ScrapeResult> {
     if (focusArea) descParts.push(`Focus area: ${focusArea}`);
     const description = descParts.length > 1 ? descParts.join('. ') : '';
 
+    // A blank organisation (mostly grants to individuals) is named from the title here,
+    // before any matching, so the de-duplication below sees the real grantee.
+    const orgName = decodeHtmlEntities(r['Organization Name'] || '').trim();
+    const recipient = !orgName || orgName.toLowerCase() === 'unknown' ? recipientFromTitle(grantTitle) : orgName;
+
     const grant: Grant = {
       id: `cg-${String(i).padStart(5, '0')}`,
-      title: grantTitle || `Grant to ${decodeHtmlEntities(r['Organization Name'] || 'Unknown')}`,
-      recipient: decodeHtmlEntities(r['Organization Name'] || 'Unknown'),
+      title: grantTitle || `Grant to ${recipient}`,
+      recipient,
       amount,
       currency: 'USD',
       date,
@@ -465,19 +550,18 @@ export async function scrapeOpenPhil(): Promise<ScrapeResult> {
     console.log(`[Coefficient] Removed ${removed} intra-source duplicates (CSV/Algolia overlap)`);
   }
 
-  // Name grantees recorded as "Unknown" from their titles. Done after the de-duplication
-  // above, which matches records on the organisation name as published.
-  let named = 0;
-  for (const g of dedupedGrants) {
-    if (g.recipient.trim().toLowerCase() !== 'unknown') continue;
-    g.recipient = recipientFromTitle(g.title);
-    named += 1;
+  // Pair archive rows with live-index rows for the same grant (revised amounts, renamed
+  // grantees) that the amount-keyed pass above can't see.
+  const paired = pairArchiveWithLiveIndex(dedupedGrants);
+  if (paired.removed > 0) {
+    const delta = paired.revised.reduce((s, r) => s + r.to - r.from, 0);
+    console.log(`[Coefficient] Paired ${paired.removed} archive/live-index duplicates; ${paired.revised.length} took the live amount (net ${delta >= 0 ? '+' : '-'}$${(Math.abs(delta) / 1e6).toFixed(1)}M)`);
   }
-  if (named > 0) console.log(`[Coefficient] Named ${named} "Unknown" grantees from their titles`);
+  const finalGrants = paired.grants;
 
   // Log year breakdown
   const byYear: Record<string, number> = {};
-  dedupedGrants.forEach(g => {
+  finalGrants.forEach(g => {
     const y = g.date.slice(0, 4);
     byYear[y] = (byYear[y] || 0) + 1;
   });
@@ -485,7 +569,7 @@ export async function scrapeOpenPhil(): Promise<ScrapeResult> {
 
   return {
     source: 'coefficient-giving',
-    grants: dedupedGrants,
+    grants: finalGrants,
     errors,
     scrapedAt: new Date().toISOString(),
   };

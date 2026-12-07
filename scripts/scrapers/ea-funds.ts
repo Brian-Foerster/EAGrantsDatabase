@@ -208,7 +208,41 @@ async function fetchPayoutUrls(): Promise<string[]> {
   return [...new Set(urls)];
 }
 
-async function scrapePayoutReports(existingKeys: Set<string>): Promise<Grant[]> {
+const monthIndex = (iso: string) => Number(iso.slice(0, 4)) * 12 + Number(iso.slice(5, 7) || '7');
+
+// Some API grantees carry a payment date: "One Acre Fund - 10/3/2022". Split it off the
+// name and use it as the grant's date (more precise than the round's quarter).
+export function splitGranteeDate(grantee: string): { name: string; date?: string } {
+  const m = grantee.match(/^(.*?)\s+-\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/);
+  if (!m) return { name: grantee };
+  return { name: m[1].trim(), date: `${m[4]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` };
+}
+
+// Grants already listed, by amount|fund, with each one's name core and month. Payout
+// reports name grantees a little differently from the API ("Shrimp Welfare Project" vs
+// "Shrimp Welfare Project, Ltd"; "Humánny pokrok" vs "Humánny pokrok (Humane progress)").
+type Listed = Map<string, { core: string; month: number }[]>;
+function nameCore(name: string): string {
+  return normalizeRecipient(name.replace(/\(.*?\)/g, ' '))
+    .replace(/\b(the|inc|incorporated|ltd|limited|llc|gmbh|e v|cic|ngo)\b/g, ' ')
+    .replace(/\s+/g, '');
+}
+function sameName(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const [s, l] = a.length <= b.length ? [a, b] : [b, a];
+  return s.length >= 5 && l.startsWith(s);
+}
+function addListed(listed: Listed, name: string, amount: number, fund: string, month: number) {
+  const key = `${Math.round(amount)}|${fund}`;
+  listed.set(key, [...(listed.get(key) || []), { core: nameCore(name), month }]);
+}
+function isListed(listed: Listed, name: string, amount: number, fund: string, month: number): boolean {
+  const core = nameCore(name);
+  return (listed.get(`${Math.round(amount)}|${fund}`) || []).some(e => sameName(e.core, core) && Math.abs(e.month - month) <= 6);
+}
+
+async function scrapePayoutReports(existingKeys: Listed): Promise<Grant[]> {
   const payoutUrls = await fetchPayoutUrls();
   console.log(`[EA Funds] Found ${payoutUrls.length} payout pages in sitemap`);
 
@@ -232,9 +266,11 @@ async function scrapePayoutReports(existingKeys: Set<string>): Promise<Grant[]> 
       for (const item of items) {
         const parsed = parseGrantItem(item);
         if (!parsed) continue;
-        const key = `${normalizeRecipient(parsed.recipient)}|${Math.round(parsed.amount)}|${date.slice(0, 4)}|${fundName}`;
-        if (existingKeys.has(key)) continue;
-        existingKeys.add(key);
+        // A payout report published early in a year lists grants the API dates to the
+        // previous year's last round, so match within six months rather than by year.
+        const reportMonth = monthIndex(date || normalizeDate(cleanTitle));
+        if (isListed(existingKeys, parsed.recipient, parsed.amount, fundName, reportMonth)) continue;
+        addListed(existingKeys, parsed.recipient, parsed.amount, fundName, reportMonth);
 
         grants.push({
           id: makeGrantId('eaf-payout', index++, parsed.recipient),
@@ -279,9 +315,11 @@ export async function scrapeEAFunds(): Promise<ScrapeResult> {
   console.log(`[EA Funds] Parsed ${records.length} records`);
 
   const grants: Grant[] = [];
-  const existingKeys = new Set<string>();
+  const existingKeys: Listed = new Map();
   for (let i = 0; i < records.length; i++) {
     const r = records[i];
+    const split = splitGranteeDate(r.grantee || '');
+    r.grantee = split.name;
 
     const amount = parseDollarAmount(r.amount);
     if (amount <= 0) {
@@ -289,7 +327,7 @@ export async function scrapeEAFunds(): Promise<ScrapeResult> {
       continue;
     }
 
-    const date = parseRound(r.round);
+    const date = split.date || parseRound(r.round);
     if (!date) {
       // Fall back to year field
       const fallbackDate = r.year ? `${r.year}-07-01` : '';
@@ -300,9 +338,7 @@ export async function scrapeEAFunds(): Promise<ScrapeResult> {
     }
 
     const fundName = normalizeFundName(r.fund);
-    const dateKey = (date || `${r.year}-07-01`).slice(0, 4);
-    const dedupKey = `${normalizeRecipient(r.grantee || 'Anonymous')}|${Math.round(amount)}|${dateKey}|${fundName}`;
-    existingKeys.add(dedupKey);
+    addListed(existingKeys, r.grantee || 'Anonymous', amount, fundName, monthIndex(date || `${r.year}-07-01`));
 
     // Build a meaningful title from grantee + fund, keep full description separate
     const descText = r.description || '';

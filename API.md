@@ -141,12 +141,20 @@ match our totals, exclude regrants whose upstream is already in your sum.
 ### `recipient-orgs.json` (Org Financials)
 
 A separate dataset powering the Org Financials view: per-organization financial
-statements (income / expenses / assets / liabilities by fiscal year), assembled
-from 990 filings and charity registers.
+statements (income / expenses / assets / liabilities by filing period), assembled
+from 990 filings and charity registers by `scripts/build-orgs.ts` (see
+DATA_SOURCES.md, "Org Financials"). Each filing has `year` (the calendar year its
+period ends in), `period_end` (`YYYY-MM`), `income` (contributions where reported,
+else total revenue), `total_revenue`, `contributions`, `expenses`, `assets`,
+`liabilities`, `net_assets`, and `grants` (tracked EA grants attributed to it, after
+carry-forward). `period_months` is set when a period is not 12 months, and
+`short_period: true` when it is under 11 (no grant share is computed for those).
+Inferred filings (`inferred: true`) stand in for periods with grants but no filing.
 
 ```json
 {
   "generated_at": "...",
+  "filings_fetched_at": "...",
   "org_count": 000,
   "filing_count": 000,
   "orgs": [

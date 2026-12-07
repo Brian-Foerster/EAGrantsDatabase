@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.1",
-  "totalGrants": 8385,
-  "totalAmount": 8645911914.34142,
+  "totalGrants": 8145,
+  "totalAmount": 8210236655.141428,
   "grantmakers": [
     "Coefficient Giving",
+    "Founders Pledge",
     "GiveWell",
     "Lightcone Commons",
-    "Founders Pledge",
     "Sentinel Bio",
     "OpenAI Foundation",
     "SFF",
@@ -218,5 +218,5 @@
     "earliest": "2012-07-01",
     "latest": "2026-12-01"
   },
-  "lastUpdated": "2026-12-01T22:47:10.541Z"
+  "lastUpdated": "2026-12-06T21:58:48.510Z"
 }

@@ -10,15 +10,18 @@ import { fetchWithRetry, saveRawData, parseDollarAmount, withTextFragment } from
 
 const RECOMMENDATIONS_URL = 'https://survivalandflourishing.fund/recommendations';
 
-function parseAmount(raw: string): number {
+/**
+ * An amount cell can hold one funder's grant or several joined by "and" — one per
+ * funder named in the Source column ("Jaan Tallinn & Dustin Moskovitz": "$37,000 and
+ * $166,000"). Each part may carry a matching pledge ("$29,000 +$277,000‡"), which is
+ * conditional on outside fundraising and is left out. Returns the sum of the parts.
+ */
+export function parseAmount(raw: string): number {
   if (!raw) return 0;
-
-  // Handle matching pledges: "$1,535,000 +$500,000‡" → take base amount only
-  const baseMatch = raw.match(/^\$?([\d,]+)/);
-  if (baseMatch) {
-    return parseDollarAmount(baseMatch[1]);
-  }
-  return parseDollarAmount(raw);
+  return raw.split(/\s+and\s+/i).reduce((sum, part) => {
+    const base = part.trim().match(/^\$?([\d,]+)/);
+    return sum + (base ? parseDollarAmount(base[1]) : 0);
+  }, 0);
 }
 
 function roundToDate(round: string): string {
@@ -93,6 +96,7 @@ export async function scrapeSFF(): Promise<ScrapeResult> {
         if (receivingCharity && receivingCharity !== org) descParts.push(`Receiving charity: ${receivingCharity}`);
         descParts.push(`Round: ${round}`);
         if (source) descParts.push(`Source: ${source}`);
+        if (/\sand\s/i.test(amountStr)) descParts.push(`Amounts by funder: ${amountStr.replace(/\s+\+\$[\d,]+‡/g, '')}`);
 
         const grant: Grant = {
           id: `sff-${String(grants.length).padStart(5, '0')}`,

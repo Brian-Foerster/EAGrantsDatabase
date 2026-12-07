@@ -13,8 +13,10 @@ export interface StaleBaseline {
 export function computeKnownTotals(grants: Grant[]): Map<string, Map<string, number>> {
   const knownTotals = new Map<string, Map<string, number>>();
 
+  // `exclude_from_total` rows (money shown under GiveWell) still count: they are part of
+  // their own funder's published total.
   for (const g of grants) {
-    if (g.is_residual || g.exclude_from_total || g.outside_baseline) continue;
+    if (g.is_residual || g.outside_baseline) continue;
     const year = g.date.slice(0, 4);
     if (!knownTotals.has(g.grantmaker)) knownTotals.set(g.grantmaker, new Map());
     const yearMap = knownTotals.get(g.grantmaker)!;

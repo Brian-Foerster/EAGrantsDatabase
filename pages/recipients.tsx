@@ -58,7 +58,7 @@ const CIH = CVH - CB - CT;  // inner height
 type Metric = 'income' | 'expenses' | 'assets' | 'liabilities';
 
 const METRIC_LABELS: Record<Metric, string> = {
-  income: 'Revenue', expenses: 'Expenses', assets: 'Assets', liabilities: 'Liabilities',
+  income: 'Income', expenses: 'Expenses', assets: 'Assets', liabilities: 'Liabilities',
 };
 const METRIC_COLORS: Record<Metric, string> = {
   income: '#10b981',
@@ -78,6 +78,10 @@ interface Filing {
   grants: number | null;
   grants_carryforward?: boolean;
   inferred?: boolean;
+  total_revenue?: number | null;
+  period_end?: string;
+  period_months?: number;
+  short_period?: boolean;
 }
 
 interface Org {
@@ -177,7 +181,7 @@ function orgUrl(org: Org): string | null {
 const GRANTS_COLOR = '#a7f3d0'; // emerald-200 — substantially lighter than income (#10b981 emerald-500)
 
 function BarChartWithAxis({ entries, color, currency = 'USD', minYear, maxYear, idPrefix = 'bc' }: {
-  entries: { year: number; income: number; inferred?: boolean; grants?: number; grantsCf?: boolean }[];
+  entries: { year: number; income: number; inferred?: boolean; grants?: number; grantsCf?: boolean; shortMonths?: number }[];
   color: string;
   currency?: string;
   minYear?: number;
@@ -219,7 +223,9 @@ function BarChartWithAxis({ entries, color, currency = 'USD', minYear, maxYear, 
   const inferredByYear: Record<number, boolean> = {};
   const grantsByYear: Record<number, number> = {};
   const grantsCfByYear: Record<number, boolean> = {};
+  const shortByYear: Record<number, number> = {};
   entries.forEach(e => {
+    if (e.shortMonths) shortByYear[e.year] = e.shortMonths;
     incomeByYear[e.year] = e.income;
     inferredByYear[e.year] = !!e.inferred;
     if (e.grants) grantsByYear[e.year] = e.grants;
@@ -288,7 +294,7 @@ function BarChartWithAxis({ entries, color, currency = 'USD', minYear, maxYear, 
         const barH = Math.max(0.5, (income / yMax) * CIH);
         const x = xStart + i * (barW + gap);
         const barY = CT + CIH - barH;
-        const tooltip = `${year}: ${formatIncome(income, currency)}${isInferred ? ' (known EA grants only — actual revenue could be higher)' : ''}`;
+        const tooltip = `${year}: ${formatIncome(income, currency)}${isInferred ? ' (known EA grants only — actual income could be higher)' : ''}`;
         if (isInferred) {
           const extH = Math.min(14, Math.max(0, barY - CT));
           const extTop = barY - extH;
@@ -316,7 +322,9 @@ function BarChartWithAxis({ entries, color, currency = 'USD', minYear, maxYear, 
         }
         const grants = grantsByYear[year];
         const grantsH = grants ? Math.min(barH, Math.max(1, (Math.min(grants, income) / yMax) * CIH)) : 0;
-        const grantsTooltip = grants ? ` (${formatIncome(grants, currency)} from tracked EA grants${grantsCfByYear[year] ? ', carryforward-adjusted' : ''})` : '';
+        const grantsTooltip = grants
+          ? ` (${formatIncome(grants, currency)} from tracked EA grants${grantsCfByYear[year] ? ', carryforward-adjusted' : ''})`
+          : shortByYear[year] ? ` (${shortByYear[year]}-month filing period; EA grants not compared)` : '';
         return (
           <g key={year}>
             {/* Full revenue bar in light mint */}
@@ -411,6 +419,7 @@ function OrgCard({ org, globalMinYear, globalMaxYear, globalMetric, cardRef, glo
         inferred: !!f.inferred,
         grants: m === 'income' && !f.inferred && f.grants ? f.grants * mult : undefined,
         grantsCf: m === 'income' && !f.inferred && f.grants_carryforward ? true : undefined,
+        shortMonths: !f.inferred && f.short_period ? f.period_months : undefined,
       };
     });
 
@@ -765,16 +774,16 @@ export default function Recipients() {
   const downloadFilteredCsv = () => {
     const headers = [
       'name', 'legal_name', 'category', 'country', 'currency', 'ein', 'cc_number',
-      'year', 'income', 'contributions', 'expenses', 'assets', 'liabilities',
-      'net_assets', 'ea_grants', 'inferred',
+      'year', 'period_end', 'period_months', 'income', 'total_revenue', 'contributions', 'expenses',
+      'assets', 'liabilities', 'net_assets', 'ea_grants', 'inferred',
     ];
     const rows: (string | number | null)[][] = [];
     filteredOrgs.forEach(o => {
       [...o.filings].sort((a, b) => a.year - b.year).forEach(f => {
         rows.push([
           o.name, o.legal_name, o.category, o.country, o.currency, o.ein, o.cc_number,
-          f.year, f.income, f.contributions, f.expenses, f.assets, f.liabilities,
-          f.net_assets, f.grants, f.inferred ? 'true' : '',
+          f.year, f.period_end ?? null, f.period_months ?? (f.inferred ? null : 12), f.income, f.total_revenue ?? null,
+          f.contributions, f.expenses, f.assets, f.liabilities, f.net_assets, f.grants, f.inferred ? 'true' : '',
         ]);
       });
     });
@@ -1048,7 +1057,7 @@ export default function Recipients() {
     <>
       <Head>
         <title>Org Financials — EA Grants Database</title>
-        <meta name="description" content="Annual revenue and income for EA-adjacent organizations from public financial filings" />
+        <meta name="description" content="Annual income and spending for EA-adjacent organizations from public financial filings" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script data-goatcounter="https://brian-foerster.goatcounter.com/count" async src="//gc.zgo.at/count.js" />
       </Head>
@@ -1070,7 +1079,7 @@ export default function Recipients() {
             Org Financials
           </h1>
           <p style={{ ...styles.subtitle, fontSize: isMobile ? '13px' : '18px' }}>
-            Annual revenue and income for {orgs.length} EA-adjacent organizations, from IRS Form 990 (US) and UK Charity Commission filings.
+            Annual income and spending for {orgs.length} EA-adjacent organizations, from IRS Form 990 (US) and UK Charity Commission filings.
           </p>
         </header>
 
@@ -1233,7 +1242,7 @@ export default function Recipients() {
             {globalMetric === 'income' && (
               <span style={{ marginLeft: isPhonePortrait ? 0 : 'auto', ...(isPhonePortrait ? { flexBasis: '100%' } : {}), fontSize: '12px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
                 {[
-                  { sw: GRANTS_COLOR, label: 'Total revenue' },
+                  { sw: GRANTS_COLOR, label: 'Income' },
                   { sw: METRIC_COLORS.income, label: 'From tracked EA grants' },
                   { sw: 'linear-gradient(to top, rgba(16,185,129,0.7), rgba(16,185,129,0.04))', label: 'only EA grants available' },
                 ].map(({ sw, label }) => (

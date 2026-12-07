@@ -68,7 +68,11 @@ attribute those to the EA Grants Database.
 | **Coverage** | 2017–2025 |
 | **Update frequency** | Quarterly (after each funding round) |
 
-**How it works:** A single HTTP GET to the API returns a CSV with columns: `id, fund, description, grantee, amount, round, published, year, highlighted`. The `round` field (e.g., "2025 Q3") is converted to a date. Funds are mapped to the sector taxonomy via `scripts/mappings/eaf-funds.json`. We also scrape payout report pages (from the public sitemap) to capture grants that appear on the site before they land in the API. Payout grants are parsed from the "All Grants We Approved" lists on each report page and deduplicated against the API.
+**How it works:** A single HTTP GET to the API returns a CSV with columns: `id, fund, description, grantee, amount, round, published, year, highlighted`. The `round` field (e.g., "2025 Q3") is converted to a date. Funds are mapped to the sector taxonomy via `scripts/mappings/eaf-funds.json`. We also scrape payout report pages (from the public sitemap) to capture grants that appear on the site before they land in the API. Payout grants are parsed from the "All Grants We Approved" lists on each report page and deduplicated against the API: a payout grant is dropped when the API has a grant from the same fund with the same amount, a matching name (ignoring parentheticals and "Ltd"/"Inc", or one name a prefix of the other) and a date within six months. (A report published early in a year lists grants the API dates to the previous year's last round, so matching by calendar year missed them.)
+
+A few API grantees carry a payment date in the name ("One Acre Fund - 10/3/2022"); the date is split off and used as the grant's date.
+
+**GiveWell co-funding:** GHDF grants that are part of a GiveWell grant listing "Effective Altruism Funds" among its funders are counted under GiveWell (see Deduplication below).
 
 - Long-Term Future Fund → LTXR
 - EA Infrastructure Fund → Meta
@@ -92,9 +96,15 @@ attribute those to the EA Grants Database.
 
 **How it works:** We scrape the official Coefficient Giving Grants Archive CSV, which is published at `coefficientgiving.org`. This replaced the previous GitHub archive which only had data through October 2024. To capture newer grants not yet reflected in the CSV (and to attach per-grant URLs), we also pull the public Algolia grants index used on Coefficient’s site and merge any additional grants.
 
+The CSV is a frozen archive (its newest grant is from September 2025); the index is live. The two often list the same grant differently, so after the exact `org|amount|month` match they are paired one-to-one (`pairArchiveWithLiveIndex` in `open-phil.ts`) on award month plus project title (the CSV's "Org —" prefix and any "(2024)" suffix removed), when either:
+- the recipients are compatible (by name, by the CSV title's "Org —" prefix, or both "Various …" programme grants), or
+- the title is specific (not "General Support" and the like), the amounts are equal, and only one CSV row fits (a grant re-filed under a researcher or fiscal sponsor).
+
+The CSV row is kept for its richer title and co-funders and takes the index's amount, which reflects later revisions (e.g. Rational Animations, Feb 2024: CSV $1,495,355, index $2,095,355). CSV rows with a blank organisation (mostly grants to individuals) are named from their title *before* matching. Grant-page links on any host other than `coefficientgiving.org` (the index sometimes returns its development host) are dropped like the site's broken grant pages.
+
 CSV columns: `Grant, Organization Name, Focus Area, Amount, Date, Details`. The `Focus Area` field is mapped to the sector taxonomy via `scripts/mappings/op-focus-areas.json`. Date is in "Month Year" format (e.g., "October 2024").
 
-**Deduplication:** Grants with focus area containing "GiveWell" are flagged `exclude_from_total = true` to avoid double-counting with GiveWell's own data. This removes ~170 grants.
+**Deduplication:** Grants through the GiveWell channel (focus area containing "GiveWell", or a GiveWell top-charity recipient/program) are flagged `exclude_from_total = true` to avoid double-counting with GiveWell's own data. This removes ~170 grants (~$1.2B). They still count toward Coefficient's annual totals in the residual step.
 
 **Out of scope:** Coefficient's US policy focus areas (Criminal Justice Reform, Housing Policy Reform, Land Use Reform, Immigration Policy, Macroeconomic Stabilization Policy, Innovation Policy, Abundance & Growth) are dropped in `scripts/scrape-all.ts`, using the list in `scripts/scope.ts`, consistent with leaving out other grantmakers' non-EA grants. They are still passed to the residual step as known grants, so Coefficient's published annual totals (which include them) are not backfilled with an equivalent unitemized residual. The dropped count and amount are written to `lib/out-of-scope-summary.json` for the About page.
 
@@ -104,7 +114,7 @@ CSV columns: `Grant, Organization Name, Focus Area, Amount, Date, Details`. The 
 - Inside Philanthropy reports Open Phil "directed over $100 million to causes from donors besides Good Ventures in 2024" ([Inside Philanthropy, Nov 2025](https://www.insidephilanthropy.com/home/open-philanthropy-is-now-coefficient-giving-heres-what-has-and-hasnt-changed))
 - The MCF 2025 memo lists Open Phil at "~$650M" ([EA Forum](https://forum.effectivealtruism.org/posts/dm2uawLLeLbY8WNKM/updates-on-the-effective-giving-ecosystem-mcf-2025-memo))
 
-We use $650M as a conservative estimate. Prior years (2014–2023) use the EA historical grantmaking spreadsheet figures.
+We use $650M as a conservative estimate. Prior years (2014–2023) use the EA historical grantmaking spreadsheet figures. These totals include grants to GiveWell-recommended charities.
 
 ---
 
@@ -121,7 +131,7 @@ We use $650M as a conservative estimate. Prior years (2014–2023) use the EA hi
 
 **How it works:** The recommendations page contains a single `<table>` with all historical grants. Parsed with cheerio. Columns: `Round, Source, Organization, Amount, Receiving Charity, Purpose`.
 
-The `Round` field (e.g., "SFF-2024") is converted to a date. Amounts with matching pledges (e.g., "$1,535,000 +$500,000‡") use only the base amount. All SFF grants are categorized as LTXR.
+The `Round` field (e.g., "SFF-2024") is converted to a date. An amount cell holds one amount per funder named in `Source`, joined by "and" (`Jaan Tallinn & Dustin Moskovitz`: "$37,000 and $166,000"); these are summed. Matching pledges ("$1,535,000 +$500,000‡") are conditional and excluded. The per-funder split is kept in the description. When a source names FLI and FLI's own grants list also has that grant (AI Impacts, 2023), FLI's share is taken off the SFF row so it is counted once (`netSffFliShares` in `scripts/cofunded.ts`). All SFF grants are categorized as LTXR.
 
 **Reliability:** Good. Stable HTML structure. Occasionally the amount column includes footnote markers that need parsing.
 
@@ -419,11 +429,15 @@ Giving's and SFF's earlier grants to FLI: FLI's grant program is funded from its
 
 ### Deduplication (`scripts/dedup.ts`)
 
-Two layers:
+Before `dedup.ts`, `scripts/cofunded.ts` handles co-funded GiveWell grants. GiveWell's CSV lists every funder of a grant (`funders[]`). When it names another tracked grantmaker, that grantmaker's own record of its share is flagged `exclude_from_total`, so the money is counted once, under GiveWell (which made the grant), as with Coefficient's GiveWell channel:
+- **EA Funds GHDF:** GHDF rows to the same recipient (or an exact-amount payment to a fiscal sponsor, e.g. GDI Solutions for the Agency Fund) within four months, up to the GiveWell grant's amount. Pure Earth, July 2021: GiveWell $8M = GHDF $5.67M + Coefficient $2.13M.
+- **Coefficient Giving:** only an exact-amount twin to the same recipient, since Coefficient also makes direct grants to many GiveWell grantees.
 
-1. **Source-level flags:** Grants marked `exclude_from_total = true` are removed. Currently used for Coefficient Giving's "GiveWell-recommended charities" focus area grants (~152 grants), which would otherwise double-count with GiveWell's own data.
+Then two layers:
 
-2. **Cross-source fuzzy matching:** For grants to the same recipient (normalized) within the same year with amounts within 10%, the duplicate is merged. The surviving grant gains a `funders[]` array listing all co-funding sources. This catches ~43 duplicates.
+1. **Source-level flags:** Grants marked `exclude_from_total = true` are removed (Coefficient's GiveWell channel, and the co-funded shares above). They are still passed to the residual step as known grants of their own funder.
+
+2. **Cross-source fuzzy matching:** For grants to the same recipient (normalized) within the same year with amounts within 10%, the duplicate is merged. The surviving grant gains a `funders[]` array listing all co-funding sources.
 
 ### Residual Computation (`scripts/residuals.ts`)
 
@@ -433,7 +447,11 @@ For each grantmaker with published annual totals in `scripts/mappings/annual-tot
 Residual = Published Annual Total − Sum(Itemized Grants for that year)
 ```
 
-A residual grant is generated only if the gap exceeds $100K. Baseline total is `max(published annual total, known itemized total)` to prevent stale annual totals from creating negative coverage artifacts. Residual grants are marked `is_residual = true` with the calculation in `residual_note`.
+"Itemized grants" here means every known grant of that grantmaker: the ones shown, plus its out-of-scope grants and the ones counted under GiveWell (`exclude_from_total`), because the published totals include them.
+
+A residual grant is generated only if the gap exceeds both $100K and 5% of the baseline; smaller gaps are mostly timing and rounding between published totals and itemized grants. Baseline total is `max(published annual total, known itemized total)` to prevent stale annual totals from creating negative coverage artifacts. Residual grants are marked `is_residual = true` with the calculation in `residual_note`.
+
+**Never raise a published total to match the scraped total.** `annual-totals.json` holds the published figures. The runtime `max()` already handles a year whose itemized grants exceed its published total; a raised baseline would instead turn every later de-duplication fix into an equal "unitemized" residual. (Totals raised this way in 2026 were restored to the published figures in December 2026.)
 
 ### Category Taxonomy
 
@@ -497,10 +515,13 @@ npm run refresh:manifund -- --write  # Manifund projects + ACX review list
 npm run refresh:bluedot -- --write   # BlueDot rapid grants + career-transition total
 npm run refresh:aistof -- --write    # AISTOF's share of Manifund projects (after refresh:manifund)
 npm run refresh:sunlight -- --write  # Sunlight Fund's share of Manifund projects (after refresh:manifund)
+npm run refresh:orgs       # Org Financials filings: ProPublica + Charity Commission
 npm run tag:subcats        # list NEW recipients needing sub-categories
                            #   → tag them, then: npm run tag:subcats validate
-npm run build              # rebuild public/data + the site
+npm run build              # rebuild public/data (incl. Org Financials) + the site
 ```
+
+`npm run scrape -- --skip-public-diff` skips the no-longer-public log for a run where a pipeline change (not a source change) rewrites rows, such as a parser fix that changes amounts; otherwise those rows would be logged as if the sources had dropped them.
 
 **Only currently public information is published.** When a source stops publishing a grant
 (a Manifund project made private, a grant dropped from a funder's database, a published total
@@ -545,9 +566,25 @@ after it is submitted.
 
 Practical cadence: **check in January and again in March** for the prior fiscal
 year's filings, which captures most extension filers; expect good coverage by
-mid-year. Organisations with non-calendar fiscal years (tracked per-org as
-`fy_end_month`) shift accordingly, so a given fiscal year never arrives all at
-once.
+mid-year. Organisations with non-calendar fiscal years shift accordingly, so a
+given fiscal year never arrives all at once.
+
+### Org Financials (`public/data/recipient-orgs.json`)
+
+| File | Role |
+|---|---|
+| `data/orgs/registry.json` | The organisations shown: EIN (US) or charity number (GB), category, notes, and `grant_aliases` (grant-recipient names that refer to the organisation beyond what name normalisation matches). |
+| `data/orgs/filings.json` | Cached filings, written by `npm run refresh:orgs`. US: ProPublica's API (`filings_with_data`, plus the period ends of `filings_without_data`, and the IRS ruling date). GB: the Charity Commission register extract (period start and end, registration date). Kept in the repo because the Charity Commission's history extract only carries about five years. |
+| `scripts/build-orgs.ts` | Builds the public file from the two files above and `public/data/grants.min.json`; runs as part of `npm run build:data`. No network access. |
+
+How it is built:
+- **Income** is contributions and grants received when the filing reports it (US 990), else total revenue / gross income. Total revenue includes investment gains and losses (FLI: $549.5M in 2021, −$85.6M in 2022). Total revenue is kept as `total_revenue`.
+- **Grant matching:** recipient names are normalised (case, punctuation, a leading "The", a trailing "Inc"/"Ltd"/"LLC", parentheticals such as "(AMF)", EA Funds date suffixes), so "Against Malaria Foundation (AMF)" matches. A recipient name that would match two organisations fails the build.
+- **Periods:** each filing is its own period, ending at its `period_end`; it starts after the previous filing's end (US) or at its stated start (GB). Grants go to the period containing their date, so year-end changes are followed (EV Foundation USA moved to a June year-end in 2021). Filings are labelled by the calendar year their period ends in. Grants after the last filing go to 12-month periods continuing from it, shown as inferred bars.
+- **Short periods** (under 11 months: a first return, or the stub of a year-end change; a first return is also cut short by the registration or IRS ruling date when that falls inside it) get `short_period: true` and `period_months`, show no grant overlay, and carry their grants into the next period.
+- **Carry-forward:** a period's grants above its income carry into the next one or two periods' headroom, then are deposited in full, so nothing is dropped.
+
+Build checks (the build fails if either breaks): every cached filing appears as a real (not inferred) filing year; and each organisation's grant figures add back up to the grants matched to it in `grants.min.json`. `npm run build:orgs -- --check` rebuilds in memory and fails if the committed file differs from what its inputs produce.
 
 ---
 
@@ -604,7 +641,7 @@ The FTX Future Fund committed approximately $160M in grants during 2022 before t
 
 ## Validation
 
-The pipeline prints a validation report comparing scraped totals against baseline annual totals. Baseline uses `max(published, known itemized)` for each grantmaker-year and reports stale published baselines when itemized grants exceed published totals. Dollar coverage should be ~100% (within rounding). This validates that itemized grants + residuals account for the baseline funding universe. It does not validate itemization depth.
+The pipeline prints a validation report comparing scraped totals against baseline annual totals. Baseline uses `max(published, known itemized)` for each grantmaker-year and reports stale published baselines when itemized grants exceed published totals. Grants counted under GiveWell are added back to their own funder's side of the comparison (the `incl. via GiveWell` row), since the baselines include them. Dollar coverage should be ~100% (within rounding). This validates that itemized grants + residuals account for the baseline funding universe. It does not validate itemization depth.
 
 ---
 

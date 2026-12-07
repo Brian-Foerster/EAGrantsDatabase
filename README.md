@@ -102,7 +102,7 @@ The application uses a build-time data pipeline to generate optimized static ass
 npm run build
 
 # This runs two steps:
-# 1. npm run build:data  - Generates JSON files
+# 1. npm run build:data  - Generates JSON files (grants, aggregates, Org Financials)
 # 2. next build          - Creates static export in out/
 ```
 
