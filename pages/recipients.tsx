@@ -1,6 +1,7 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { useWindowWidth } from '@/lib/use-window-width';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import Link from 'next/link';
 import React from 'react';
 import ReactECharts from 'echarts-for-react';
@@ -12,540 +13,23 @@ import { yAxisRange, formatMillions } from '@/lib/chart-axis';
 import {
   LEGEND_COLUMN_PX, LEGEND_TEXT_PX, legendRightOffset, closeTooltipOnSecondTap, useDividerHiddenOnWrap,
 } from '@/lib/chart-shared';
+import {
+  type Metric, type Org, US_CPI, METRIC_LABELS, METRIC_COLORS, CATEGORY_COLORS, CATEGORY_DISPLAY,
+  CATEGORY_FULL_NAME, COUNTRY_DISPLAY, CATEGORY_ORDER, formatIncome, toUsd, shownOnCard,
+  orgPath, metricEntries, latestEntry, Sparkline,
+} from '@/lib/org-financials';
 
 const BUILD_VERSION = process.env.NEXT_PUBLIC_BUILD_TIME || Date.now().toString();
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const REPO_URL = 'https://github.com/Brian-Foerster/EAGrantsDatabase';
 const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSceNe8T97Z36LvBmepyid68MYbyairBvZucnZFlREGROSBOZA/viewform';
 
-// Annual average GBP/USD rates (source: Bank of England / FRED)
-const GBP_USD_RATES: Record<number, number> = {
-  2010: 1.546, 2011: 1.604, 2012: 1.585, 2013: 1.564,
-  2014: 1.648, 2015: 1.529, 2016: 1.355, 2017: 1.289,
-  2018: 1.335, 2019: 1.277, 2020: 1.284, 2021: 1.376,
-  2022: 1.237, 2023: 1.244, 2024: 1.281, 2025: 1.286,
-};
-const GBP_USD_FALLBACK = 1.27;
 
-// CPI multipliers to express nominal amounts in constant 2025 prices, indexed
-// so the most recent full year = 1.0 (same convention as the grants database).
-// US_CPI matches the grants DB's figures (BLS CPI-U All Items, 2025 avg ≈ 322.6
-// vs 2024 ≈ 314.2 → +2.67%); UK_CPI (ONS CPI All Items 2015=100, 2025 avg 138.4
-// vs 2024 133.9 → +3.36%) is used for GBP-denominated orgs so real values use the
-// right index. 2026 is partial → held at 1.0.
-const US_CPI: Record<number, number> = {
-  2010: 1.49, 2011: 1.45, 2012: 1.42, 2013: 1.40, 2014: 1.38, 2015: 1.38,
-  2016: 1.36, 2017: 1.32, 2018: 1.29, 2019: 1.26, 2020: 1.25, 2021: 1.19,
-  2022: 1.11, 2023: 1.07, 2024: 1.03, 2025: 1.00, 2026: 1.00,
-};
-const UK_CPI: Record<number, number> = {
-  2010: 1.55, 2011: 1.49, 2012: 1.45, 2013: 1.41, 2014: 1.39, 2015: 1.39,
-  2016: 1.37, 2017: 1.34, 2018: 1.30, 2019: 1.28, 2020: 1.27, 2021: 1.24,
-  2022: 1.14, 2023: 1.06, 2024: 1.03, 2025: 1.00, 2026: 1.00,
-};
-function cpiMultiplier(year: number, currency: string): number {
-  return (currency === 'GBP' ? UK_CPI : US_CPI)[year] ?? 1.0;
-}
+const useLayoutEffectOnClient = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-// viewBox coordinate system for all org charts
-const CVW = 360;  // chart viewBox width
-const CVH = 168;  // chart viewBox height
-const CL  = 52;   // left margin (y-axis labels)
-const CB  = 22;   // bottom margin (x-axis labels)
-const CT  = 10;   // top margin (room for top label)
-const CIW = CVW - CL;       // inner width
-const CIH = CVH - CB - CT;  // inner height
-
-type Metric = 'income' | 'expenses' | 'assets' | 'liabilities';
-
-const METRIC_LABELS: Record<Metric, string> = {
-  income: 'Income', expenses: 'Expenses', assets: 'Assets', liabilities: 'Liabilities',
-};
-const METRIC_COLORS: Record<Metric, string> = {
-  income: '#10b981',
-  expenses: '#f97316',
-  assets: '#3b82f6',
-  liabilities: '#ef4444',
-};
-
-interface Filing {
-  year: number;
-  income: number | null;
-  contributions: number | null;
-  expenses: number | null;
-  assets: number | null;
-  liabilities: number | null;
-  net_assets: number | null;
-  grants: number | null;
-  grants_carryforward?: boolean;
-  inferred?: boolean;
-  total_revenue?: number | null;
-  period_end?: string;
-  period_months?: number;
-  short_period?: boolean;
-}
-
-interface Org {
-  name: string;
-  legal_name: string | null;
-  category: string;
-  detail_category: string;
-  country: string;
-  currency: string;
-  source: string;
-  ein: string | null;
-  cc_number: string | null;
-  notes: string | null;
-  fy_end_month?: number;
-  grant_names?: string[];
-  filings: Filing[];
-}
-
-const CATEGORY_COLORS: Record<string, string> = {
-  GH: '#10b981', LTXR: '#f59e0b', AW: '#8b5cf6',
-  Meta: '#06b6d4', Climate: '#14b8a6', Policy: '#ef4444', Other: '#3a6ea5',
-};
-
-const CATEGORY_DISPLAY: Record<string, string> = {
-  GH: 'Global Health', LTXR: 'Long-Term / X-Risk', AW: 'Animal Welfare',
-  Meta: 'EA Meta', Climate: 'Climate', Policy: 'Policy', Other: 'Other',
-};
-// Full names, as the grants database uses them; shown when hovering a legend entry.
-const CATEGORY_FULL_NAME: Record<string, string> = {
-  GH: 'Global Health & Development', LTXR: 'Long-Term & Existential Risk',
-  Meta: 'EA Community & Infrastructure',
-};
-
-const COUNTRY_DISPLAY: Record<string, string> = {
-  US: 'United States', GB: 'United Kingdom',
-};
-
-const CATEGORY_ORDER = ['GH', 'LTXR', 'AW', 'Meta', 'Climate', 'Policy', 'Other'];
-
-function niceMax(value: number): number {
-  if (value <= 0) return 0;
-  const magnitude = Math.pow(10, Math.floor(Math.log10(value)));
-  const n = value / magnitude;
-  const step = n <= 1 ? 1 : n <= 1.5 ? 1.5 : n <= 2 ? 2 : n <= 3 ? 3 : n <= 5 ? 5 : n <= 8 ? 8 : 10;
-  return step * magnitude;
-}
-
-function formatIncome(amount: number, currency: string): string {
-  const sym = currency === 'GBP' ? '£' : '$';
-  if (amount >= 1e9) return `${sym}${(amount / 1e9).toFixed(2)}B`;
-  if (amount >= 1e6) return `${sym}${(amount / 1e6).toFixed(1)}M`;
-  if (amount >= 1e3) return `${sym}${(amount / 1e3).toFixed(0)}K`;
-  return `${sym}${amount.toLocaleString()}`;
-}
-
-function formatYTick(val: number, currency: string): string {
-  const sym = currency === 'GBP' ? '£' : '$';
-  if (val === 0) return `${sym}0`;
-  if (val >= 1e9) return `${sym}${(val / 1e9).toFixed(1)}B`;
-  if (val >= 1e6) return `${sym}${(val / 1e6).toFixed(0)}M`;
-  if (val >= 1e3) return `${sym}${(val / 1e3).toFixed(0)}K`;
-  return `${sym}${val}`;
-}
-
-function getLatestFiling(filings: Filing[]): Filing | null {
-  const withIncome = filings.filter(f => f.income != null && f.income > 0);
-  if (!withIncome.length) return null;
-  return withIncome.reduce((a, b) => (a.year > b.year ? a : b));
-}
-
-function toUsd(amount: number, currency: string, year?: number): number {
-  if (currency !== 'GBP') return amount;
-  const rate = year ? (GBP_USD_RATES[year] ?? GBP_USD_FALLBACK) : GBP_USD_FALLBACK;
-  return amount * rate;
-}
-
-// An inferred bar stands in for a missing filing using that year's tracked grants. For a
-// financial year still in progress that is only the grants so far, which reads as a collapse
-// in income, so cards leave those years out (the grants still count in the aggregate chart).
-function shownOnCard(org: Org, f: Filing): boolean {
-  if (!f.inferred) return true;
-  const fyEnd = new Date(Date.UTC(f.year, org.fy_end_month ?? 12, 0, 23, 59, 59));
-  return fyEnd < new Date();
-}
-
-function orgUrl(org: Org): string | null {
-  if (org.ein) return `https://projects.propublica.org/nonprofits/organizations/${org.ein}`;
-  if (org.cc_number) {
-    return 'https://register-of-charities.charitycommission.gov.uk/charity-search'
-      + '?p_p_id=uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet&p_p_lifecycle=0&p_p_state=maximized&p_p_mode=view'
-      + `&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_regId=${org.cc_number}`
-      + '&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_subId=0';
-  }
-  return null;
-}
-
-const GRANTS_COLOR = '#a7f3d0'; // emerald-200 — substantially lighter than income (#10b981 emerald-500)
-
-function BarChartWithAxis({ entries, color, currency = 'USD', minYear, maxYear, idPrefix = 'bc' }: {
-  entries: { year: number; income: number; inferred?: boolean; grants?: number; grantsCf?: boolean; shortMonths?: number }[];
-  color: string;
-  currency?: string;
-  minYear?: number;
-  maxYear?: number;
-  idPrefix?: string;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<{ x: number; y: number; text: string; year: number } | null>(null);
-  // Anchor the tooltip to the bar (not the cursor) and only reposition when the
-  // hovered bar actually changes, so sweeping across bars glides instead of
-  // jittering. cx/topY are SVG coords, converted to container px on hover.
-  const showBar = (year: number, cx: number, topY: number, text: string) => () => {
-    setHover(prev => {
-      if (prev && prev.year === year) return prev; // same bar — no re-render
-      const rect = containerRef.current?.getBoundingClientRect();
-      if (!rect) return prev;
-      const scale = rect.width / CVW;
-      // The tooltip is centered on the bar (translate(-50%)) and is at most
-      // ~200px wide, so clamp its center to keep it inside the chart box —
-      // otherwise edge-year bars push it past the card and it gets clipped.
-      const half = 100; // half of maxWidth
-      const pad = 4;
-      let x = cx * scale;
-      x = rect.width >= 2 * (half + pad)
-        ? Math.max(half + pad, Math.min(x, rect.width - half - pad))
-        : rect.width / 2;
-      return { x, y: topY * scale, text, year };
-    });
-  };
-  const hideTip = () => setHover(null);
-
-  if (entries.length < 1) return null;
-
-  const effectiveMin = minYear ?? Math.min(...entries.map(e => e.year));
-  const effectiveMax = maxYear ?? Math.max(...entries.map(e => e.year));
-  const totalYears = effectiveMax - effectiveMin + 1;
-
-  const incomeByYear: Record<number, number> = {};
-  const inferredByYear: Record<number, boolean> = {};
-  const grantsByYear: Record<number, number> = {};
-  const grantsCfByYear: Record<number, boolean> = {};
-  const shortByYear: Record<number, number> = {};
-  entries.forEach(e => {
-    if (e.shortMonths) shortByYear[e.year] = e.shortMonths;
-    incomeByYear[e.year] = e.income;
-    inferredByYear[e.year] = !!e.inferred;
-    if (e.grants) grantsByYear[e.year] = e.grants;
-    if (e.grantsCf) grantsCfByYear[e.year] = true;
-  });
-
-  const localMax = Math.max(...entries.map(e => e.income));
-  // Inferred bars draw a fade extension (up to 14px) above the bar to signal
-  // "actual revenue likely higher". If the tallest bar is inferred it can hit
-  // the chart ceiling, leaving no room for that fade — so reserve headroom
-  // above the tallest inferred bar before snapping to a nice axis maximum.
-  const inferredMax = Math.max(0, ...entries.filter(e => e.inferred).map(e => e.income));
-  const headroomFloor = inferredMax > 0 ? inferredMax / (1 - 15 / CIH) : 0;
-  const yMax = niceMax(Math.max(localMax, headroomFloor));
-
-  const yTicks = [0, yMax / 2, yMax];
-
-  const gap = 3;
-  const barW = Math.min(38, Math.max(5, Math.floor((CIW - (totalYears - 1) * gap) / totalYears)));
-  const totalUsedW = totalYears * barW + (totalYears - 1) * gap;
-  const xStart = CL + (CIW - totalUsedW) / 2;
-
-  const xLabelSet = new Set([effectiveMin, effectiveMax]);
-  if (totalYears > 4) xLabelSet.add(Math.round((effectiveMin + effectiveMax) / 2));
-
-  const tickY = (tick: number) => CT + CIH - (tick / yMax) * CIH;
-
-  return (
-    <div ref={containerRef} style={{ position: 'relative' }} onMouseLeave={hideTip}>
-    <svg
-      viewBox={`0 0 ${CVW} ${CVH}`}
-      style={{ width: '100%', display: 'block' }}
-      preserveAspectRatio="xMidYMid meet"
-    >
-      {/* Grid lines */}
-      {yTicks.map(tick => (
-        <line
-          key={tick}
-          x1={CL} y1={tickY(tick)} x2={CVW} y2={tickY(tick)}
-          stroke={tick === 0 ? '#cbd5e1' : '#e5e7eb'}
-          strokeWidth={1}
-        />
-      ))}
-
-      {/* Y-axis labels */}
-      {yTicks.map(tick => (
-        <text
-          key={tick}
-          x={CL - 4} y={tickY(tick) + 4}
-          textAnchor="end"
-          fontSize={13}
-          fontWeight={500}
-          fill="#64748b"
-          fontFamily={FONT_FAMILY}
-        >
-          {formatYTick(tick, currency)}
-        </text>
-      ))}
-
-      {/* Bars */}
-      {Array.from({ length: totalYears }, (_, i) => {
-        const year = effectiveMin + i;
-        const income = incomeByYear[year];
-        if (!income) return null;
-        const isInferred = inferredByYear[year];
-        const barH = Math.max(0.5, (income / yMax) * CIH);
-        const x = xStart + i * (barW + gap);
-        const barY = CT + CIH - barH;
-        const tooltip = `${year}: ${formatIncome(income, currency)}${isInferred ? ' (known EA grants only — actual income could be higher)' : ''}`;
-        if (isInferred) {
-          const extH = Math.min(14, Math.max(0, barY - CT));
-          const extTop = barY - extH;
-          const fgId = `${idPrefix}-fg-${year}`;
-          const egId = `${idPrefix}-eg-${year}`;
-          return (
-            <g key={year}>
-              <defs>
-                <linearGradient id={fgId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stopColor={color} stopOpacity={0.30} />
-                  <stop offset="100%" stopColor={color} stopOpacity={0.55} />
-                </linearGradient>
-                <linearGradient id={egId} x1="0" y1={extTop} x2="0" y2={barY} gradientUnits="userSpaceOnUse">
-                  <stop offset="0%"   stopColor={color} stopOpacity={0} />
-                  <stop offset="100%" stopColor={color} stopOpacity={0.32} />
-                </linearGradient>
-              </defs>
-              {extH > 0 && <rect x={x} y={extTop} width={barW} height={extH} fill={`url(#${egId})`} />}
-              <rect x={x} y={barY} width={barW} height={barH} fill={`url(#${fgId})`} rx={1} />
-              {/* Full-column hit area so tooltip fires above the bar too */}
-              <rect x={x} y={CT} width={barW} height={CIH} fill="transparent"
-                onMouseMove={showBar(year, x + barW / 2, barY, tooltip)} />
-            </g>
-          );
-        }
-        const grants = grantsByYear[year];
-        const grantsH = grants ? Math.min(barH, Math.max(1, (Math.min(grants, income) / yMax) * CIH)) : 0;
-        const grantsTooltip = grants
-          ? ` (${formatIncome(grants, currency)} from tracked EA grants${grantsCfByYear[year] ? ', carryforward-adjusted' : ''})`
-          : shortByYear[year] ? ` (${shortByYear[year]}-month filing period; EA grants not compared)` : '';
-        return (
-          <g key={year}>
-            {/* Full revenue bar in light mint */}
-            <rect x={x} y={barY} width={barW} height={barH} fill={GRANTS_COLOR} opacity={0.85} rx={1} />
-            {/* Grants portion — dark green at bottom */}
-            {grantsH > 0 && (
-              <rect x={x} y={barY + barH - grantsH} width={barW} height={grantsH}
-                fill={color} opacity={0.9} />
-            )}
-            {/* Full-column hit area so tooltip fires above the bar too */}
-            <rect x={x} y={CT} width={barW} height={CIH} fill="transparent"
-              onMouseMove={showBar(year, x + barW / 2, barY, `${tooltip}${grantsTooltip}`)} />
-          </g>
-        );
-      })}
-
-      {/* X-axis labels */}
-      {Array.from({ length: totalYears }, (_, i) => {
-        const year = effectiveMin + i;
-        if (!xLabelSet.has(year)) return null;
-        const cx = xStart + i * (barW + gap) + barW / 2;
-        const anchor = year === effectiveMax ? 'end' : year === effectiveMin ? 'start' : 'middle';
-        const lx = year === effectiveMax ? Math.min(cx, CVW - 1) : year === effectiveMin ? Math.max(cx, CL) : cx;
-        return (
-          <text
-            key={year}
-            x={lx} y={CVH - 4}
-            textAnchor={anchor}
-            fontSize={12}
-            fill="#94a3b8"
-            fontFamily={FONT_FAMILY}
-          >
-            {year}
-          </text>
-        );
-      })}
-    </svg>
-      {hover && (
-        <div
-          style={{
-            position: 'absolute',
-            left: hover.x,
-            top: hover.y,
-            transform: 'translate(-50%, calc(-100% - 8px))',
-            transition: 'left 0.12s ease, top 0.12s ease',
-            background: 'rgba(17,24,39,0.92)',
-            color: 'white',
-            fontSize: '11px',
-            lineHeight: 1.35,
-            textAlign: 'center',
-            padding: '4px 7px',
-            borderRadius: '4px',
-            maxWidth: '200px',
-            width: 'max-content',
-            pointerEvents: 'none',
-            zIndex: 5,
-          }}
-        >
-          {hover.text}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function OrgCard({ org, globalMinYear, globalMaxYear, globalMetric, cardRef, glow, adjustInflation }: {
-  org: Org;
-  globalMinYear: number;
-  globalMaxYear: number;
-  globalMetric: Metric;
-  cardRef?: (el: HTMLDivElement | null) => void;
-  glow?: boolean;
-  adjustInflation?: boolean;
-}) {
-  const [metric, setMetric] = useState<Metric>(globalMetric);
-  useEffect(() => { setMetric(globalMetric); }, [globalMetric]);
-
-  const catColor = CATEGORY_COLORS[org.category] || '#9ca3af';
-  const chartColor = METRIC_COLORS[metric];
-  const chartIdPrefix = org.name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
-  const url = orgUrl(org);
-  const isAnomaly = org.notes && /one-time|Vitalik|FTX|clawback|anomaly|unusual/i.test(org.notes);
-
-  const getEntries = (m: Metric) => org.filings
-    .filter(f => shownOnCard(org, f) && f[m] != null && (f[m] as number) > 0)
-    .sort((a, b) => a.year - b.year)
-    .map(f => {
-      const mult = adjustInflation ? cpiMultiplier(f.year, org.currency) : 1;
-      return {
-        year: f.year,
-        income: (f[m] as number) * mult,
-        inferred: !!f.inferred,
-        grants: m === 'income' && !f.inferred && f.grants ? f.grants * mult : undefined,
-        grantsCf: m === 'income' && !f.inferred && f.grants_carryforward ? true : undefined,
-        shortMonths: !f.inferred && f.short_period ? f.period_months : undefined,
-      };
-    });
-
-  const chartEntries = getEntries(metric);
-  const latestReal = chartEntries.filter(e => !e.inferred).at(-1) ?? null;
-  const latest = latestReal ?? (chartEntries.length ? chartEntries[chartEntries.length - 1] : null);
-
-  const sourceLabel = org.source === 'propublica'
-    ? `EIN ${org.ein ? `${org.ein.slice(0, 2)}-${org.ein.slice(2)}` : '—'}`
-    : `CC ${org.cc_number}`;
-  const sourceName = org.source === 'propublica' ? 'ProPublica' : 'Charity Commission';
-
-  const availableMetrics = (['income', 'expenses', 'assets', 'liabilities'] as Metric[])
-    .filter(m => org.filings.some(f => shownOnCard(org, f) && f[m] != null && (f[m] as number) > 0));
-
-  return (
-    <div
-      ref={cardRef}
-      style={{
-        ...styles.orgCard,
-        scrollMarginTop: '16px',
-        // appears quickly, then fades out slowly (asymmetric transition)
-        transition: glow ? 'box-shadow 0.4s ease' : 'box-shadow 1.4s ease-out',
-        // shadow is always present but transparent when idle, so the glow can
-        // animate its alpha smoothly both in and out
-        boxShadow: glow
-          ? '0 0 22px 6px rgba(5,150,105,0.35)'
-          : '0 0 22px 6px rgba(5,150,105,0)',
-      }}
-    >
-      {/* Badges */}
-      <div style={{ display: 'flex', gap: '6px', marginBottom: '10px', flexWrap: 'wrap' }}>
-        <span style={{ ...styles.tagColored, borderColor: catColor, color: catColor }}>
-          {CATEGORY_DISPLAY[org.category] || org.category}
-        </span>
-        <span style={{ ...styles.tagColored, borderColor: '#e2e8f0', color: '#94a3b8', fontSize: '11px' }}>
-          {org.country === 'GB' ? 'UK' : 'US'}
-        </span>
-      </div>
-
-      {/* Name */}
-      <h3 style={styles.cardTitle}>
-        {url
-          ? <a href={url} target="_blank" rel="noopener noreferrer" style={styles.grantTitleLink}>{org.name}</a>
-          : org.name}
-      </h3>
-
-      {/* Metric selector tabs */}
-      {availableMetrics.length > 1 && (
-        <div style={{ display: 'flex', gap: '4px', marginBottom: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-          {availableMetrics.map(m => {
-            const active = metric === m;
-            const mColor = m === 'income' ? catColor : METRIC_COLORS[m];
-            return (
-              <button
-                key={m}
-                onClick={() => setMetric(m)}
-                style={{
-                  padding: '3px 8px', fontSize: '11px', fontWeight: '600',
-                  border: `1px solid ${active ? mColor : '#e2e8f0'}`,
-                  borderRadius: '3px', cursor: 'pointer',
-                  backgroundColor: active ? mColor : 'white',
-                  color: active ? 'white' : '#64748b',
-                  transition: 'all 0.1s',
-                }}
-              >
-                {METRIC_LABELS[m]}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Latest value */}
-      {latest ? (
-        <div style={{ marginBottom: '14px' }}>
-          <span style={{ fontSize: '20px', fontWeight: '700', color: latest.inferred ? '#94a3b8' : '#1a202c' }}>
-            {formatIncome(latest.income, org.currency)}
-          </span>
-          <span style={{ fontSize: '12px', color: '#94a3b8', marginLeft: '6px' }}>{latest.year}</span>
-          {latest.inferred && (
-            <span style={{ fontSize: '11px', color: '#94a3b8', marginLeft: '4px', fontStyle: 'italic' }}>EA grants only</span>
-          )}
-        </div>
-      ) : (
-        <div style={{ marginBottom: '14px', fontSize: '16px', color: '#d1d5db' }}>—</div>
-      )}
-
-      {/* Chart */}
-      {chartEntries.length >= 1 && (
-        <div style={{ marginBottom: '8px' }}>
-          <BarChartWithAxis
-            entries={chartEntries}
-            color={chartColor}
-            currency={org.currency}
-            minYear={globalMinYear}
-            maxYear={globalMaxYear}
-            idPrefix={chartIdPrefix}
-          />
-        </div>
-      )}
-
-      {/* Anomaly note */}
-      {isAnomaly && org.notes && (
-        <div style={{ fontSize: '11px', color: '#64748b', backgroundColor: '#fef9c3', border: '1px solid #fde68a', borderRadius: '4px', padding: '5px 8px', lineHeight: '1.4', marginBottom: '8px' }}>
-          {org.notes}
-        </div>
-      )}
-
-      {/* Footer: cross-link to grants + data source */}
-      <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
-        {org.grant_names && org.grant_names.length > 0 && (
-          <Link href={`/?org=${encodeURIComponent(org.name)}`} style={styles.crossLink}>
-            View EA grants to this org →
-          </Link>
-        )}
-        <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '8px' }}>
-          {url
-            ? <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#3a6ea5', textDecoration: 'none' }}>{sourceLabel} · {sourceName}</a>
-            : <>{sourceLabel} · {sourceName}</>}
-        </div>
-      </div>
-    </div>
-  );
-}
+// Organization | Category | Latest value | Sparkline (category folds under the name on phones).
+const rowColumns = (isMobile: boolean, sparkW: number) =>
+  isMobile ? `minmax(0,1fr) auto ${sparkW}px` : `minmax(0,1fr) 190px 120px ${sparkW}px`;
 
 // Loaded data outlives the page component, so coming back from another page skips the refetch.
 let loadedOrgs: { orgs: Org[]; lastUpdated: string } | null = null;
@@ -564,18 +48,15 @@ export default function Recipients() {
   const [adjustInflation, setAdjustInflation] = useState(false);
   const [globalMetric, setGlobalMetric] = useState<Metric>('income');
   const windowWidth = useWindowWidth();
-  // Deep-link target from the grants DB (?org=<name>). Read synchronously at
-  // first render so we can keep the page hidden until it's positioned, avoiding
-  // a flash of the (unscrolled) top of the list.
-  const [focusOrg] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('org') : null
-  );
-  const [hideForFocus, setHideForFocus] = useState<boolean>(() =>
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('org')
-  );
-  const [glowOrg, setGlowOrg] = useState<string | null>(null);
-  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
-  const didFocus = useRef(false);
+  const [sortBy, setSortBy] = useState<'name' | 'latest'>('name');
+  const router = useRouter();
+  // Old deep links (?org=<name>, from before organizations had their own pages)
+  // go to that organization's page. Hidden meanwhile so the list doesn't flash.
+  const [redirecting, setRedirecting] = useState(false);
+  useLayoutEffectOnClient(() => {
+    const org = new URLSearchParams(window.location.search).get('org');
+    if (org) { setRedirecting(true); router.replace(orgPath(org)); }
+  }, []);
   const fetchAttempted = useRef(false);
 
 
@@ -602,16 +83,16 @@ export default function Recipients() {
     const bd = p.get('bd'); if (bd === 'total' || bd === 'byCategory') setChartBreakdown(bd);
     if (p.get('ea') === '1') setShowEAGrants(true);
     if (p.get('infl') === '1') setAdjustInflation(true);
+    if (p.get('sort') === 'latest') setSortBy('latest');
   }, []);
 
   // Reflect the controls back into the URL. Skip the first run so we never clobber
-  // an incoming ?org= / filter link before the reader above applies.
+  // an incoming filter link before the reader above applies.
   const urlSyncReady = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (!urlSyncReady.current) { urlSyncReady.current = true; return; }
     const p = new URLSearchParams();
-    if (focusOrg) p.set('org', focusOrg);
     if (searchTerm) p.set('q', searchTerm);
     if (selectedCategories.length) p.set('cat', selectedCategories.join(','));
     if (selectedCountries.length) p.set('country', selectedCountries.join(','));
@@ -619,9 +100,10 @@ export default function Recipients() {
     if (chartBreakdown !== 'byCategory') p.set('bd', chartBreakdown);
     if (showEAGrants) p.set('ea', '1');
     if (adjustInflation) p.set('infl', '1');
+    if (sortBy !== 'name') p.set('sort', sortBy);
     const qs = p.toString();
     replaceUrl(window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
-  }, [focusOrg, searchTerm, selectedCategories, selectedCountries, globalMetric, chartBreakdown, showEAGrants, adjustInflation]);
+  }, [searchTerm, selectedCategories, selectedCountries, globalMetric, chartBreakdown, showEAGrants, adjustInflation, sortBy]);
 
   useEffect(() => {
     if (fetchAttempted.current || loadedOrgs) return;
@@ -634,38 +116,6 @@ export default function Recipients() {
       })
       .catch(() => { setLoadError(true); setIsLoading(false); });
   }, []);
-
-  // Deep link from the grants database: once the target card is laid out, jump
-  // straight to it (no animation) then reveal the page. The card is rendered
-  // while hidden, so scrollIntoView still measures its real position.
-  useEffect(() => {
-    if (!focusOrg || didFocus.current || isLoading) return;
-    const el = cardRefs.current.get(focusOrg);
-    if (!el) return; // not rendered yet — re-runs when orgs populate
-    didFocus.current = true;
-    el.scrollIntoView({ block: 'center' });
-    setHideForFocus(false);
-
-    // On multi-column layouts the landed card isn't obvious, so flash a soft
-    // glow. On a single column it fills the width, so skip it as unnecessary.
-    const grid = el.parentElement;
-    const cols = grid
-      ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length
-      : 1;
-    if (cols >= 2) {
-      setGlowOrg(focusOrg);
-      // brief hold, then trigger the slow (1.4s) fade-out
-      const t = setTimeout(() => setGlowOrg(null), 450);
-      return () => clearTimeout(t);
-    }
-  }, [focusOrg, isLoading, orgs]);
-
-  // Safety net: never leave the page hidden (e.g. if the org can't be found).
-  useEffect(() => {
-    if (!hideForFocus) return;
-    const t = setTimeout(() => setHideForFocus(false), 1500);
-    return () => clearTimeout(t);
-  }, [hideForFocus]);
 
   const isPhonePortrait = windowWidth < 480;
   const isMobile = windowWidth < 800;
@@ -1063,8 +513,21 @@ export default function Recipients() {
     );
   }
 
-  const orgsWithData = filteredOrgs.filter(o => o.filings.some(f => f.income != null && f.income > 0));
-  const orgsNoData = filteredOrgs.filter(o => !o.filings.some(f => f.income != null && f.income > 0));
+  const hasData = (o: Org) => o.filings.some(f => f.income != null && f.income > 0);
+  const rows = filteredOrgs.filter(hasData).map(org => {
+    const entries = metricEntries(org, globalMetric, adjustInflation);
+    const latest = latestEntry(entries);
+    return { org, entries, latest, latestUsd: latest ? toUsd(latest.income, org.currency, latest.year) : -1 };
+  });
+  if (sortBy === 'latest') rows.sort((a, b) => b.latestUsd - a.latestUsd);
+  const orgsNoData = filteredOrgs.filter(o => !hasData(o));
+  const sparkW = isPhonePortrait ? 72 : isMobile ? 110 : 180;
+  const sortHeader = (key: 'name' | 'latest', label: string, align: 'left' | 'right' = 'left') => (
+    <button type="button" onClick={() => setSortBy(key)}
+      style={{ ...styles.listHeaderButton, textAlign: align, color: sortBy === key ? '#0f172a' : '#64748b' }}>
+      {label}{sortBy === key ? (key === 'name' ? ' ↑' : ' ↓') : ''}
+    </button>
+  );
 
   return (
     <>
@@ -1073,12 +536,13 @@ export default function Recipients() {
         <meta name="description" content="Annual income and spending for EA-adjacent organizations from public financial filings" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script data-goatcounter="https://brian-foerster.goatcounter.com/count" async src="//gc.zgo.at/count.js" />
+        <style>{`.org-row:hover{background-color:#f8fafc !important}`}</style>
       </Head>
       <HeroGlow rgb="167, 243, 208" x="92%" />
       <main style={{
         ...styles.main,
         padding: mainPadding,
-        opacity: hideForFocus ? 0 : 1,
+        opacity: redirecting ? 0 : 1,
         transition: 'opacity 0.2s ease',
       }}>
         {header}
@@ -1239,34 +703,56 @@ export default function Recipients() {
                 </button>
               );
             })}
-            {globalMetric === 'income' && (
-              <span style={{ marginLeft: isPhonePortrait ? 0 : 'auto', ...(isPhonePortrait ? { flexBasis: '100%' } : {}), fontSize: '12px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                {[
-                  { sw: GRANTS_COLOR, label: 'Income' },
-                  { sw: METRIC_COLORS.income, label: 'From tracked EA grants' },
-                  { sw: 'linear-gradient(to top, rgba(16,185,129,0.7), rgba(16,185,129,0.04))', label: 'only EA grants available' },
-                ].map(({ sw, label }) => (
-                  <span key={label} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span style={{ display: 'inline-block', width: '11px', height: '13px', background: sw, borderRadius: '2px', flexShrink: 0 }} />
-                    {label}
-                  </span>
-                ))}
-              </span>
-            )}
           </div>
-          <div style={styles.cardGrid}>
-            {orgsWithData.map(org => (
-              <OrgCard
-                key={`${org.country}-${org.ein || org.cc_number}`}
-                org={org}
-                globalMinYear={globalMinYear}
-                globalMaxYear={globalMaxYear}
-                globalMetric={globalMetric}
-                cardRef={el => { if (el) cardRefs.current.set(org.name, el); else cardRefs.current.delete(org.name); }}
-                glow={glowOrg === org.name}
-                adjustInflation={adjustInflation}
-              />
-            ))}
+
+          <div style={styles.orgList}>
+            <div style={{ ...styles.orgRow, ...styles.listHeader, gridTemplateColumns: rowColumns(isMobile, sparkW) }}>
+              {sortHeader('name', 'Organization')}
+              {!isMobile && <span>Category</span>}
+              {sortHeader('latest', 'Latest', 'right')}
+              <span style={{ textAlign: 'right' }}>{isPhonePortrait ? '' : `${globalMinYear}–${globalMaxYear}`}</span>
+            </div>
+            {rows.map(({ org, entries, latest }) => {
+              const catColor = CATEGORY_COLORS[org.category] || '#9ca3af';
+              const category = (
+                <span style={{ ...styles.tagColored, borderColor: catColor, color: catColor }}>
+                  {CATEGORY_DISPLAY[org.category] || org.category}
+                </span>
+              );
+              return (
+                <Link
+                  key={`${org.country}-${org.ein || org.cc_number}`}
+                  href={orgPath(org.name)}
+                  className="org-row"
+                  style={{ ...styles.orgRow, gridTemplateColumns: rowColumns(isMobile, sparkW) }}
+                >
+                  <span style={{ minWidth: 0 }}>
+                    <span style={styles.orgRowName}>{org.name}</span>
+                    {isMobile && <span style={{ display: 'block', marginTop: '4px' }}>{category}</span>}
+                  </span>
+                  {!isMobile && <span>{category}</span>}
+                  <span style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                    {latest ? (
+                      <>
+                        <span style={{ fontWeight: 700, color: latest.inferred ? '#94a3b8' : '#1a202c', fontSize: isMobile ? '14px' : '16px' }}>
+                          {formatIncome(latest.income, org.currency)}
+                        </span>
+                        <span style={{ display: 'block', fontSize: '11px', color: '#94a3b8' }}>
+                          {latest.year}{latest.inferred ? ' · EA grants only' : ''}
+                        </span>
+                      </>
+                    ) : <span style={{ color: '#d1d5db' }}>—</span>}
+                  </span>
+                  <span style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <Sparkline entries={entries} color={METRIC_COLORS[globalMetric]}
+                      minYear={globalMinYear} maxYear={globalMaxYear} width={sparkW} height={isMobile ? 30 : 36} />
+                  </span>
+                </Link>
+              );
+            })}
+            {!rows.length && (
+              <div style={{ padding: '24px', textAlign: 'center', color: '#94a3b8' }}>No organizations match these filters.</div>
+            )}
           </div>
 
           {orgsNoData.length > 0 && (
@@ -1275,22 +761,17 @@ export default function Recipients() {
                 No financial data available ({orgsNoData.length})
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {orgsNoData.map(org => {
-                  const url = orgUrl(org);
-                  const color = CATEGORY_COLORS[org.category] || '#9ca3af';
-                  return (
-                    <div
-                      key={`${org.country}-${org.ein || org.cc_number}`}
-                      ref={el => { if (el) cardRefs.current.set(org.name, el); else cardRefs.current.delete(org.name); }}
-                      style={{ padding: '6px 12px', border: '1px solid #e5e7eb', borderRadius: '6px', fontSize: '13px', color: '#4b5563', backgroundColor: 'white', display: 'flex', gap: '8px', alignItems: 'center', scrollMarginTop: '16px' }}
-                    >
-                      {url
-                        ? <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: '#1a202c', textDecoration: 'none' }}>{org.name}</a>
-                        : org.name}
-                      <span style={{ fontSize: '11px', color, fontWeight: 600 }}>{CATEGORY_DISPLAY[org.category]}</span>
-                    </div>
-                  );
-                })}
+                {orgsNoData.map(org => (
+                  <Link
+                    key={`${org.country}-${org.ein || org.cc_number}`}
+                    href={orgPath(org.name)}
+                    className="org-row"
+                    style={{ padding: '6px 12px', border: '1px solid #e5e7eb', borderRadius: '6px', fontSize: '13px', color: '#1a202c', backgroundColor: 'white', display: 'flex', gap: '8px', alignItems: 'center', textDecoration: 'none' }}
+                  >
+                    {org.name}
+                    <span style={{ fontSize: '11px', color: CATEGORY_COLORS[org.category] || '#9ca3af', fontWeight: 600 }}>{CATEGORY_DISPLAY[org.category]}</span>
+                  </Link>
+                ))}
               </div>
             </div>
           )}
@@ -1353,11 +834,11 @@ const styles: { [key: string]: React.CSSProperties } = {
   breakdownTab: { padding: '7px 16px', fontSize: '14px', border: '1px solid #ddd', borderRadius: '4px', backgroundColor: 'white', cursor: 'pointer', color: '#333' },
   breakdownTabActive: { backgroundColor: '#1a202c', color: 'white', borderColor: '#1a202c' },
   chartContainer: { backgroundColor: 'white', padding: '6px 0', borderRadius: '4px', border: '1px solid #e5e7eb' },
-  cardGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px', alignItems: 'start' },
-  orgCard: { backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '8px', padding: '16px', display: 'flex', flexDirection: 'column' },
-  cardTitle: { fontSize: '16px', fontWeight: '700', color: '#1a202c', margin: '0 0 8px', lineHeight: '1.3' },
-  grantTitleLink: { color: '#1a202c', textDecoration: 'none' },
-  crossLink: { display: 'inline-block', fontSize: '12px', fontWeight: '600', color: '#059669', textDecoration: 'none' },
+  orgList: { backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '8px', overflow: 'hidden' },
+  orgRow: { display: 'grid', alignItems: 'center', gap: '16px', padding: '10px 16px', borderTop: '1px solid #f1f5f9', textDecoration: 'none', color: 'inherit', backgroundColor: 'white', transition: 'background-color 0.1s' },
+  orgRowName: { fontSize: '15px', fontWeight: 600, color: '#1a202c', lineHeight: 1.3 },
+  listHeader: { borderTop: 'none', borderBottom: '1px solid #e5e7eb', backgroundColor: '#f9fafb', fontSize: '12px', fontWeight: 600, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em', padding: '8px 16px' },
+  listHeaderButton: { width: '100%', background: 'none', border: 'none', padding: 0, font: 'inherit', textTransform: 'inherit', letterSpacing: 'inherit', cursor: 'pointer' },
   tagColored: { display: 'inline-block', padding: '2px 8px', fontSize: '12px', fontWeight: '600', border: '1px solid', borderRadius: '3px', whiteSpace: 'nowrap' },
   footer: { marginTop: '60px', paddingTop: '40px', borderTop: '1px solid #e5e7eb', textAlign: 'center' },
   footerText: { fontSize: '14px', color: '#666', marginBottom: '10px' },

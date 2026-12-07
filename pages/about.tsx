@@ -610,7 +610,7 @@ export default function About({ stats }: { stats: AboutStats }) {
               about {stats.orgTotal} EA-adjacent organizations that appear as grant recipients, drawn from their
               public regulatory filings. It is meant to show how much money these organizations
               actually take in and spend, and what share of their income comes from tracked EA
-              grants. Each organization card links to that organization's grants in the grants
+              grants. Each organization has its own page with its filings year by year, which links to its grants in the grants
               database, and each grant links back to the recipient's financials.
             </p>
 
