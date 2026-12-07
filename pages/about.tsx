@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useWindowWidth } from '@/lib/use-window-width';
 import Head from 'next/head';
 import Link from 'next/link';
 import { HeroGlow, plainHeader } from '@/lib/hero';
@@ -72,17 +73,8 @@ export const getStaticProps: GetStaticProps<{ stats: AboutStats }> = async () =>
 };
 
 export default function About({ stats }: { stats: AboutStats }) {
-  // Initialize to a constant (not window.innerWidth) so the server and the first
-  // client render agree — avoids a hydration mismatch that can otherwise leave the
-  // width state stuck. The effect below sets the real width immediately after mount.
-  const [windowWidth, setWindowWidth] = useState(400);
+  const windowWidth = useWindowWidth();
 
-  useEffect(() => {
-    const updateWidth = () => setWindowWidth(window.innerWidth);
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
-  }, []);
 
   // Remove legacy cache-bust query param without reloading
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { useWindowWidth } from '@/lib/use-window-width';
 import Head from 'next/head';
 import Link from 'next/link';
 import React from 'react';
@@ -562,9 +563,7 @@ export default function Recipients() {
   const [showEAGrants, setShowEAGrants] = useState(false);
   const [adjustInflation, setAdjustInflation] = useState(false);
   const [globalMetric, setGlobalMetric] = useState<Metric>('income');
-  // Constant initial value so server and first client render agree (no hydration
-  // mismatch); the effect sets the real width immediately after mount.
-  const [windowWidth, setWindowWidth] = useState(400);
+  const windowWidth = useWindowWidth();
   // Deep-link target from the grants DB (?org=<name>). Read synchronously at
   // first render so we can keep the page hidden until it's positioned, avoiding
   // a flash of the (unscrolled) top of the list.
@@ -579,12 +578,6 @@ export default function Recipients() {
   const didFocus = useRef(false);
   const fetchAttempted = useRef(false);
 
-  useEffect(() => {
-    const update = () => setWindowWidth(window.innerWidth);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -1014,6 +1007,25 @@ export default function Recipients() {
   // One stable object, so re-renders that don't change the chart don't rebuild it.
   const chartOptionWithFont = useMemo(() => ({ textStyle: { fontFamily: FONT_FAMILY }, ...chartOption }), [chartOption]);
 
+  const mainPadding = isPhonePortrait ? '12px 12px' : isMobile ? '16px 16px' : isTablet ? '20px 40px' : '20px 80px';
+  // Rendered while loading too, so the page keeps its shape when the data arrives
+  // (a full-screen spinner swapped for the page read as a jump).
+  const header = (
+    <header style={{ ...styles.header, minHeight: isMobile ? '196px' : '244px', padding: isMobile ? '18px 0' : '32px 0', marginBottom: isMobile ? '20px' : '40px' }}>
+      <nav style={styles.nav}>
+        <Link href="/" style={styles.navLink}>Grants Database</Link>
+        <Link href="/recipients" style={{ ...styles.navLink, ...styles.navLinkActive }}>Org Financials</Link>
+        <Link href="/about" style={styles.navLink}>About</Link>
+      </nav>
+      <h1 style={{ ...styles.title, fontSize: isPhonePortrait ? '24px' : isMobile ? '28px' : '48px' }}>
+        Org Financials
+      </h1>
+      <p style={{ ...styles.subtitle, fontSize: isMobile ? '13px' : '18px' }}>
+        Annual income and spending for {orgs.length || ''} EA-adjacent organizations, from IRS Form 990 (US) and UK Charity Commission filings.
+      </p>
+    </header>
+  );
+
   if (isLoading) {
     return (
       <>
@@ -1022,9 +1034,10 @@ export default function Recipients() {
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <style>{`@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}`}</style>
         </Head>
-        <main style={styles.loadingContainer}>
-          <div style={styles.loadingContent}>
-            <h1 style={styles.loadingTitle}>Org Financials</h1>
+        <HeroGlow rgb="167, 243, 208" x="92%" />
+        <main style={{ ...styles.main, padding: mainPadding }}>
+          {header}
+          <div style={{ ...styles.loadingContent, minHeight: '100vh' }}>
             <div style={styles.loadingSpinner} />
             <p style={styles.loadingText}>Loading…</p>
           </div>
@@ -1064,24 +1077,11 @@ export default function Recipients() {
       <HeroGlow rgb="167, 243, 208" x="92%" />
       <main style={{
         ...styles.main,
-        padding: isPhonePortrait ? '12px 12px' : isMobile ? '16px 16px' : isTablet ? '20px 40px' : '20px 80px',
+        padding: mainPadding,
         opacity: hideForFocus ? 0 : 1,
         transition: 'opacity 0.2s ease',
       }}>
-        {/* Header */}
-        <header style={{ ...styles.header, minHeight: isMobile ? '196px' : '244px', padding: isMobile ? '18px 0' : '32px 0', marginBottom: isMobile ? '20px' : '40px' }}>
-          <nav style={styles.nav}>
-            <Link href="/" style={styles.navLink}>Grants Database</Link>
-            <Link href="/recipients" style={{ ...styles.navLink, ...styles.navLinkActive }}>Org Financials</Link>
-            <Link href="/about" style={styles.navLink}>About</Link>
-          </nav>
-          <h1 style={{ ...styles.title, fontSize: isPhonePortrait ? '24px' : isMobile ? '28px' : '48px' }}>
-            Org Financials
-          </h1>
-          <p style={{ ...styles.subtitle, fontSize: isMobile ? '13px' : '18px' }}>
-            Annual income and spending for {orgs.length} EA-adjacent organizations, from IRS Form 990 (US) and UK Charity Commission filings.
-          </p>
-        </header>
+        {header}
 
         {/* Filters */}
         <section style={styles.section}>
@@ -1318,7 +1318,6 @@ export default function Recipients() {
 const styles: { [key: string]: React.CSSProperties } = {
   loadingContainer: { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', backgroundColor: '#f9fafb' },
   loadingContent: { textAlign: 'center', padding: '40px' },
-  loadingTitle: { fontSize: '32px', fontWeight: 'bold', color: '#1a202c', marginBottom: '30px' },
   loadingSpinner: { width: '50px', height: '50px', border: '4px solid #e5e7eb', borderTop: '4px solid #3a6ea5', borderRadius: '50%', margin: '0 auto 20px', animation: 'spin 1s linear infinite' },
   loadingText: { fontSize: '16px', color: '#6b7280' },
   retryButton: { marginTop: '20px', padding: '12px 24px', fontSize: '16px', fontWeight: '600', color: 'white', backgroundColor: '#3a6ea5', border: 'none', borderRadius: '6px', cursor: 'pointer' },

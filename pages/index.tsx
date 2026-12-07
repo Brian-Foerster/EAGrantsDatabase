@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef, useCallback, memo } from 'react';
+import { useWindowWidth } from '@/lib/use-window-width';
 import Head from 'next/head';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
@@ -390,9 +391,7 @@ export default function Home() {
   // "Smaller grantmakers" grouping: expanders in the two filters, and the chart's switch.
   const [smallGmExpanded, setSmallGmExpanded] = useState(false);
   const [smallFundsExpanded, setSmallFundsExpanded] = useState(false);
-  // Constant initial value so server and first client render agree (no hydration
-  // mismatch); the effect sets the real width immediately after mount.
-  const [windowWidth, setWindowWidth] = useState(400);
+  const windowWidth = useWindowWidth();
   const [expandedGrants, setExpandedGrants] = useState<Set<string>>(new Set());
   const [hoverTooltip, setHoverTooltip] = useState<{ text: string; visible: boolean }>({ text: '', visible: false });
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -402,13 +401,6 @@ export default function Home() {
   const grantsSectionRef = useRef<HTMLElement>(null);
   const didScrollToList = useRef(false);
 
-  // Detect viewport width for responsive layout
-  useEffect(() => {
-    const updateWidth = () => setWindowWidth(window.innerWidth);
-    updateWidth();
-    window.addEventListener('resize', updateWidth);
-    return () => window.removeEventListener('resize', updateWidth);
-  }, []);
 
   // Remove legacy cache-bust query param without reloading
   useEffect(() => {
