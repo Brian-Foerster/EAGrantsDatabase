@@ -27,6 +27,7 @@ import { scrapeCooperativeAI } from './scrapers/cooperative-ai';
 import { scrapeLightconeCommons } from './scrapers/lightcone-commons';
 import { deduplicateGrants } from './dedup';
 import { netGiveWellCofunding, netSffFliShares } from './cofunded';
+import { buildViaGiveWell, writeViaGiveWell } from './via-givewell';
 import { recordNoLongerPublic } from './no-longer-public';
 import { computeResiduals } from './residuals';
 import { isOutOfScope } from './scope';
@@ -199,6 +200,7 @@ async function main() {
     recordNoLongerPublic('lib/scraped-grants.json', 'No longer in the source as published (removed, renamed or revised)', dropped);
   }
   fs.writeFileSync(leanPath, JSON.stringify(finalGrants));
+  writeViaGiveWell(buildViaGiveWell(allGrants));
   fs.writeFileSync(
     path.join(process.cwd(), 'lib', 'out-of-scope-summary.json'),
     JSON.stringify({ grants: outOfScope.length, amount: Math.round(outOfScopeAmount) }, null, 2) + '\n'

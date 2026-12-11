@@ -33,7 +33,7 @@ function core(name: string): string {
     .replace(STOP, ' ')
     .replace(/[^a-z0-9]/g, '');
 }
-function sameOrg(a: string, b: string): boolean {
+export function sameOrg(a: string, b: string): boolean {
   const x = core(a), y = core(b);
   if (!x || !y) return false;
   if (x === y) return true;

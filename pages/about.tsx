@@ -106,7 +106,7 @@ export default function About({ stats }: { stats: AboutStats }) {
       }}>
         <header style={{
           ...styles.header,
-          minHeight: isMobile ? '196px' : '244px',
+          minHeight: isMobile ? '216px' : '244px',
           padding: isMobile ? '18px 0' : '32px 0',
           marginBottom: isMobile ? '20px' : '40px'
         }}>
@@ -123,11 +123,11 @@ export default function About({ stats }: { stats: AboutStats }) {
           </nav>
           <h1 style={{
             ...styles.title,
-            fontSize: isPhonePortrait ? '24px' : isMobile ? '28px' : '48px'
+            fontSize: isPhonePortrait ? '30px' : isMobile ? '34px' : '48px'
           }}>About</h1>
           <p style={{
             ...styles.subtitle,
-            fontSize: isMobile ? '13px' : '18px'
+            fontSize: isMobile ? '16px' : '18px'
           }}>
             Sources, methodology, and known limitations of the EA Grants Database and its companion org financials data.
           </p>
@@ -482,7 +482,11 @@ export default function About({ stats }: { stats: AboutStats }) {
               grantmaking</strong>. About $1.2 billion that it granted to GiveWell-recommended
               charities is attributed to GiveWell, since GiveWell is the one that made those grants
               to the charities. Coefficient's own published figures count that money, but in the
-              database it appears only under GiveWell to avoid counting it twice.
+              database it appears only under GiveWell to avoid counting it twice. The exception is
+              selecting Coefficient Giving without GiveWell in the Grantmaker filter: those grants
+              are then added to Coefficient's, marked &ldquo;via GiveWell.&rdquo; Because Coefficient
+              publishes them late, for 2025 onward this also uses GiveWell's records of grants that
+              Coefficient funded alone.
             </p>
 
             <h3 style={styles.subheading}>Residual grants</h3>
@@ -792,7 +796,8 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
   navLinkActive: {
     color: '#0f172a',
-    backgroundColor: 'rgba(15,23,42,0.06)',
+    backgroundColor: 'rgba(15,23,42,0.08)',
+    boxShadow: 'inset 0 0 0 1px #94a3b8',
   },
   title: {
     fontSize: '48px',

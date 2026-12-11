@@ -20,6 +20,7 @@ export interface Grant {
   country?: string;
   topics?: string[];
   exclude_from_total?: boolean;
+  via?: string; // Made through another grantmaker, under which it is normally counted
   // Counted in the database, but NOT part of the grantmaker's published/990 annual
   // total — e.g. Founders Pledge "advised" grants, paid by outside philanthropists on
   // FP's recommendation. Such grants must not reduce the residual for that baseline.

@@ -21,6 +21,26 @@ export function legendRightOffset(names: string[], font: string): number {
   return Math.max(10, Math.round(LEGEND_COLUMN_PX - gap - icon - iconToText - text));
 }
 
+// Legend laid out in rows above the plot (ECharts' plain horizontal legend wraps).
+export const LEGEND_TOP_PX = 36;
+export const LEGEND_ROW_PX = 24;
+/** How many rows a horizontal legend of these names takes in `width` px. */
+export function legendRowCount(names: string[], font: string, width: number): number {
+  if (!names.length) return 0;
+  if (typeof document === 'undefined') return 1;
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  if (!measureCtx) return 1;
+  measureCtx.font = font;
+  const icon = 25, iconToText = 5, itemGap = 10, pad = 10;
+  let rows = 1, x = 0;
+  for (const n of names) {
+    const w = icon + iconToText + Math.min(LEGEND_TEXT_PX, measureCtx.measureText(n).width);
+    if (x > 0 && x + itemGap + w > width - pad) { rows++; x = w; }
+    else x += (x > 0 ? itemGap : 0) + w;
+  }
+  return rows;
+}
+
 // On phones a tap shows a column's tooltip; tapping the same column again closes it.
 export function closeTooltipOnSecondTap(chart: ECharts, isMobile: () => boolean) {
   let tappedIndex: number | null = null;

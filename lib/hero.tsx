@@ -21,6 +21,26 @@ export function HeroGlow({ rgb, x = '85%' }: { rgb: string; x?: string }) {
   return <div aria-hidden="true" style={style} />;
 }
 
+/**
+ * Diagonal blue-to-lavender wash behind the top of the grants database page, fading out
+ * toward the bottom right and, through the mask, along the bottom edge.
+ */
+export function HeroWash() {
+  const style: CSSProperties = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: '640px',
+    pointerEvents: 'none',
+    zIndex: 0,
+    background: 'linear-gradient(135deg, rgba(191,219,254,0.9) 0%, rgba(233,213,255,0.6) 50%, rgba(245,247,250,0) 100%)',
+    maskImage: 'linear-gradient(to bottom, #000 45%, transparent 100%)',
+    WebkitMaskImage: 'linear-gradient(to bottom, #000 45%, transparent 100%)',
+  };
+  return <div aria-hidden="true" style={style} />;
+}
+
 /** Header without a box: transparent, aligned with the page content. */
 export const plainHeader: CSSProperties = {
   textAlign: 'left',

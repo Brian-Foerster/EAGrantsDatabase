@@ -59,6 +59,12 @@ of every grant's `amount`.
 them as "Smaller grantmakers" in its filters and charts; it is a display aid,
 and every grant still carries its own `grantmaker`.
 
+### `via-givewell.min.json`
+
+Coefficient Giving's grants made through GiveWell, in the same format as
+`grants.min.json` plus `"via": "GiveWell"`. `grants.min.json` already counts this money
+under GiveWell, so use this file only in place of GiveWell's grants, never added to them.
+
 ### `grants.min.json`
 
 The full grant list — one array, ~4.8 MB, ~8,500 objects. This is the primary

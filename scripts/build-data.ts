@@ -265,6 +265,7 @@ function createMinimizedGrants(grants: Grant[]) {
     fund: grant.fund,
     url: grant.url,
     description: grant.description || '',
+    ...(grant.via ? { via: grant.via } : {}),
     ...(grant.is_residual ? { is_residual: true } : {}),
     ...(grant.regrant ? { regrant: true, regrant_of: grant.regrant_of } : {}),
   }));
@@ -291,6 +292,15 @@ async function buildData() {
     JSON.stringify(minGrants)
   );
   console.log('✅ Created grants.min.json');
+
+  // Coefficient's grants via GiveWell: a separate file, because grants.min.json already
+  // has this money under GiveWell. See scripts/via-givewell.ts.
+  const viaPath = path.join(process.cwd(), 'lib', 'via-givewell.json');
+  const viaGrants: Grant[] = fs.existsSync(viaPath) ? JSON.parse(fs.readFileSync(viaPath, 'utf8')) : [];
+  fs.writeFileSync(
+    path.join(PUBLIC_DATA_DIR, 'via-givewell.min.json'),
+    JSON.stringify(createMinimizedGrants(viaGrants.map(normalizeGrant)))
+  );
   
   // Full grants and prebuilt search index removed to reduce payload size.
   // If needed later, re-enable here.
