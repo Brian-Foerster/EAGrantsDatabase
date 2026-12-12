@@ -191,8 +191,8 @@
       "legal_name": "Convergent Research Inc",
       "country": "US",
       "ein": "883013217",
-      "category": "global_health_research",
-      "notes": "Focused research organization model; CG/SFF grantee"
+      "category": "biosecurity_nuclear",
+      "notes": "Focused research organizations (incl. biosecurity, AI formal verification); CG/SFF grantee"
     },
     {
       "name": "Council on Strategic Risks",
@@ -295,14 +295,6 @@
       "ein": "471559027",
       "category": "animal_welfare",
       "notes": "Alt-protein and food science R&D; Open Phil grantee"
-    },
-    {
-      "name": "Future of Life Institute",
-      "legal_name": "Future Of Life Institute",
-      "country": "US",
-      "ein": "471052538",
-      "category": "ai_safety",
-      "notes": "2021 income spike (~$550M) and 2022 negative revenue (-$86M) reflect a one-time Vitalik Buterin cryptocurrency donation: crypto appreciated on receipt then crashed in 2022. Normal annual income is $2-3M."
     },
     {
       "name": "GiveDirectly",
@@ -583,7 +575,10 @@
       "country": "US",
       "ein": "934965096",
       "category": "ai_safety",
-      "notes": "Privacy-preserving AI and federated learning; funded by Open Phil"
+      "notes": "Privacy-preserving AI and federated learning; funded by Open Phil",
+      "grant_aliases": [
+        "OpenMined Foundation"
+      ]
     },
     {
       "name": "Ought",
@@ -833,6 +828,52 @@
       "ein": "42718182",
       "category": "animal_welfare",
       "notes": "International animal welfare org; US entity; Open Phil grantee"
+    },
+    {
+      "name": "Centre for the Governance of AI",
+      "legal_name": "Centre For The Governance Of AI Inc",
+      "country": "US",
+      "ein": "994000294",
+      "category": "ai_safety",
+      "notes": "US entity (GovAI Inc); earlier years ran through Oxford's Future of Humanity Institute and a UK company, which have no public filings here.",
+      "grant_aliases": [
+        "Centre for Governance of AI"
+      ]
+    },
+    {
+      "name": "METR",
+      "legal_name": "Model Evaluation and Threat Research",
+      "country": "US",
+      "ein": "991219864",
+      "category": "ai_safety",
+      "notes": "Formerly ARC Evals; spun out of the Alignment Research Center in 2023.",
+      "grant_aliases": [
+        "Model Evaluation and Threat Research"
+      ]
+    },
+    {
+      "name": "Shrimp Welfare Project",
+      "legal_name": "Shrimp Welfare Project Ltd",
+      "country": "GB",
+      "cc_number": "1204414",
+      "category": "animal_welfare",
+      "notes": null
+    },
+    {
+      "name": "VillageReach",
+      "legal_name": "VillageReach",
+      "country": "US",
+      "ein": "912083484",
+      "category": "global_health_delivery",
+      "notes": "Health supply chains and immunization delivery; GiveWell grantee"
+    },
+    {
+      "name": "BRAC USA",
+      "legal_name": "BRAC USA",
+      "country": "US",
+      "ein": "208456741",
+      "category": "global_health_delivery",
+      "notes": "US affiliate of BRAC; GiveWell and Coefficient Giving grants for graduation and health programs"
     }
   ]
 }

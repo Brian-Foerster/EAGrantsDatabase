@@ -45,6 +45,7 @@ function normalizeFundName(fund: string): string {
   const cleaned = fund.trim();
   if (/^EA Meta Fund$/i.test(cleaned)) return 'EA Infrastructure Fund';
   if (/^EA Community Fund$/i.test(cleaned)) return 'EA Infrastructure Fund';
+  if (/^Effective Altruism Infrastructure Fund$/i.test(cleaned)) return 'EA Infrastructure Fund';
   if (/^Global Development Fund$/i.test(cleaned)) return 'Global Health and Development Fund';
   if (/^Far Future Fund$/i.test(cleaned)) return 'Long-Term Future Fund';
   return cleaned;

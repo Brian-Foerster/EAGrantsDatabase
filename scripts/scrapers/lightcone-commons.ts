@@ -160,7 +160,7 @@ function roundGrants(r: Round): Grant[] {
     currency: 'USD',
     date,
     grantmaker: 'Lightcone Commons',
-    description: `${label} round. Amount is a minimum, from the public evaluator orders.`,
+    description: `${label} round.`,
     // Project pages need a login; link the public order that funded it furthest.
     url: `${BASE}/profiles/${Object.entries(t.evaluators).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]}`,
     category: CATEGORY_OVERRIDES[t.name] || 'LTXR',

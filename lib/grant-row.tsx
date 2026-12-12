@@ -4,6 +4,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
+import { orgPath } from '@/lib/org-slug';
 import { tagColors } from '@/lib/tag-style';
 
 // Darkens a colour until it reads as text on white (contrast ≥ 4.5).
@@ -177,7 +178,7 @@ export const GrantRow = memo(function GrantRow({
             {financialsOrg && (
               <div style={styles.expandedRow}>
                 <Link
-                  href={`/recipients?org=${encodeURIComponent(financialsOrg)}`}
+                  href={orgPath(financialsOrg)}
                   style={{ ...styles.expandedLink, fontSize: '14px' }}
                   onClick={e => e.stopPropagation()}
                 >
@@ -212,7 +213,7 @@ export const GrantRow = memo(function GrantRow({
             </div>
           )}
           {financialsOrg && !expanded && (
-            <Link href={`/recipients?org=${encodeURIComponent(financialsOrg)}`} style={styles.crossLink} onClick={e => e.stopPropagation()}>
+            <Link href={orgPath(financialsOrg)} style={styles.crossLink} onClick={e => e.stopPropagation()}>
               View org financials →
             </Link>
           )}
@@ -250,7 +251,7 @@ export const GrantRow = memo(function GrantRow({
       {expanded && financialsOrg && (
         <div style={styles.grantDesktopExpanded}>
           <div style={styles.grantExpandedLinks}>
-            <Link href={`/recipients?org=${encodeURIComponent(financialsOrg)}`} style={styles.expandedLink} onClick={e => e.stopPropagation()}>
+            <Link href={orgPath(financialsOrg)} style={styles.expandedLink} onClick={e => e.stopPropagation()}>
               View org financials →
             </Link>
           </div>

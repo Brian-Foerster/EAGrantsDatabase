@@ -16,7 +16,7 @@ import {
 } from '@/lib/grant-row';
 import { yAxisRange, formatMillions } from '@/lib/chart-axis';
 import {
-  LEGEND_TEXT_PX, LEGEND_TOP_PX, LEGEND_ROW_PX, legendRowCount, closeTooltipOnSecondTap, useDividerHiddenOnWrap,
+  LEGEND_TEXT_PX, LEGEND_TOP_PX, LEGEND_ROW_PX, LEGEND_PLOT_GAP_PX, legendRowCount, closeTooltipOnSecondTap, useDividerHiddenOnWrap,
 } from '@/lib/chart-shared';
 
 // Build timestamp for cache busting (set at build time)
@@ -1255,7 +1255,7 @@ export default function Home() {
     // Desktop: the plot starts below the legend rows (none in the total view).
     const plotTop = (names: string[]) => {
       const rows = legendRows(names);
-      return rows ? `${LEGEND_TOP_PX + rows * LEGEND_ROW_PX + 30}px` : '55px';
+      return rows ? `${LEGEND_TOP_PX + rows * LEGEND_ROW_PX + LEGEND_PLOT_GAP_PX}px` : '55px';
     };
     const top = plotTop(currentLegendNames);
     const gridYear = isMobile
@@ -1346,7 +1346,7 @@ export default function Home() {
       const { showMaxLabel, ...range } = yAxisRange(dataMax);
       return {
         type: 'value' as const,
-        name: isMobile ? '' : (adjustInflation ? '2025 USD ($M)' : 'Amount ($M)'),
+        name: isMobile ? '' : (adjustInflation ? 'Constant 2025 USD' : 'Amount (USD)'),
         ...range,
         nameTextStyle: { fontSize: 12 },
         axisLabel: { fontSize: isMobile ? 11 : 12, showMaxLabel, formatter: formatMillions },
@@ -1962,7 +1962,7 @@ export default function Home() {
                 notMerge={true}
                 onEvents={chartEvents}
                 onChartReady={handleChartReady}
-                style={{ height: isPhonePortrait ? '260px' : isMobile ? '300px' : `${400 + extraLegendRows * LEGEND_ROW_PX}px`, width: '100%' }}
+                style={{ height: isPhonePortrait ? '260px' : isMobile ? '300px' : `${400 + extraLegendRows * LEGEND_ROW_PX + (currentLegendNames.length ? LEGEND_PLOT_GAP_PX - 30 : 0)}px`, width: '100%' }}
                 opts={{ renderer: 'canvas' }}
               />
             </div>

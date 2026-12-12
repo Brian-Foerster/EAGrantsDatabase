@@ -10,6 +10,7 @@
     "EY",
     "LL",
     "NS",
+    "NY2",
     "OH2",
     "RM",
     "RN",
@@ -17,7 +18,7 @@
     "SS",
     "ZM"
    ],
-   "scrapedAt": "2026-12-06T21:57:43.597Z",
+   "scrapedAt": "2026-12-12T05:44:12.253Z",
    "targets": [
     {
      "id": "a6d6aef0-cb19-4b62-80c4-d7db4917d175",
@@ -39,6 +40,7 @@
      "amount": 2142857,
      "evaluators": {
       "LL": 200000,
+      "NY2": 300000,
       "RN": 350000,
       "SS": 1587203,
       "ZM": 2142857
@@ -52,6 +54,7 @@
      "evaluators": {
       "EY": 2000000,
       "NS": 1256609,
+      "NY2": 1000000,
       "OH2": 827070,
       "SS": 1514356,
       "ZM": 500000
@@ -81,12 +84,24 @@
      }
     },
     {
+     "id": "18a047de-fb44-48e4-88d7-faf3df3429d6",
+     "name": "Sparrow Infrastructure",
+     "type": "current_501c3",
+     "amount": 1237040,
+     "evaluators": {
+      "NY2": 1237040,
+      "SS": 302871,
+      "ZM": 400000
+     }
+    },
+    {
      "id": "4473b17a-ce99-45c1-b09b-da13ff1df61d",
      "name": "80,000 Hours",
      "type": "foreign_charity_501c3_equivalence",
-     "amount": 1000000,
+     "amount": 1177786,
      "evaluators": {
       "LL": 100000,
+      "NY2": 1177786,
       "RM": 1000000
      }
     },
@@ -98,6 +113,7 @@
      "evaluators": {
       "LL": 450000,
       "NS": 113526,
+      "NY2": 700000,
       "OH2": 963685,
       "RM": 100000,
       "ZM": 150000
@@ -110,6 +126,7 @@
      "amount": 858064,
      "evaluators": {
       "LL": 315116,
+      "NY2": 858064,
       "SS": 858064,
       "ZM": 416667
      }
@@ -149,6 +166,7 @@
      "amount": 700000,
      "evaluators": {
       "EVN2": 255000,
+      "NY2": 700000,
       "OH2": 455000,
       "RM": 255000,
       "ZM": 700000
@@ -253,16 +271,6 @@
      }
     },
     {
-     "id": "18a047de-fb44-48e4-88d7-faf3df3429d6",
-     "name": "Sparrow Infrastructure",
-     "type": "current_501c3",
-     "amount": 400000,
-     "evaluators": {
-      "SS": 302871,
-      "ZM": 400000
-     }
-    },
-    {
      "id": "4ba38696-195b-474a-88aa-a5ec0de08229",
      "name": "Rob Miles AI Safety",
      "type": "fiscally_sponsored_501c3",
@@ -293,6 +301,7 @@
      "amount": 311565,
      "evaluators": {
       "LL": 50000,
+      "NY2": 300000,
       "OH2": 311565
      }
     },
@@ -332,7 +341,17 @@
      "type": "for_profit",
      "amount": 275000,
      "evaluators": {
+      "NY2": 100000,
       "RM": 275000
+     }
+    },
+    {
+     "id": "c125ce35-8f3e-42d7-9bb5-ed9224469aa5",
+     "name": "Sentinel Research",
+     "type": "current_501c3",
+     "amount": 250000,
+     "evaluators": {
+      "NY2": 250000
      }
     },
     {
@@ -468,6 +487,15 @@
      }
     },
     {
+     "id": "6a1dedab-e300-4f57-9903-5e504252fe25",
+     "name": "Swift Centre Research",
+     "type": "foreign_charity_no_equivalence",
+     "amount": 150000,
+     "evaluators": {
+      "NY2": 150000
+     }
+    },
+    {
      "id": "d49ce9c9-8c55-4935-8d10-4a7571dcb2fe",
      "name": "Berkeley House Rental",
      "type": "noncharitable_individual",
@@ -572,6 +600,16 @@
      }
     },
     {
+     "id": "9f7099f6-4d3b-4327-a6a6-bf9b130e7b2c",
+     "name": "MIT: AI Research RCT",
+     "type": "current_501c3",
+     "amount": 100000,
+     "evaluators": {
+      "NY2": 100000,
+      "SB": 100000
+     }
+    },
+    {
      "id": "6f85d7a7-ee1e-4967-abf4-376b0772871c",
      "name": "Ozy Brennan",
      "type": "individual",
@@ -605,15 +643,6 @@
      "amount": 100000,
      "evaluators": {
       "RN": 100000
-     }
-    },
-    {
-     "id": "9f7099f6-4d3b-4327-a6a6-bf9b130e7b2c",
-     "name": "MIT: AI Research RCT",
-     "type": "current_501c3",
-     "amount": 100000,
-     "evaluators": {
-      "SB": 100000
      }
     },
     {
@@ -738,6 +767,16 @@
      }
     },
     {
+     "id": "1a27f31b-49cc-4970-8358-50b686b6cab8",
+     "name": "AI Wow",
+     "type": "individual",
+     "amount": 50000,
+     "evaluators": {
+      "NY2": 50000,
+      "OH2": 25000
+     }
+    },
+    {
      "id": "2039b8ac-5745-4f40-a87a-d246f47e3a9c",
      "name": "MAPLE Documentation, Accountability, and Recovery Effort",
      "type": "individual",
@@ -767,7 +806,7 @@
     },
     {
      "id": "c5af93ad-99b8-4cee-8cfe-dce37125ecc0",
-     "name": "Building Tooling to Map how Ideas Spread",
+     "name": "Community Archive",
      "type": "fiscally_sponsored_501c3",
      "amount": 50000,
      "evaluators": {
@@ -892,15 +931,6 @@
      "evaluators": {
       "EY": 25000,
       "SS": 25000
-     }
-    },
-    {
-     "id": "1a27f31b-49cc-4970-8358-50b686b6cab8",
-     "name": "AI Wow",
-     "type": "individual",
-     "amount": 25000,
-     "evaluators": {
-      "OH2": 25000
      }
     },
     {

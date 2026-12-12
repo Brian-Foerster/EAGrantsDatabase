@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useWindowWidth } from '@/lib/use-window-width';
 import Head from 'next/head';
 import Link from 'next/link';
-import { HeroGlow, plainHeader } from '@/lib/hero';
+import { HeroWash, plainHeader } from '@/lib/hero';
 import { replaceUrl } from '@/lib/history';
 import { GetStaticProps } from 'next';
 import fs from 'fs';
@@ -72,6 +72,40 @@ export const getStaticProps: GetStaticProps<{ stats: AboutStats }> = async () =>
   };
 };
 
+// Lays out the page body: contents stay in view on the left (in a card above the text on
+// small screens) and the text runs in one readable column. The children are a flat list
+// of h2s, each followed by its text; every h2 starts a new section.
+function AboutBody({ isMobile, isCompact, children }: {
+  isMobile: boolean; isCompact: boolean; children: React.ReactNode;
+}) {
+  const groups: { h: React.ReactElement<any>; body: React.ReactNode[] }[] = [];
+  for (const c of React.Children.toArray(children)) {
+    if (React.isValidElement(c) && c.type === 'h2') groups.push({ h: c as React.ReactElement<any>, body: [] });
+    else groups[groups.length - 1]?.body.push(c);
+  }
+  const heading = (h: React.ReactElement<any>) =>
+    React.cloneElement(h, { style: { ...styles.sectionTitle, fontSize: isMobile ? '22px' : '30px' } });
+
+  return (
+    <div style={isCompact ? {} : { display: 'grid', gridTemplateColumns: '230px minmax(0, 760px)', gap: '72px', alignItems: 'start' }}>
+      <nav aria-label="Contents" style={isCompact ? { ...styles.content, padding: '16px 20px', marginBottom: '32px' } : { position: 'sticky', top: '32px' }}>
+        <div style={styles.tocTitle}>Contents</div>
+        {SECTIONS.map(([id, title]) => (
+          <a key={id} href={`#${id}`} style={{ ...styles.link, display: 'block', fontSize: '15px', lineHeight: 1.4, padding: '5px 0' }}>{title}</a>
+        ))}
+      </nav>
+      <div>
+        {groups.map((g, i) => (
+          <div key={g.h.props.id} style={i ? { marginTop: '28px', paddingTop: '36px', borderTop: '1px solid #e2e8f0' } : {}}>
+            {heading(g.h)}
+            {g.body}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function About({ stats }: { stats: AboutStats }) {
   const windowWidth = useWindowWidth();
 
@@ -99,7 +133,7 @@ export default function About({ stats }: { stats: AboutStats }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://brian-foerster.github.io/EAGrantsDatabase/about" />
       </Head>
-      <HeroGlow rgb="233, 213, 255" x="90%" />
+      <HeroWash from="233,213,255" to="191,219,254" />
       <main style={{
         ...styles.main,
         padding: isPhonePortrait ? '12px 12px' : isMobile ? '16px 16px' : isTablet ? '20px 40px' : '20px 80px'
@@ -134,22 +168,8 @@ export default function About({ stats }: { stats: AboutStats }) {
         </header>
 
         <section style={styles.section}>
-          <div style={{
-            ...styles.content,
-            padding: isMobile ? '20px' : '40px'
-          }}>
-            <nav aria-label="Contents" style={styles.toc}>
-              <div style={styles.tocTitle}>Contents</div>
-              <ol style={styles.tocList}>
-                {SECTIONS.map(([id, title]) => (
-                  <li key={id} style={styles.tocItem}>
-                    <a href={`#${id}`} style={styles.link}>{title}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-
-            <h2 id="what-this-is" style={{ ...styles.sectionTitle, marginTop: 0 }}>What this is</h2>
+          <AboutBody isMobile={isMobile} isCompact={windowWidth < 1024}>
+            <h2 id="what-this-is" style={styles.sectionTitle}>What this is</h2>
             <p style={styles.paragraph}>
               This site aggregates publicly available grant data from grantmakers associated with
               the Effective Altruism community. It currently includes over {fmt(Math.floor(stats.totalGrants / 100) * 100)} grants
@@ -251,12 +271,16 @@ export default function About({ stats }: { stats: AboutStats }) {
 
             <h3 style={styles.subheading}>Future of Life Institute</h3>
             <p style={styles.paragraph}>
-              Grants with individually published amounts across FLI's annual{' '}
+              Grants with individually published amounts on FLI's{' '}
               <a href="https://futureoflife.org/grant-program/" target="_blank" rel="noopener noreferrer" style={styles.link}>
                 grant program pages
-              </a>{' '}(2015 onward), parsed from those pages. FLI's fellowship cohorts and
-              request-for-proposal programs do not publish per-grant amounts and are therefore
-              not included, so FLI's totals here understate its grantmaking.
+              </a>: its annual grants (2015 onward) and its request-for-proposal programs
+              (nuclear war research, global AI institutions, AI and the Sustainable Development
+              Goals, AI-driven power concentration, multistakeholder engagement, and religious
+              projects). The RFP pages name the program but not each grant&apos;s date, so those grants
+              are dated to the middle of the year they were awarded. FLI&apos;s PhD and postdoctoral
+              fellowships do not publish per-fellow amounts and are not included, so FLI&apos;s totals
+              here understate its grantmaking.
             </p>
 
             <h3 style={styles.subheading}>Meta Charity Funders</h3>
@@ -614,7 +638,7 @@ export default function About({ stats }: { stats: AboutStats }) {
               about {stats.orgTotal} EA-adjacent organizations that appear as grant recipients, drawn from their
               public regulatory filings. It is meant to show how much money these organizations
               actually take in and spend, and what share of their income comes from tracked EA
-              grants. Each organization card links to that organization's grants in the grants
+              grants. Each organization has its own page with its filings year by year, which links to its grants in the grants
               database, and each grant links back to the recipient's financials.
             </p>
 
@@ -627,9 +651,8 @@ export default function About({ stats }: { stats: AboutStats }) {
               </a>{' '}
               API, which republishes the IRS's structured extract of Form 990 filings. Income is
               shown as contributions and grants received rather than total revenue, which also
-              includes investment gains and losses: the Future of Life Institute's total revenue
-              was $549.5 million in 2021 and −$85.6 million in 2022, while its contributions were
-              $670.5 million and $22 thousand. Total revenue is in the CSV export.
+              includes investment gains and losses and can swing sharply in years when an
+              organization holds large donated assets. Total revenue is in the CSV export.
             </p>
 
             <h3 style={styles.subheading}>UK organizations (Charity Commission)</h3>
@@ -753,7 +776,7 @@ export default function About({ stats }: { stats: AboutStats }) {
                 open an issue on GitHub
               </a>.
             </p>
-          </div>
+          </AboutBody>
         </section>
 
         <footer style={styles.footer}>
@@ -775,7 +798,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     maxWidth: '1400px',
     margin: '0 auto',
     padding: '20px 80px',
-    position: 'relative', // above the HeroGlow layer
+    position: 'relative', // above the HeroWash layer
     zIndex: 1,
   },
   header: plainHeader,
@@ -821,11 +844,6 @@ const styles: { [key: string]: React.CSSProperties } = {
     borderRadius: '4px',
     border: '1px solid #e5e7eb',
   },
-  toc: {
-    marginBottom: '32px',
-    paddingBottom: '24px',
-    borderBottom: '1px solid #e5e7eb',
-  },
   tocTitle: {
     fontSize: '13px',
     fontWeight: 600,
@@ -834,25 +852,11 @@ const styles: { [key: string]: React.CSSProperties } = {
     color: '#64748b',
     marginBottom: '10px',
   },
-  tocList: {
-    margin: 0,
-    paddingLeft: '20px',
-    columns: '2 360px',
-    columnGap: '40px',
-  },
-  tocItem: {
-    fontSize: '15px',
-    lineHeight: '1.6',
-    marginBottom: '4px',
-    color: '#94a3b8',
-    breakInside: 'avoid',
-  },
   sectionTitle: {
     scrollMarginTop: '16px',
-    fontSize: '24px',
-    fontWeight: 'bold',
-    marginTop: '36px',
-    marginBottom: '12px',
+    fontWeight: 700,
+    marginTop: 0,
+    marginBottom: '16px',
     color: '#1a202c',
   },
   subheading: {

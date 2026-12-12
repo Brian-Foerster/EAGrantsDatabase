@@ -24,7 +24,7 @@ export interface ManifundFund {
   focusFallback: string;
 }
 
-type Row = { id: string; title: string; recipient: string; amount: number; date: string; category?: string; focus_area?: string; url?: string };
+type Row = { id: string; title: string; recipient: string; amount: number; date: string; category?: string; focus_area?: string; url?: string; description?: string };
 type Txn = { id: string; from_id: string | null; amount: number; token: string; created_at: string; project: string; type: string };
 
 const MANIFUND = path.join(process.cwd(), 'data', 'raw', 'manifund-regrants.json');
@@ -84,7 +84,7 @@ export async function refreshFundShares(fund: ManifundFund, write: boolean): Pro
         currency: 'USD',
         date: first,
         grantmaker: fund.grantmaker,
-        description: `${fund.grantmaker}'s donation to this Manifund project ($${share.toLocaleString('en-US')} of the project's $${r.amount.toLocaleString('en-US')}); the rest stays under Manifund.`,
+        description: r.description || '',
         category: r.category || 'LTXR',
         focus_area: r.focus_area || fund.focusFallback,
         fund: 'Via Manifund',

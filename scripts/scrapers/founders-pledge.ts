@@ -106,7 +106,6 @@ export async function scrapeFoundersPledge(): Promise<ScrapeResult> {
             errors.push(`${fund.slug} #${r.id}: missing date/amount/name`);
             continue;
           }
-          const converted = /\*\s*$/.test(r.name);
           const name = r.name.replace(/\*\s*$/, '').trim();
           const grantUrl = r.grantUrl ? new URL(r.grantUrl, BASE).toString() : null;
           grants.push({
@@ -117,10 +116,7 @@ export async function scrapeFoundersPledge(): Promise<ScrapeResult> {
             currency: 'USD',
             date: r.date,
             grantmaker: 'Founders Pledge',
-            description: [
-              b.advised ? 'Advised grant: identified and recommended by the Fund\'s managers, but paid by external philanthropists rather than by Founders Pledge.' : '',
-              converted ? 'Not originally paid in USD; amount is Founders Pledge\'s converted reference value.' : '',
-            ].filter(Boolean).join(' '),
+            description: '',
             url: grantUrl || r.recipientUrl || pageUrl,
             category: fund.category,
             focus_area: fund.focus,

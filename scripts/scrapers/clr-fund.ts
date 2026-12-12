@@ -58,10 +58,8 @@ export async function scrapeCLRFund(): Promise<ScrapeResult> {
       errors.push(`grant ${id || '(no id)'}: missing ${[!date && 'date', !recipient && 'recipient', !(usd > 0) && 'amount'].filter(Boolean).join(', ')}`);
       return;
     }
-    const nonUsd = nativeAmount && !/USD$/i.test(nativeAmount);
     const descParts = [
       writeup,
-      nonUsd ? `Paid as ${nativeAmount} (USD value as reported by CLR).` : '',
       facts['disbursed by'] ? `Disbursed by ${facts['disbursed by']}.` : '',
     ].filter(Boolean);
 

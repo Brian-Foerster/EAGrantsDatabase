@@ -24,6 +24,8 @@ export function legendRightOffset(names: string[], font: string): number {
 // Legend laid out in rows above the plot (ECharts' plain horizontal legend wraps).
 export const LEGEND_TOP_PX = 36;
 export const LEGEND_ROW_PX = 24;
+// Space between the last legend row and the top of the plot (the y-axis name sits in it).
+export const LEGEND_PLOT_GAP_PX = 50;
 /** How many rows a horizontal legend of these names takes in `width` px. */
 export function legendRowCount(names: string[], font: string, width: number): number {
   if (!names.length) return 0;

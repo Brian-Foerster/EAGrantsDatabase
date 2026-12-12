@@ -10413,24 +10413,6 @@
     ]
   },
   {
-    "id": "bd-00691",
-    "title": "Caleb DeLeeuw — Launching BystanderBench as a public leaderboard",
-    "recipient": "Caleb DeLeeuw",
-    "amount": 500,
-    "currency": "USD",
-    "date": "2026-09-01",
-    "grantmaker": "BlueDot Impact",
-    "description": "",
-    "category": "LTXR",
-    "focus_area": "AI safety (BlueDot Rapid Grants)",
-    "fund": "Rapid Grants",
-    "url": "https://docs.google.com/document/d/1wdrk6igKBt1AMABlYw9QVvUql2RDSiK3/edit",
-    "regrant": true,
-    "regrant_of": [
-      "BlueDot Impact"
-    ]
-  },
-  {
     "id": "bd-00692",
     "title": "Ihor Makarov — I am an Anthropic fellow running 3 empirical projects with a societal impacts/policy focus for The Anthropic Institute. The topics: automation bias, privacy risks, and false balance in LLMs",
     "recipient": "Ihor Makarov",
@@ -13477,24 +13459,6 @@
     "title": "Angelica Casuela — In-person paper clubs and PowerPoint parties with food and drinks",
     "recipient": "Angelica Casuela",
     "amount": 1000,
-    "currency": "USD",
-    "date": "2026-10-01",
-    "grantmaker": "BlueDot Impact",
-    "description": "",
-    "category": "LTXR",
-    "focus_area": "AI safety (BlueDot Rapid Grants)",
-    "fund": "Rapid Grants",
-    "url": "https://bluedot.org/grants/rapid",
-    "regrant": true,
-    "regrant_of": [
-      "BlueDot Impact"
-    ]
-  },
-  {
-    "id": "bd-00947",
-    "title": "Philip Harker — Bay Area playtests of The Commons Problem, an AI Governance Megagame.",
-    "recipient": "Philip Harker",
-    "amount": 7450,
     "currency": "USD",
     "date": "2026-10-01",
     "grantmaker": "BlueDot Impact",
@@ -17309,5 +17273,673 @@
     ],
     "is_residual": true,
     "residual_note": "Cumulative program total $5.78M (90 grants) as of December 2026; this row: $0.18M"
+  },
+  {
+    "id": "bd-01177",
+    "title": "Andrew Nelson — Costs paid for two of us to attend the Science of Physical AI Safety workshop at the CoRL conference in Austin for the purposes of networking and collaboration.",
+    "recipient": "Andrew Nelson",
+    "amount": 8100,
+    "currency": "USD",
+    "date": "2026-10-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01178",
+    "title": "Deniz Bas — Travel and 3 nights' lodging (London-SF, Dec 11-14) to attend AI Horizons Forum",
+    "recipient": "Deniz Bas",
+    "amount": 2500,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01179",
+    "title": "Calum Kessler — Travelling to SF for networking and projects in AI safety",
+    "recipient": "Calum Kessler",
+    "amount": 2000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01180",
+    "title": "Anshuman Singh — Travel assitance for AI Horizons Forum in San Francisco: https://www.aihorizonsforum.org/",
+    "recipient": "Anshuman Singh",
+    "amount": 3750,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01181",
+    "title": "Taras Kutsyk — Cloud GPU time to test inference- and training-time measures that keep AI agents from taking harmful shortcuts.",
+    "recipient": "Taras Kutsyk",
+    "amount": 3000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01182",
+    "title": "Kushal Baranwal — Cloud GPU and API credits to RL-train Thinking Machines' open variable-loop model to control its chain of thought, then measure how this changes with loop count.",
+    "recipient": "Kushal Baranwal",
+    "amount": 1200,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01183",
+    "title": "Sam Alexandroni — Frontier AI Risk Briefing at the Frontline Club in London for mid-senior communicators and policy advisors, taking place on 13 January 2027.",
+    "recipient": "Sam Alexandroni",
+    "amount": 19600,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01184",
+    "title": "Jazon Szabo — An online forum for AI governance research, where people can share posts, vote and discuss ideas.",
+    "recipient": "Jazon Szabo",
+    "amount": 3250,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01185",
+    "title": "Max Eng — I am requesting compute costs (GPU Compute & API Inference)",
+    "recipient": "Max Eng",
+    "amount": 3000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01186",
+    "title": "Federico Barrera-Lemarchand — Stress-testing multi-agent deliberation as an oversight mechanism. Does deliberation make AI monitors more reliable?",
+    "recipient": "Federico Barrera-Lemarchand",
+    "amount": 1350,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01187",
+    "title": "Sohan Venkatesh — Travel and accommodation funding to attend AI safety events in the Bay Area",
+    "recipient": "Sohan Venkatesh",
+    "amount": 3600,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01188",
+    "title": "Matt Broerman, Bill Yanelli, Jesse Vig — Demonstrating telemetry in the Inspect ecosystem",
+    "recipient": "Matt Broerman, Bill Yanelli, Jesse Vig",
+    "amount": 19100,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01189",
+    "title": "James Sykes — Compute to support a research project I’m facilitating on Multi-Agent Situational Awareness.",
+    "recipient": "James Sykes",
+    "amount": 1000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01190",
+    "title": "Kees Brinkmans — An AI Safety Co-Founding Sprint in San Francisco, for people to meet their co-founder and trial working with then.",
+    "recipient": "Kees Brinkmans",
+    "amount": 20000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01191",
+    "title": "Yixin(Amanda) Yin — Travel to the Dec 4–5 AI Safety Career Fair & Founders Summit in San Francisco to pursue opportunities in technical safety roles and better develop a long-horizon agent evaluation project.",
+    "recipient": "Yixin(Amanda) Yin",
+    "amount": 1200,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01192",
+    "title": "Shen Zhou Hong — Flight to relocate from Bucharest to Boston on my newly approved H-1B, so I can work in-person at Active Site on RCTs and other studies that evaluate the biosecurity risks of frontier AI.",
+    "recipient": "Shen Zhou Hong",
+    "amount": 2500,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01193",
+    "title": "Diari Shareef — API compute to test whether LLM agents cheat, sabotage or collude more when competing against a rival on impossible tasks",
+    "recipient": "Diari Shareef",
+    "amount": 3650,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01194",
+    "title": "Angel Iniego — SAIPH needs a shared, org-owned event kit so its volunteer team can run reliable hybrid AI safety talks, workshops and accelerator sessions across the Philippines.",
+    "recipient": "Angel Iniego",
+    "amount": 700,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01195",
+    "title": "Alejandro Acelas — Figure out how to share AI practices across EA & AIS orgs",
+    "recipient": "Alejandro Acelas",
+    "amount": 7500,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01196",
+    "title": "Janet Zhong and Jan Chen — AI safety research project on detecting unverbalized honeypot awareness to be completed in the next 4-8 weeks.",
+    "recipient": "Janet Zhong and Jan Chen",
+    "amount": 4400,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01197",
+    "title": "Christian Deubel — Compute and judge costs for research on which features of fine-tuning data loosen a model's safety, break its capabilities, or make it misaligned.",
+    "recipient": "Christian Deubel",
+    "amount": 1200,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01198",
+    "title": "Emma Krentz, Tom Taylor, Emma Rafkin — Compute to continue experiments on decodability of LLM-generated languages",
+    "recipient": "Emma Krentz, Tom Taylor, Emma Rafkin",
+    "amount": 4350,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01199",
+    "title": "Tymon Sosnowski — We will allocate the funds to rent a venue for organizing Poland's first AI Safety Hackathon.",
+    "recipient": "Tymon Sosnowski",
+    "amount": 1500,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01200",
+    "title": "Matilda — Travel to NeurIPS 2026 in Sydney (6–12 Dec) to meet AI researchers and potential hires, and to get feedback on Sonata Labs' method for evaluating alignment failures in realistic deployment scenarios.",
+    "recipient": "Matilda",
+    "amount": 5000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01201",
+    "title": "Tara Kuthanova and Stef Deuring — An Amsterdam workshop for 30-40 participants, primarily newcomers, combining AI risk discussions and zine-making with next steps through SAIN Amsterdam and BlueDot.",
+    "recipient": "Tara Kuthanova and Stef Deuring",
+    "amount": 1300,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01202",
+    "title": "Bill Chen — I will spend 2-3 months figuring out whats the highest impact thing I can do post-METR report updating timelines to ~9-14 months.",
+    "recipient": "Bill Chen",
+    "amount": 17200,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01203",
+    "title": "Andrew Jin — Safety implications of reusable KV-prefill modular capability method.",
+    "recipient": "Andrew Jin",
+    "amount": 50,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01204",
+    "title": "Adhish Chakravorty — Monitorability Tax of RL (Obfuscation of required reasoning hops in CoT, activation probing and latent reasoning models)",
+    "recipient": "Adhish Chakravorty",
+    "amount": 5000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01205",
+    "title": "Hemasai Suhas Kurapati — Travel support to Berkeley, CA to explore AI safety roles",
+    "recipient": "Hemasai Suhas Kurapati",
+    "amount": 1050,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01206",
+    "title": "Andrew Jin — Honesty audit and predictions for model fine-tuning.",
+    "recipient": "Andrew Jin",
+    "amount": 150,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01207",
+    "title": "Leo Hyams — The Cape Institute for Safe AI is hosting the African AGI Macrostrategy Summit to convene AI policy researchers from select networks (Africa, middle- and great-powers) to develop SA's macrostrategy.",
+    "recipient": "Leo Hyams",
+    "amount": 5500,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01208",
+    "title": "Chengheng Li — Funding for Safe AI Lausanne operations (MATS AI Safety Series Talks)",
+    "recipient": "Chengheng Li",
+    "amount": 1340,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01209",
+    "title": "Henry Castillo — We are running a hackathon at Constellation to develop methods to trace model distillation.",
+    "recipient": "Henry Castillo",
+    "amount": 15000,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01210",
+    "title": "Jennifer Baik — SF AI Safety Career Fair & Founders Summit 2.0",
+    "recipient": "Jennifer Baik",
+    "amount": 5708.01,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01211",
+    "title": "Hunar Batra — Travel Funding to present my first-author NeurIPS 2026 Main Track Paper “Multimodal Model Diffing for Feature Discovery and Control”",
+    "recipient": "Hunar Batra",
+    "amount": 3950,
+    "currency": "USD",
+    "date": "2026-11-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01212",
+    "title": "Lydia Nottingham — Forward Pass Institute - Event Support",
+    "recipient": "Lydia Nottingham",
+    "amount": 20000,
+    "currency": "USD",
+    "date": "2026-12-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Rapid Grants)",
+    "fund": "Rapid Grants",
+    "url": "https://bluedot.org/grants/rapid",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ]
+  },
+  {
+    "id": "bd-01213",
+    "title": "Career Transition Grants added by December 2026",
+    "recipient": "Various recipients",
+    "amount": 60853.6,
+    "currency": "USD",
+    "date": "2026-12-01",
+    "grantmaker": "BlueDot Impact",
+    "description": "BlueDot funds people to move full-time into AI safety or biosecurity work. It publishes only cumulative totals for this program (89 grants, $5.84M as of December 2026), not individual amounts or dates, so this row represents the increase since the previous snapshot.",
+    "category": "LTXR",
+    "focus_area": "AI safety (BlueDot Career Transition Grants)",
+    "fund": "Career Transition Grants (Unitemized)",
+    "url": "https://bluedot.org/grants/career-transition",
+    "regrant": true,
+    "regrant_of": [
+      "BlueDot Impact"
+    ],
+    "is_residual": true,
+    "residual_note": "Cumulative program total $5.84M (89 grants) as of December 2026; this row: $0.06M"
   }
 ]

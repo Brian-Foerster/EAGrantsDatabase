@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
-  "totalGrants": 8145,
-  "totalAmount": 8210236655.141428,
+  "totalGrants": 8297,
+  "totalAmount": 8276709639.141437,
   "grantmakers": [
     "Coefficient Giving",
     "Founders Pledge",
@@ -10,13 +10,13 @@
     "Sentinel Bio",
     "OpenAI Foundation",
     "SFF",
+    "FLI",
     "ACE",
     "EA Funds",
     "CLR Fund",
     "ACX Grants",
     "Cooperative AI Foundation",
     "Longview Philanthropy",
-    "FLI",
     "Meta Charity Funders",
     "Navigation Fund",
     "Lightcone Foundation",
@@ -216,7 +216,7 @@
   ],
   "dateRange": {
     "earliest": "2012-07-01",
-    "latest": "2026-12-01"
+    "latest": "2026-12-08"
   },
-  "lastUpdated": "2026-12-06T21:58:48.510Z"
+  "lastUpdated": "2026-12-12T18:37:05.316Z"
 }

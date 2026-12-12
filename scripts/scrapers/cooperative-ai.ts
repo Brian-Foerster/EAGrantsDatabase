@@ -73,7 +73,6 @@ export async function scrapeCooperativeAI(): Promise<ScrapeResult> {
     const rate = money.cur === 'USD' ? 1 : USD_PER[money.cur]?.[year];
     if (!rate) { errors.push(`"${title}": no ${money.cur} rate for ${year}`); return; }
     const usd = Math.round(money.amount * rate);
-    const fmt = money.amount.toLocaleString('en-US');
     grants.push({
       id: `caif-${String(i + 1).padStart(3, '0')}`,
       title,
@@ -85,7 +84,6 @@ export async function scrapeCooperativeAI(): Promise<ScrapeResult> {
       description: [
         pi ? `Grantee: ${pi}.` : '',
         `Grant period ${period}.`,
-        money.cur !== 'USD' ? `Paid as ${money.cur} ${fmt}, converted at the ${year} average rate.` : '',
         description,
       ].filter(Boolean).join(' '),
       url: withTextFragment(URL, title),

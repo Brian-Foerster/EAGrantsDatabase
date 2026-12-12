@@ -3,6 +3,7 @@
  * Source: https://animalcharityevaluators.org/movement-grants/past-movement-grants-recipients/
  */
 
+import { execFileSync } from 'child_process';
 import * as cheerio from 'cheerio';
 import { Grant, ScrapeResult } from '../../types/grants';
 import { fetchWithRetry, parseDollarAmount, makeGrantId, withTextFragment } from '../scraper-utils';
@@ -49,16 +50,26 @@ function extractAmount(line: string): string | null {
   return matches[matches.length - 1];
 }
 
+// ACE's firewall sometimes answers Node's fetch with 403 while serving the same request
+// from curl (it screens by client, not by headers), so fall back to curl then.
+async function fetchPage(): Promise<string> {
+  const UA = 'Mozilla/5.0 (compatible; EAGrantsDatabase/1.0)';
+  try {
+    const response = await fetchWithRetry(PAST_GRANTS_URL, { headers: { 'User-Agent': UA } });
+    return await response.text();
+  } catch (err) {
+    if (!String(err).includes('403')) throw err;
+    console.log('[ACE] fetch got 403; retrying with curl');
+    return execFileSync('curl', ['-sSfL', '--max-time', '60', '-A', UA, PAST_GRANTS_URL],
+      { encoding: 'utf-8', maxBuffer: 20 * 1024 * 1024 });
+  }
+}
+
 export async function scrapeACE(): Promise<ScrapeResult> {
   const errors: string[] = [];
   console.log('[ACE] Fetching Movement Grants recipients page...');
 
-  const response = await fetchWithRetry(PAST_GRANTS_URL, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; EAGrantsDatabase/1.0)',
-    },
-  });
-  const html = await response.text();
+  const html = await fetchPage();
   const $ = cheerio.load(html);
 
   $('sup').remove();

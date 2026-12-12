@@ -7270,5 +7270,293 @@
     "regrant_of": [
       "Manifund"
     ]
+  },
+  {
+    "id": "mf-01511",
+    "title": "Financial support for NTU AI Safety organizers",
+    "recipient": "Financial support for NTU AI Safety organizers",
+    "amount": 2660,
+    "currency": "USD",
+    "date": "2026-11-07",
+    "grantmaker": "Manifund",
+    "description": "Technical AI safety, AI governance, AI safety fieldbuilding",
+    "category": "LTXR",
+    "focus_area": "Technical AI safety, AI governance, AI safety fieldbuilding",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/financial-support-for-ntu-ai-safety-organizers",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01510",
+    "title": "AI Safety Career Fair & Founder Summit",
+    "recipient": "AI Safety Career Fair & Founder Summit",
+    "amount": 10300,
+    "currency": "USD",
+    "date": "2026-11-18",
+    "grantmaker": "Manifund",
+    "description": "Global catastrophic risks, AI safety fieldbuilding",
+    "category": "LTXR",
+    "focus_area": "Global catastrophic risks, AI safety fieldbuilding",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/ai-safety-career-fair--founder-summit",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01509",
+    "title": "When AI Claims to Suffer: Responding to Artificial Distress under Uncertainty",
+    "recipient": "When AI Claims to Suffer: Responding to Artificial Distress under Uncertainty",
+    "amount": 780,
+    "currency": "USD",
+    "date": "2026-11-21",
+    "grantmaker": "Manifund",
+    "description": "Digital minds, Epistemics",
+    "category": "LTXR",
+    "focus_area": "Digital minds, Epistemics",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/when-ai-claims-to-suffer-",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01508",
+    "title": "Arbor – Using AI to Restore Nature Worldwide",
+    "recipient": "Arbor – Using AI to Restore Nature Worldwide",
+    "amount": 2170,
+    "currency": "USD",
+    "date": "2026-11-25",
+    "grantmaker": "Manifund",
+    "description": "Science & technology, Forecasting",
+    "category": "LTXR",
+    "focus_area": "Science & technology, Forecasting",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/arbor--using-ai-to-restore-nature-worldwide",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01507",
+    "title": "ClusterFree: Ending the torture of cluster headaches",
+    "recipient": "ClusterFree: Ending the torture of cluster headaches",
+    "amount": 12540,
+    "currency": "USD",
+    "date": "2026-12-01",
+    "grantmaker": "Manifund",
+    "description": "Global health & development",
+    "category": "GH",
+    "focus_area": "Global health & development",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/clusterfree-ending-the-torture-of-cluster-headaches",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01506",
+    "title": "Cuties! App",
+    "recipient": "Cuties! App",
+    "amount": 900,
+    "currency": "USD",
+    "date": "2026-12-02",
+    "grantmaker": "Manifund",
+    "description": "EA community, Global health & development",
+    "category": "GH",
+    "focus_area": "EA community, Global health & development",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/cuties-app",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01503",
+    "title": "Collegiate Animal Advocates United",
+    "recipient": "Collegiate Animal Advocates United",
+    "amount": 1965,
+    "currency": "USD",
+    "date": "2026-12-03",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare, EA community",
+    "category": "AW",
+    "focus_area": "Animal welfare, EA community",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/collegiate-animal-advocates-united",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01504",
+    "title": "Immanentize the eS-Corporaton",
+    "recipient": "Immanentize the eS-Corporaton",
+    "amount": 1700,
+    "currency": "USD",
+    "date": "2026-12-03",
+    "grantmaker": "Manifund",
+    "description": "AI governance, Digital minds",
+    "category": "LTXR",
+    "focus_area": "AI governance, Digital minds",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/immanentize-the-es-corporaton",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01505",
+    "title": "Alliance to Feed the Earth in Disasters (ALLFED) general operations",
+    "recipient": "Alliance to Feed the Earth in Disasters (ALLFED) general operations",
+    "amount": 1750,
+    "currency": "USD",
+    "date": "2026-12-03",
+    "grantmaker": "Manifund",
+    "description": "Biosecurity, Global catastrophic risks",
+    "category": "LTXR",
+    "focus_area": "Biosecurity, Global catastrophic risks",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/alliance-to-feed-the-earth-in-disasters-allfed-general-operations",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01501",
+    "title": "PLASU AI Safety Hub",
+    "recipient": "PLASU AI Safety Hub",
+    "amount": 1150,
+    "currency": "USD",
+    "date": "2026-12-04",
+    "grantmaker": "Manifund",
+    "description": "Technical AI safety, AI safety fieldbuilding, AI safety advocacy",
+    "category": "LTXR",
+    "focus_area": "Technical AI safety, AI safety fieldbuilding, AI safety advocacy",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/plasu-ai-safety-hub--",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01502",
+    "title": "AI Safety Hub Nigeria",
+    "recipient": "AI Safety Hub Nigeria",
+    "amount": 1900,
+    "currency": "USD",
+    "date": "2026-12-04",
+    "grantmaker": "Manifund",
+    "description": "AI governance, AI safety fieldbuilding, AI safety advocacy",
+    "category": "LTXR",
+    "focus_area": "AI governance, AI safety fieldbuilding, AI safety advocacy",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/ai-safety-hub-nigeria",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01498",
+    "title": "Zimbabwe Alt Protein Market Research",
+    "recipient": "Zimbabwe Alt Protein Market Research",
+    "amount": 750,
+    "currency": "USD",
+    "date": "2026-12-05",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare",
+    "category": "AW",
+    "focus_area": "Animal welfare",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/zimbabwe-alt-protein-market-research",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01499",
+    "title": "Support North Carolina Animal Advocates United in 2027",
+    "recipient": "Support North Carolina Animal Advocates United in 2027",
+    "amount": 1650,
+    "currency": "USD",
+    "date": "2026-12-05",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare, EA community",
+    "category": "AW",
+    "focus_area": "Animal welfare, EA community",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/support-north-carolina-animal-advocates-united-in-2027",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01500",
+    "title": "Support REthink ANIMALS in Greece",
+    "recipient": "Support REthink ANIMALS in Greece",
+    "amount": 11150,
+    "currency": "USD",
+    "date": "2026-12-05",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare, Biosecurity",
+    "category": "AW",
+    "focus_area": "Animal welfare, Biosecurity",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/support-rethink-animals-in-greece",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01497",
+    "title": "International Treaty for Safe AI Emergency Fund via Manchester Compact",
+    "recipient": "International Treaty for Safe AI Emergency Fund via Manchester Compact",
+    "amount": 925,
+    "currency": "USD",
+    "date": "2026-12-06",
+    "grantmaker": "Manifund",
+    "description": "Global catastrophic risks, AI safety fieldbuilding, AI safety advocacy",
+    "category": "LTXR",
+    "focus_area": "Global catastrophic risks, AI safety fieldbuilding, AI safety advocacy",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/international-treaty-for-safe-ai-emergency-fund-via-manchester-compact",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01496",
+    "title": "METR",
+    "recipient": "METR",
+    "amount": 126619,
+    "currency": "USD",
+    "date": "2026-12-08",
+    "grantmaker": "Manifund",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/org-metr",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
   }
 ]

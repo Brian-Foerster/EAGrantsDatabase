@@ -62,7 +62,6 @@ export function netSffFliShares(grants: Grant[]): { netted: Grant[] } {
       && Math.abs(Number(f.date.slice(0, 4)) - year) <= 1);
     if (!twin) continue;
     s.amount -= fliPart;
-    s.description += ` FLI's $${fliPart.toLocaleString('en-US')} is counted under FLI.`;
     netted.push(s);
   }
   return { netted };

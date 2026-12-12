@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T21:58:48.966Z",
-  "filings_fetched_at": "2026-12-06T21:52:37.191Z",
-  "org_count": 99,
-  "filing_count": 907,
+  "generated_at": "2026-12-12T18:37:05.759Z",
+  "filings_fetched_at": "2026-12-12T15:24:49.333Z",
+  "org_count": 103,
+  "filing_count": 945,
   "orgs": [
     {
       "name": "1Day Sooner",
@@ -555,6 +555,227 @@
       ]
     },
     {
+      "name": "BRAC USA",
+      "legal_name": "BRAC USA",
+      "category": "GH",
+      "detail_category": "global_health_delivery",
+      "country": "US",
+      "currency": "USD",
+      "source": "propublica",
+      "ein": "208456741",
+      "cc_number": null,
+      "notes": "US affiliate of BRAC; GiveWell and Coefficient Giving grants for graduation and health programs",
+      "fy_end_month": 6,
+      "grant_names": [
+        "brac usa, inc."
+      ],
+      "filings": [
+        {
+          "year": 2011,
+          "period_end": "2011-09",
+          "income": 7485225,
+          "total_revenue": 8431067,
+          "contributions": 7485225,
+          "expenses": 7187500,
+          "assets": 13239223,
+          "liabilities": 8404513,
+          "net_assets": 4834710,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2012,
+          "period_end": "2012-09",
+          "income": 23843097,
+          "total_revenue": 24702509,
+          "contributions": 23843097,
+          "expenses": 20651245,
+          "assets": 20217796,
+          "liabilities": 11381822,
+          "net_assets": 8835974,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2013,
+          "period_end": "2013-09",
+          "income": 13057047,
+          "total_revenue": 14058994,
+          "contributions": 13057047,
+          "expenses": 11869595,
+          "assets": 23707969,
+          "liabilities": 12682596,
+          "net_assets": 11025373,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2014,
+          "period_end": "2014-09",
+          "income": 11866439,
+          "total_revenue": 12936905,
+          "contributions": 11866439,
+          "expenses": 13048403,
+          "assets": 21541901,
+          "liabilities": 10628026,
+          "net_assets": 10913875,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2015,
+          "period_end": "2015-09",
+          "income": 14920123,
+          "total_revenue": 16144420,
+          "contributions": 14920123,
+          "expenses": 16902362,
+          "assets": 22464887,
+          "liabilities": 12308954,
+          "net_assets": 10155933,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2016,
+          "period_end": "2016-09",
+          "income": 16405669,
+          "total_revenue": 16952873,
+          "contributions": 16405669,
+          "expenses": 19524024,
+          "assets": 23997293,
+          "liabilities": 16412511,
+          "net_assets": 7584782,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2017,
+          "period_end": "2017-09",
+          "income": 8464246,
+          "total_revenue": 9118795,
+          "contributions": 8464246,
+          "expenses": 8445127,
+          "assets": 21312869,
+          "liabilities": 13054419,
+          "net_assets": 8258450,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2018,
+          "period_end": "2018-09",
+          "income": 26677230,
+          "total_revenue": 27744192,
+          "contributions": 26677230,
+          "expenses": 27172120,
+          "assets": 29607893,
+          "liabilities": 21140286,
+          "net_assets": 8467607,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2019,
+          "period_end": "2019-09",
+          "income": 15764823,
+          "total_revenue": 17465599,
+          "contributions": 15764823,
+          "expenses": 14882359,
+          "assets": 24820556,
+          "liabilities": 13769709,
+          "net_assets": 11050847,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2020,
+          "period_end": "2020-09",
+          "income": 72155960,
+          "total_revenue": 73517534,
+          "contributions": 72155960,
+          "expenses": 21932690,
+          "assets": 76047517,
+          "liabilities": 13411826,
+          "net_assets": 62635691,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2021,
+          "period_end": "2021-09",
+          "income": 24156200,
+          "total_revenue": 26089482,
+          "contributions": 24156200,
+          "expenses": 67480214,
+          "assets": 39074186,
+          "liabilities": 17829227,
+          "net_assets": 21244959,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2022,
+          "period_end": "2022-09",
+          "income": 44282000,
+          "total_revenue": 45795029,
+          "contributions": 44282000,
+          "expenses": 49842187,
+          "assets": 58607778,
+          "liabilities": 42340218,
+          "net_assets": 16267560,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2023,
+          "period_end": "2023-09",
+          "income": 13613438,
+          "total_revenue": 15402619,
+          "contributions": 13613438,
+          "expenses": 17500970,
+          "assets": 51390411,
+          "liabilities": 36569066,
+          "net_assets": 14821345,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2024,
+          "period_end": "2024-06",
+          "period_months": 9,
+          "short_period": true,
+          "income": 13455228,
+          "total_revenue": 14913211,
+          "contributions": 13455228,
+          "expenses": 16755234,
+          "assets": 52690790,
+          "liabilities": 38972027,
+          "net_assets": 13718763,
+          "grants": null
+        },
+        {
+          "year": 2026,
+          "income": 99811,
+          "contributions": 99811,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2027,
+          "income": 14927581,
+          "contributions": 14927581,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        }
+      ]
+    },
+    {
       "name": "Center for Global Development",
       "legal_name": "Center For Global Development",
       "category": "GH",
@@ -987,74 +1208,6 @@
           "year": 2026,
           "income": 33623852,
           "contributions": 33623852,
-          "expenses": null,
-          "assets": null,
-          "liabilities": null,
-          "net_assets": null,
-          "inferred": true
-        }
-      ]
-    },
-    {
-      "name": "Convergent Research",
-      "legal_name": "Convergent Research Inc",
-      "category": "GH",
-      "detail_category": "global_health_research",
-      "country": "US",
-      "currency": "USD",
-      "source": "propublica",
-      "ein": "883013217",
-      "cc_number": null,
-      "notes": "Focused research organization model; CG/SFF grantee",
-      "fy_end_month": 12,
-      "grant_names": [
-        "convergent research"
-      ],
-      "filings": [
-        {
-          "year": 2022,
-          "period_end": "2022-12",
-          "period_months": 2,
-          "short_period": true,
-          "income": 11257471,
-          "total_revenue": 11258027,
-          "contributions": 11257471,
-          "expenses": 6496686,
-          "assets": 9047793,
-          "liabilities": 4286452,
-          "net_assets": 4761341,
-          "grants": null
-        },
-        {
-          "year": 2023,
-          "period_end": "2023-12",
-          "income": 99526901,
-          "total_revenue": 100177078,
-          "contributions": 99526901,
-          "expenses": 30152575,
-          "assets": 85511113,
-          "liabilities": 10904093,
-          "net_assets": 74607020,
-          "grants": 1039000,
-          "grants_carryforward": true
-        },
-        {
-          "year": 2024,
-          "period_end": "2024-12",
-          "income": 70596116,
-          "total_revenue": 72426908,
-          "contributions": 70596116,
-          "expenses": 47527392,
-          "assets": 108005415,
-          "liabilities": 11911955,
-          "net_assets": 96093460,
-          "grants": null,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2026,
-          "income": 5000000,
-          "contributions": 5000000,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -3365,8 +3518,8 @@
         },
         {
           "year": 2026,
-          "income": 3150000,
-          "contributions": 3150000,
+          "income": 4350000,
+          "contributions": 4350000,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -6149,6 +6302,216 @@
       ]
     },
     {
+      "name": "VillageReach",
+      "legal_name": "VillageReach",
+      "category": "GH",
+      "detail_category": "global_health_delivery",
+      "country": "US",
+      "currency": "USD",
+      "source": "propublica",
+      "ein": "912083484",
+      "cc_number": null,
+      "notes": "Health supply chains and immunization delivery; GiveWell grantee",
+      "fy_end_month": 9,
+      "grant_names": [
+        "villagereach"
+      ],
+      "filings": [
+        {
+          "year": 2011,
+          "period_end": "2011-09",
+          "income": 3010778,
+          "total_revenue": 3521463,
+          "contributions": 3010778,
+          "expenses": 1968634,
+          "assets": 2687209,
+          "liabilities": 141553,
+          "net_assets": 2545656,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2012,
+          "period_end": "2012-09",
+          "income": 1863590,
+          "total_revenue": 2365494,
+          "contributions": 1863590,
+          "expenses": 2772069,
+          "assets": 2395089,
+          "liabilities": 256008,
+          "net_assets": 2139081,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2013,
+          "period_end": "2013-09",
+          "income": 4280770,
+          "total_revenue": 5656045,
+          "contributions": 4280770,
+          "expenses": 4192668,
+          "assets": 3740330,
+          "liabilities": 232009,
+          "net_assets": 3508321,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2014,
+          "period_end": "2014-09",
+          "income": 4435121,
+          "total_revenue": 5514332,
+          "contributions": 4435121,
+          "expenses": 4844844,
+          "assets": 4420330,
+          "liabilities": 244046,
+          "net_assets": 4176284,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2015,
+          "period_end": "2015-09",
+          "income": 4751318,
+          "total_revenue": 5930099,
+          "contributions": 4751318,
+          "expenses": 5606880,
+          "assets": 4883783,
+          "liabilities": 395138,
+          "net_assets": 4488645,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2016,
+          "period_end": "2016-09",
+          "income": 10603861,
+          "total_revenue": 11757009,
+          "contributions": 10603861,
+          "expenses": 6844295,
+          "assets": 10759095,
+          "liabilities": 633613,
+          "net_assets": 10125482,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2017,
+          "period_end": "2017-09",
+          "income": 3735174,
+          "total_revenue": 6682391,
+          "contributions": 3735174,
+          "expenses": 10203423,
+          "assets": 7588935,
+          "liabilities": 971790,
+          "net_assets": 6617145,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2018,
+          "period_end": "2018-09",
+          "income": 4097669,
+          "total_revenue": 10039382,
+          "contributions": 4097669,
+          "expenses": 13473979,
+          "assets": 5465424,
+          "liabilities": 2295319,
+          "net_assets": 3170105,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2019,
+          "period_end": "2019-09",
+          "income": 14773889,
+          "total_revenue": 19733603,
+          "contributions": 14773889,
+          "expenses": 15596313,
+          "assets": 8881092,
+          "liabilities": 1910650,
+          "net_assets": 6970442,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2020,
+          "period_end": "2020-09",
+          "income": 17585643,
+          "total_revenue": 21004252,
+          "contributions": 17585643,
+          "expenses": 17373636,
+          "assets": 13225218,
+          "liabilities": 2821441,
+          "net_assets": 10403777,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2021,
+          "period_end": "2021-09",
+          "income": 22788888,
+          "total_revenue": 26159382,
+          "contributions": 22788888,
+          "expenses": 22748086,
+          "assets": 15448958,
+          "liabilities": 1992288,
+          "net_assets": 13456670,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2022,
+          "period_end": "2022-09",
+          "income": 34525002,
+          "total_revenue": 38256867,
+          "contributions": 34525002,
+          "expenses": 21940357,
+          "assets": 31134637,
+          "liabilities": 2017700,
+          "net_assets": 29116937,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2023,
+          "period_end": "2023-09",
+          "income": 12195017,
+          "total_revenue": 18816537,
+          "contributions": 12195017,
+          "expenses": 25034836,
+          "assets": 25538831,
+          "liabilities": 2209425,
+          "net_assets": 23329406,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2024,
+          "period_end": "2024-09",
+          "income": 24363316,
+          "total_revenue": 31514699,
+          "contributions": 24363316,
+          "expenses": 31767757,
+          "assets": 26371248,
+          "liabilities": 3322913,
+          "net_assets": 23048335,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2026,
+          "income": 13690443,
+          "contributions": 13690443,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        }
+      ]
+    },
+    {
       "name": "Vital Strategies",
       "legal_name": "Vital Strategies Inc",
       "category": "GH",
@@ -6860,6 +7223,101 @@
       ]
     },
     {
+      "name": "Centre for the Governance of AI",
+      "legal_name": "Centre For The Governance Of AI Inc",
+      "category": "LTXR",
+      "detail_category": "ai_safety",
+      "country": "US",
+      "currency": "USD",
+      "source": "propublica",
+      "ein": "994000294",
+      "cc_number": null,
+      "notes": "US entity (GovAI Inc); earlier years ran through Oxford's Future of Humanity Institute and a UK company, which have no public filings here.",
+      "fy_end_month": 12,
+      "grant_names": [
+        "centre for governance of ai (govai)",
+        "centre for the governance of ai",
+        "centre for the governance of ai (govai)",
+        "centre for the governance of ai."
+      ],
+      "filings": [
+        {
+          "year": 2020,
+          "income": 450000,
+          "contributions": 450000,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2021,
+          "income": 3128600,
+          "contributions": 3128600,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2022,
+          "income": 471269,
+          "contributions": 471269,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2023,
+          "income": 3121000,
+          "contributions": 3121000,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2024,
+          "period_end": "2024-12",
+          "period_months": 4,
+          "short_period": true,
+          "income": 5734826,
+          "total_revenue": 5748996,
+          "contributions": 5734826,
+          "expenses": 919661,
+          "assets": 5070337,
+          "liabilities": 289516,
+          "net_assets": 4780821,
+          "grants": null
+        },
+        {
+          "year": 2025,
+          "income": 18196820,
+          "contributions": 18196820,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2026,
+          "income": 19563663,
+          "contributions": 19563663,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        }
+      ]
+    },
+    {
       "name": "Constellation",
       "legal_name": "Constellation Research Center Inc",
       "category": "LTXR",
@@ -6900,6 +7358,74 @@
           "net_assets": 6006473,
           "grants": 19950000,
           "grants_carryforward": false
+        }
+      ]
+    },
+    {
+      "name": "Convergent Research",
+      "legal_name": "Convergent Research Inc",
+      "category": "LTXR",
+      "detail_category": "biosecurity_nuclear",
+      "country": "US",
+      "currency": "USD",
+      "source": "propublica",
+      "ein": "883013217",
+      "cc_number": null,
+      "notes": "Focused research organizations (incl. biosecurity, AI formal verification); CG/SFF grantee",
+      "fy_end_month": 12,
+      "grant_names": [
+        "convergent research"
+      ],
+      "filings": [
+        {
+          "year": 2022,
+          "period_end": "2022-12",
+          "period_months": 2,
+          "short_period": true,
+          "income": 11257471,
+          "total_revenue": 11258027,
+          "contributions": 11257471,
+          "expenses": 6496686,
+          "assets": 9047793,
+          "liabilities": 4286452,
+          "net_assets": 4761341,
+          "grants": null
+        },
+        {
+          "year": 2023,
+          "period_end": "2023-12",
+          "income": 99526901,
+          "total_revenue": 100177078,
+          "contributions": 99526901,
+          "expenses": 30152575,
+          "assets": 85511113,
+          "liabilities": 10904093,
+          "net_assets": 74607020,
+          "grants": 1039000,
+          "grants_carryforward": true
+        },
+        {
+          "year": 2024,
+          "period_end": "2024-12",
+          "income": 70596116,
+          "total_revenue": 72426908,
+          "contributions": 70596116,
+          "expenses": 47527392,
+          "assets": 108005415,
+          "liabilities": 11911955,
+          "net_assets": 96093460,
+          "grants": null,
+          "grants_carryforward": false
+        },
+        {
+          "year": 2026,
+          "income": 5000000,
+          "contributions": 5000000,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
         }
       ]
     },
@@ -7113,168 +7639,6 @@
       ]
     },
     {
-      "name": "Future of Life Institute",
-      "legal_name": "Future Of Life Institute",
-      "category": "LTXR",
-      "detail_category": "ai_safety",
-      "country": "US",
-      "currency": "USD",
-      "source": "propublica",
-      "ein": "471052538",
-      "cc_number": null,
-      "notes": "2021 income spike (~$550M) and 2022 negative revenue (-$86M) reflect a one-time Vitalik Buterin cryptocurrency donation: crypto appreciated on receipt then crashed in 2022. Normal annual income is $2-3M.",
-      "fy_end_month": 12,
-      "grant_names": [
-        "future of life institute"
-      ],
-      "filings": [
-        {
-          "year": 2014,
-          "period_end": "2014-12",
-          "period_months": 6,
-          "short_period": true,
-          "income": 201329,
-          "total_revenue": 201329,
-          "contributions": 201329,
-          "expenses": 22410,
-          "assets": 184955,
-          "liabilities": 6036,
-          "net_assets": 178919,
-          "grants": null
-        },
-        {
-          "year": 2015,
-          "period_end": "2015-12",
-          "income": 2106459,
-          "total_revenue": 2107287,
-          "contributions": 2106459,
-          "expenses": 1704686,
-          "assets": 583196,
-          "liabilities": 1677,
-          "net_assets": 581519,
-          "grants": 1186000,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2016,
-          "period_end": "2016-12",
-          "income": 3290120,
-          "total_revenue": 3291262,
-          "contributions": 3290120,
-          "expenses": 2713185,
-          "assets": 1159596,
-          "liabilities": 0,
-          "net_assets": 1159596,
-          "grants": 100000,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2017,
-          "period_end": "2017-12",
-          "income": 2304798,
-          "total_revenue": 2305931,
-          "contributions": 2304798,
-          "expenses": 1952106,
-          "assets": 1513421,
-          "liabilities": 0,
-          "net_assets": 1513421,
-          "grants": 100000,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2018,
-          "period_end": "2018-12",
-          "income": 2719565,
-          "total_revenue": 2720278,
-          "contributions": 2719565,
-          "expenses": 2991793,
-          "assets": 1241906,
-          "liabilities": 0,
-          "net_assets": 1241906,
-          "grants": 250000,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2019,
-          "period_end": "2019-12",
-          "income": 2382596,
-          "total_revenue": 2383219,
-          "contributions": 2382596,
-          "expenses": 1278585,
-          "assets": 2346541,
-          "liabilities": 0,
-          "net_assets": 2346541,
-          "grants": 230000,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2020,
-          "period_end": "2020-12",
-          "income": 481825,
-          "total_revenue": 482479,
-          "contributions": 481825,
-          "expenses": 468809,
-          "assets": 2360211,
-          "liabilities": 0,
-          "net_assets": 2360211,
-          "grants": 481825,
-          "grants_carryforward": true
-        },
-        {
-          "year": 2021,
-          "period_end": "2021-12",
-          "income": 670530459,
-          "total_revenue": 549531672,
-          "contributions": 670530459,
-          "expenses": 16065773,
-          "assets": 537164374,
-          "liabilities": 100907,
-          "net_assets": 537063467,
-          "grants": 204175,
-          "grants_carryforward": true
-        },
-        {
-          "year": 2022,
-          "period_end": "2022-12",
-          "income": 21898,
-          "total_revenue": -85626657,
-          "contributions": 21898,
-          "expenses": 379048482,
-          "assets": 11827052,
-          "liabilities": 249548,
-          "net_assets": 11577504,
-          "grants": null,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2023,
-          "period_end": "2023-12",
-          "income": 4874714,
-          "total_revenue": 4717340,
-          "contributions": 4874714,
-          "expenses": 16317712,
-          "assets": 1785621,
-          "liabilities": 577947,
-          "net_assets": 1207674,
-          "grants": 4250000,
-          "grants_carryforward": false
-        },
-        {
-          "year": 2024,
-          "period_end": "2024-12",
-          "income": 21136620,
-          "total_revenue": 21273381,
-          "contributions": 21136620,
-          "expenses": 17399051,
-          "assets": 6348222,
-          "liabilities": 1259787,
-          "net_assets": 5088435,
-          "grants": 21050000,
-          "grants_carryforward": false
-        }
-      ]
-    },
-    {
       "name": "Institute for Law & AI",
       "legal_name": "Legal Priorities Inc",
       "category": "LTXR",
@@ -7353,7 +7717,7 @@
           "assets": 6055978,
           "liabilities": 32512,
           "net_assets": 6023466,
-          "grants": null,
+          "grants": 15000,
           "grants_carryforward": false
         },
         {
@@ -7655,6 +8019,70 @@
       ]
     },
     {
+      "name": "METR",
+      "legal_name": "Model Evaluation and Threat Research",
+      "category": "LTXR",
+      "detail_category": "ai_safety",
+      "country": "US",
+      "currency": "USD",
+      "source": "propublica",
+      "ein": "991219864",
+      "cc_number": null,
+      "notes": "Formerly ARC Evals; spun out of the Alignment Research Center in 2023.",
+      "fy_end_month": 12,
+      "grant_names": [
+        "metr",
+        "model evaluation & threat research (metr)",
+        "model evaluation and threat research"
+      ],
+      "filings": [
+        {
+          "year": 2023,
+          "income": 220000,
+          "contributions": 220000,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2024,
+          "period_end": "2024-12",
+          "period_months": 10,
+          "short_period": true,
+          "income": 13603035,
+          "total_revenue": 13639155,
+          "contributions": 13603035,
+          "expenses": 8234524,
+          "assets": 6544206,
+          "liabilities": 1139575,
+          "net_assets": 5404631,
+          "grants": null
+        },
+        {
+          "year": 2025,
+          "income": 575393,
+          "contributions": 575393,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2026,
+          "income": 901619,
+          "contributions": 901619,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        }
+      ]
+    },
+    {
       "name": "Mirror Biology Dialogues Fund",
       "legal_name": "Mirror Biology Dialogues Fund",
       "category": "LTXR",
@@ -7920,7 +8348,8 @@
       "notes": "Privacy-preserving AI and federated learning; funded by Open Phil",
       "fy_end_month": 12,
       "grant_names": [
-        "openmined"
+        "openmined",
+        "openmined foundation"
       ],
       "filings": [
         {
@@ -7959,8 +8388,8 @@
         },
         {
           "year": 2025,
-          "income": 10943400,
-          "contributions": 10943400,
+          "income": 12605150,
+          "contributions": 12605150,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -8121,8 +8550,8 @@
         },
         {
           "year": 2025,
-          "income": 2133463,
-          "contributions": 2133463,
+          "income": 2633463,
+          "contributions": 2633463,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -10800,6 +11229,82 @@
       ]
     },
     {
+      "name": "Shrimp Welfare Project",
+      "legal_name": "Shrimp Welfare Project Ltd",
+      "category": "AW",
+      "detail_category": "animal_welfare",
+      "country": "GB",
+      "currency": "GBP",
+      "source": "charity_commission",
+      "ein": null,
+      "cc_number": "1204414",
+      "notes": null,
+      "fy_end_month": 3,
+      "grant_names": [
+        "shrimp welfare project",
+        "shrimp welfare project, ltd"
+      ],
+      "filings": [
+        {
+          "year": 2022,
+          "income": 36378,
+          "contributions": 36378,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2023,
+          "income": 444624,
+          "contributions": 444624,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2024,
+          "period_end": "2024-03",
+          "period_months": 8,
+          "short_period": true,
+          "income": 1465443,
+          "total_revenue": 1465443,
+          "contributions": null,
+          "expenses": 380784,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "grants": null
+        },
+        {
+          "year": 2025,
+          "period_end": "2025-03",
+          "income": 2242275,
+          "total_revenue": 2242275,
+          "contributions": null,
+          "expenses": 592743,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "grants": 1712219,
+          "grants_carryforward": true
+        },
+        {
+          "year": 2026,
+          "income": 173334,
+          "contributions": 173334,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        }
+      ]
+    },
+    {
       "name": "The Accountability Board",
       "legal_name": "Accountability Board Inc",
       "category": "AW",
@@ -11338,6 +11843,16 @@
           "liabilities": null,
           "net_assets": null,
           "inferred": true
+        },
+        {
+          "year": 2026,
+          "income": 3333333,
+          "contributions": 3333333,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
         }
       ]
     },
@@ -11538,6 +12053,16 @@
           "net_assets": 11692488,
           "grants": 1833000,
           "grants_carryforward": false
+        },
+        {
+          "year": 2026,
+          "income": 5000000,
+          "contributions": 5000000,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
         }
       ]
     },
@@ -11643,8 +12168,8 @@
         },
         {
           "year": 2026,
-          "income": 787402,
-          "contributions": 787402,
+          "income": 927391,
+          "contributions": 927391,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -13100,8 +13625,8 @@
         },
         {
           "year": 2026,
-          "income": 3708481,
-          "contributions": 3708481,
+          "income": 3727475,
+          "contributions": 3727475,
           "expenses": null,
           "assets": null,
           "liabilities": null,

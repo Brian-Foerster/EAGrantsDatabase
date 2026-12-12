@@ -34,8 +34,7 @@ function splitFundsFromManifund(grants: Grant[]): Grant[] {
     if (!s) { out.push(g); continue; }
     const rest = Math.max(0, g.amount - s.amount);
     moved += g.amount - rest;
-    const names = [...s.funds].join(' and ');
-    if (rest > 0) out.push({ ...g, amount: rest, description: `${g.description || ''} (Excludes $${s.amount.toLocaleString('en-US')} from ${names}, listed under ${names}.)`.trim() });
+    if (rest > 0) out.push({ ...g, amount: rest });
   }
   console.log(`[prototype] Moved $${(moved / 1e6).toFixed(2)}M of fund donations off ${share.size} Manifund rows`);
   return out;

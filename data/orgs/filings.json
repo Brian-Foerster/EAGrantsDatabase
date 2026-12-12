@@ -1,6 +1,6 @@
 {
   "_comment": "Cached public filings, written by npm run refresh:orgs. US: ProPublica Nonprofit Explorer API (IRS Form 990). GB: Charity Commission register extract. Kept in the repo because the Charity Commission extract drops older years.",
-  "fetched_at": "2026-12-06T21:52:37.191Z",
+  "fetched_at": "2026-12-12T15:24:49.333Z",
   "orgs": {
     "cc:1095050": {
       "registered": "2002-12-16",
@@ -526,6 +526,31 @@
           "total_revenue": 4327287,
           "contributions": null,
           "expenses": 3953275,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null
+        }
+      ]
+    },
+    "cc:1204414": {
+      "registered": "2023-08-21",
+      "filings": [
+        {
+          "period_end": "2024-03-31",
+          "period_start": "2023-04-01",
+          "total_revenue": 1465443,
+          "contributions": null,
+          "expenses": 380784,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null
+        },
+        {
+          "period_end": "2025-03-31",
+          "period_start": "2024-04-01",
+          "total_revenue": 2242275,
+          "contributions": null,
+          "expenses": 592743,
           "assets": null,
           "liabilities": null,
           "net_assets": null
@@ -1740,6 +1765,144 @@
           "assets": 9592170,
           "liabilities": 1397046,
           "net_assets": 8195124
+        }
+      ]
+    },
+    "ein:208456741": {
+      "registered": "2007-06-01",
+      "period_ends_without_data": [
+        "2007-09",
+        "2008-09",
+        "2009-09",
+        "2010-09",
+        "2025-06"
+      ],
+      "filings": [
+        {
+          "period_end": "2011-09",
+          "total_revenue": 8431067,
+          "contributions": 7485225,
+          "expenses": 7187500,
+          "assets": 13239223,
+          "liabilities": 8404513,
+          "net_assets": 4834710
+        },
+        {
+          "period_end": "2012-09",
+          "total_revenue": 24702509,
+          "contributions": 23843097,
+          "expenses": 20651245,
+          "assets": 20217796,
+          "liabilities": 11381822,
+          "net_assets": 8835974
+        },
+        {
+          "period_end": "2013-09",
+          "total_revenue": 14058994,
+          "contributions": 13057047,
+          "expenses": 11869595,
+          "assets": 23707969,
+          "liabilities": 12682596,
+          "net_assets": 11025373
+        },
+        {
+          "period_end": "2014-09",
+          "total_revenue": 12936905,
+          "contributions": 11866439,
+          "expenses": 13048403,
+          "assets": 21541901,
+          "liabilities": 10628026,
+          "net_assets": 10913875
+        },
+        {
+          "period_end": "2015-09",
+          "total_revenue": 16144420,
+          "contributions": 14920123,
+          "expenses": 16902362,
+          "assets": 22464887,
+          "liabilities": 12308954,
+          "net_assets": 10155933
+        },
+        {
+          "period_end": "2016-09",
+          "total_revenue": 16952873,
+          "contributions": 16405669,
+          "expenses": 19524024,
+          "assets": 23997293,
+          "liabilities": 16412511,
+          "net_assets": 7584782
+        },
+        {
+          "period_end": "2017-09",
+          "total_revenue": 9118795,
+          "contributions": 8464246,
+          "expenses": 8445127,
+          "assets": 21312869,
+          "liabilities": 13054419,
+          "net_assets": 8258450
+        },
+        {
+          "period_end": "2018-09",
+          "total_revenue": 27744192,
+          "contributions": 26677230,
+          "expenses": 27172120,
+          "assets": 29607893,
+          "liabilities": 21140286,
+          "net_assets": 8467607
+        },
+        {
+          "period_end": "2019-09",
+          "total_revenue": 17465599,
+          "contributions": 15764823,
+          "expenses": 14882359,
+          "assets": 24820556,
+          "liabilities": 13769709,
+          "net_assets": 11050847
+        },
+        {
+          "period_end": "2020-09",
+          "total_revenue": 73517534,
+          "contributions": 72155960,
+          "expenses": 21932690,
+          "assets": 76047517,
+          "liabilities": 13411826,
+          "net_assets": 62635691
+        },
+        {
+          "period_end": "2021-09",
+          "total_revenue": 26089482,
+          "contributions": 24156200,
+          "expenses": 67480214,
+          "assets": 39074186,
+          "liabilities": 17829227,
+          "net_assets": 21244959
+        },
+        {
+          "period_end": "2022-09",
+          "total_revenue": 45795029,
+          "contributions": 44282000,
+          "expenses": 49842187,
+          "assets": 58607778,
+          "liabilities": 42340218,
+          "net_assets": 16267560
+        },
+        {
+          "period_end": "2023-09",
+          "total_revenue": 15402619,
+          "contributions": 13613438,
+          "expenses": 17500970,
+          "assets": 51390411,
+          "liabilities": 36569066,
+          "net_assets": 14821345
+        },
+        {
+          "period_end": "2024-06",
+          "total_revenue": 14913211,
+          "contributions": 13455228,
+          "expenses": 16755234,
+          "assets": 52690790,
+          "liabilities": 38972027,
+          "net_assets": 13718763
         }
       ]
     },
@@ -3600,111 +3763,6 @@
           "assets": 23039646,
           "liabilities": 22460859,
           "net_assets": 578787
-        }
-      ]
-    },
-    "ein:471052538": {
-      "registered": "2014-07-01",
-      "period_ends_without_data": [],
-      "filings": [
-        {
-          "period_end": "2014-12",
-          "total_revenue": 201329,
-          "contributions": 201329,
-          "expenses": 22410,
-          "assets": 184955,
-          "liabilities": 6036,
-          "net_assets": 178919
-        },
-        {
-          "period_end": "2015-12",
-          "total_revenue": 2107287,
-          "contributions": 2106459,
-          "expenses": 1704686,
-          "assets": 583196,
-          "liabilities": 1677,
-          "net_assets": 581519
-        },
-        {
-          "period_end": "2016-12",
-          "total_revenue": 3291262,
-          "contributions": 3290120,
-          "expenses": 2713185,
-          "assets": 1159596,
-          "liabilities": 0,
-          "net_assets": 1159596
-        },
-        {
-          "period_end": "2017-12",
-          "total_revenue": 2305931,
-          "contributions": 2304798,
-          "expenses": 1952106,
-          "assets": 1513421,
-          "liabilities": 0,
-          "net_assets": 1513421
-        },
-        {
-          "period_end": "2018-12",
-          "total_revenue": 2720278,
-          "contributions": 2719565,
-          "expenses": 2991793,
-          "assets": 1241906,
-          "liabilities": 0,
-          "net_assets": 1241906
-        },
-        {
-          "period_end": "2019-12",
-          "total_revenue": 2383219,
-          "contributions": 2382596,
-          "expenses": 1278585,
-          "assets": 2346541,
-          "liabilities": 0,
-          "net_assets": 2346541
-        },
-        {
-          "period_end": "2020-12",
-          "total_revenue": 482479,
-          "contributions": 481825,
-          "expenses": 468809,
-          "assets": 2360211,
-          "liabilities": 0,
-          "net_assets": 2360211
-        },
-        {
-          "period_end": "2021-12",
-          "total_revenue": 549531672,
-          "contributions": 670530459,
-          "expenses": 16065773,
-          "assets": 537164374,
-          "liabilities": 100907,
-          "net_assets": 537063467
-        },
-        {
-          "period_end": "2022-12",
-          "total_revenue": -85626657,
-          "contributions": 21898,
-          "expenses": 379048482,
-          "assets": 11827052,
-          "liabilities": 249548,
-          "net_assets": 11577504
-        },
-        {
-          "period_end": "2023-12",
-          "total_revenue": 4717340,
-          "contributions": 4874714,
-          "expenses": 16317712,
-          "assets": 1785621,
-          "liabilities": 577947,
-          "net_assets": 1207674
-        },
-        {
-          "period_end": "2024-12",
-          "total_revenue": 21273381,
-          "contributions": 21136620,
-          "expenses": 17399051,
-          "assets": 6348222,
-          "liabilities": 1259787,
-          "net_assets": 5088435
         }
       ]
     },
@@ -6988,6 +7046,148 @@
         }
       ]
     },
+    "ein:912083484": {
+      "registered": "2001-03-01",
+      "period_ends_without_data": [
+        "2001-09",
+        "2002-09",
+        "2003-09",
+        "2004-09",
+        "2005-09",
+        "2006-09",
+        "2007-09",
+        "2008-09",
+        "2010-09"
+      ],
+      "filings": [
+        {
+          "period_end": "2011-09",
+          "total_revenue": 3521463,
+          "contributions": 3010778,
+          "expenses": 1968634,
+          "assets": 2687209,
+          "liabilities": 141553,
+          "net_assets": 2545656
+        },
+        {
+          "period_end": "2012-09",
+          "total_revenue": 2365494,
+          "contributions": 1863590,
+          "expenses": 2772069,
+          "assets": 2395089,
+          "liabilities": 256008,
+          "net_assets": 2139081
+        },
+        {
+          "period_end": "2013-09",
+          "total_revenue": 5656045,
+          "contributions": 4280770,
+          "expenses": 4192668,
+          "assets": 3740330,
+          "liabilities": 232009,
+          "net_assets": 3508321
+        },
+        {
+          "period_end": "2014-09",
+          "total_revenue": 5514332,
+          "contributions": 4435121,
+          "expenses": 4844844,
+          "assets": 4420330,
+          "liabilities": 244046,
+          "net_assets": 4176284
+        },
+        {
+          "period_end": "2015-09",
+          "total_revenue": 5930099,
+          "contributions": 4751318,
+          "expenses": 5606880,
+          "assets": 4883783,
+          "liabilities": 395138,
+          "net_assets": 4488645
+        },
+        {
+          "period_end": "2016-09",
+          "total_revenue": 11757009,
+          "contributions": 10603861,
+          "expenses": 6844295,
+          "assets": 10759095,
+          "liabilities": 633613,
+          "net_assets": 10125482
+        },
+        {
+          "period_end": "2017-09",
+          "total_revenue": 6682391,
+          "contributions": 3735174,
+          "expenses": 10203423,
+          "assets": 7588935,
+          "liabilities": 971790,
+          "net_assets": 6617145
+        },
+        {
+          "period_end": "2018-09",
+          "total_revenue": 10039382,
+          "contributions": 4097669,
+          "expenses": 13473979,
+          "assets": 5465424,
+          "liabilities": 2295319,
+          "net_assets": 3170105
+        },
+        {
+          "period_end": "2019-09",
+          "total_revenue": 19733603,
+          "contributions": 14773889,
+          "expenses": 15596313,
+          "assets": 8881092,
+          "liabilities": 1910650,
+          "net_assets": 6970442
+        },
+        {
+          "period_end": "2020-09",
+          "total_revenue": 21004252,
+          "contributions": 17585643,
+          "expenses": 17373636,
+          "assets": 13225218,
+          "liabilities": 2821441,
+          "net_assets": 10403777
+        },
+        {
+          "period_end": "2021-09",
+          "total_revenue": 26159382,
+          "contributions": 22788888,
+          "expenses": 22748086,
+          "assets": 15448958,
+          "liabilities": 1992288,
+          "net_assets": 13456670
+        },
+        {
+          "period_end": "2022-09",
+          "total_revenue": 38256867,
+          "contributions": 34525002,
+          "expenses": 21940357,
+          "assets": 31134637,
+          "liabilities": 2017700,
+          "net_assets": 29116937
+        },
+        {
+          "period_end": "2023-09",
+          "total_revenue": 18816537,
+          "contributions": 12195017,
+          "expenses": 25034836,
+          "assets": 25538831,
+          "liabilities": 2209425,
+          "net_assets": 23329406
+        },
+        {
+          "period_end": "2024-09",
+          "total_revenue": 31514699,
+          "contributions": 24363316,
+          "expenses": 31767757,
+          "assets": 26371248,
+          "liabilities": 3322913,
+          "net_assets": 23048335
+        }
+      ]
+    },
     "ein:920692207": {
       "registered": "2020-11-01",
       "period_ends_without_data": [],
@@ -7370,6 +7570,21 @@
         }
       ]
     },
+    "ein:991219864": {
+      "registered": "2024-03-01",
+      "period_ends_without_data": [],
+      "filings": [
+        {
+          "period_end": "2024-12",
+          "total_revenue": 13639155,
+          "contributions": 13603035,
+          "expenses": 8234524,
+          "assets": 6544206,
+          "liabilities": 1139575,
+          "net_assets": 5404631
+        }
+      ]
+    },
     "ein:991838037": {
       "registered": "2024-10-01",
       "period_ends_without_data": [],
@@ -7412,6 +7627,21 @@
           "assets": 5697437,
           "liabilities": 270196,
           "net_assets": 5427241
+        }
+      ]
+    },
+    "ein:994000294": {
+      "registered": "2024-09-01",
+      "period_ends_without_data": [],
+      "filings": [
+        {
+          "period_end": "2024-12",
+          "total_revenue": 5748996,
+          "contributions": 5734826,
+          "expenses": 919661,
+          "assets": 5070337,
+          "liabilities": 289516,
+          "net_assets": 4780821
         }
       ]
     },
