@@ -1,5 +1,33 @@
 [
   {
+    "id": "acx-0122",
+    "title": "AI that curates bio datasets",
+    "recipient": "Jorge Bastos (Covalent)",
+    "amount": 70000,
+    "currency": "USD",
+    "grantmaker": "ACX Grants",
+    "focus_area": "ACX Grants",
+    "fund": "ACX Grants",
+    "date": "2026-01-12",
+    "category": "Other",
+    "url": "https://manifund.org/projects/ai-that-standardizes-and-curates-bio-datasets",
+    "description": "AI that curates bio datasets"
+  },
+  {
+    "id": "acx-0121",
+    "title": "Alternative to frozen feeder rodents for snakes",
+    "recipient": "G",
+    "amount": 50000,
+    "currency": "USD",
+    "grantmaker": "ACX Grants",
+    "focus_area": "ACX Grants",
+    "fund": "ACX Grants",
+    "date": "2026-01-12",
+    "category": "AW",
+    "url": "https://manifund.org/projects/ethical-alternative-to-feeder-rodents",
+    "description": "Alternative to frozen feeder rodents for snakes"
+  },
+  {
     "id": "acx-0000",
     "title": "make and sell far-UVC lamps for air disinfection",
     "recipient": "Misha Gurevich",

@@ -7558,5 +7558,293 @@
     "regrant_of": [
       "Manifund"
     ]
+  },
+  {
+    "id": "mf-01527",
+    "title": "Fully Interpretable Language Modeling",
+    "recipient": "Fully Interpretable Language Modeling",
+    "amount": 10000,
+    "currency": "USD",
+    "date": "2026-06-25",
+    "grantmaker": "Manifund",
+    "description": "Technical AI safety, Leo’s microgrants",
+    "category": "LTXR",
+    "focus_area": "Technical AI safety, Leo’s microgrants",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/discrete-language-modeling",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01526",
+    "title": "Toward a Superhuman, Open-Ended Alignment Auditor",
+    "recipient": "Toward a Superhuman, Open-Ended Alignment Auditor",
+    "amount": 245000,
+    "currency": "USD",
+    "date": "2026-08-13",
+    "grantmaker": "Manifund",
+    "description": "Technical AI safety",
+    "category": "LTXR",
+    "focus_area": "Technical AI safety",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/toward-a-superhuman-open-ended-alignment-auditor",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01525",
+    "title": "MIRI",
+    "recipient": "MIRI",
+    "amount": 1400,
+    "currency": "USD",
+    "date": "2026-12-01",
+    "grantmaker": "Manifund",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/org-miri",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01523",
+    "title": "Support our Passionate Volunteers!",
+    "recipient": "Support our Passionate Volunteers!",
+    "amount": 1000,
+    "currency": "USD",
+    "date": "2026-12-03",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare, EA community, Global health & development",
+    "category": "AW",
+    "focus_area": "Animal welfare, EA community, Global health & development",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/support-our-passionate-volunteers",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01524",
+    "title": "Can We Still Afford Not to Use AI?",
+    "recipient": "Can We Still Afford Not to Use AI?",
+    "amount": 1000,
+    "currency": "USD",
+    "date": "2026-12-03",
+    "grantmaker": "Manifund",
+    "description": "Science & technology, AI governance, Epistemics",
+    "category": "LTXR",
+    "focus_area": "Science & technology, AI governance, Epistemics",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/can-we-still-afford-not-to-use-ai",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01520",
+    "title": "Temptandum Est",
+    "recipient": "Temptandum Est",
+    "amount": 20329,
+    "currency": "USD",
+    "date": "2026-12-04",
+    "grantmaker": "Manifund",
+    "description": "Technical AI safety, AI safety fieldbuilding",
+    "category": "LTXR",
+    "focus_area": "Technical AI safety, AI safety fieldbuilding",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/temptandum-est",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01521",
+    "title": "New Critic Community Choice Reporting Fund",
+    "recipient": "New Critic Community Choice Reporting Fund",
+    "amount": 500,
+    "currency": "USD",
+    "date": "2026-12-04",
+    "grantmaker": "Manifund",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/new-critic-community-choice-reporting-fund",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01522",
+    "title": "Plant-based school meals in Lithuania",
+    "recipient": "Plant-based school meals in Lithuania",
+    "amount": 5400,
+    "currency": "USD",
+    "date": "2026-12-04",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare, Global health & development",
+    "category": "AW",
+    "focus_area": "Animal welfare, Global health & development",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/plant-based-school-meals-in-lithuania",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01518",
+    "title": "Vegan in Romania",
+    "recipient": "Vegan in Romania",
+    "amount": 2900,
+    "currency": "USD",
+    "date": "2026-12-05",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare",
+    "category": "AW",
+    "focus_area": "Animal welfare",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/vegan-in-romania",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01519",
+    "title": "Behind the plates",
+    "recipient": "Behind the plates",
+    "amount": 1000,
+    "currency": "USD",
+    "date": "2026-12-05",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare, Global health & development",
+    "category": "AW",
+    "focus_area": "Animal welfare, Global health & development",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/behind-the-plates-",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01517",
+    "title": "Help Skittyland rescue more cats",
+    "recipient": "Help Skittyland rescue more cats",
+    "amount": 1480,
+    "currency": "USD",
+    "date": "2026-12-06",
+    "grantmaker": "Manifund",
+    "description": "Animal welfare",
+    "category": "AW",
+    "focus_area": "Animal welfare",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/support-the-cats-from-skittyland",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01516",
+    "title": "Transitioning back into AI safety after AIS startups: writing and RSI policy",
+    "recipient": "Transitioning back into AI safety after AIS startups: writing and RSI policy",
+    "amount": 30000,
+    "currency": "USD",
+    "date": "2026-12-08",
+    "grantmaker": "Manifund",
+    "description": "Technical AI safety, AI governance, Forecasting",
+    "category": "LTXR",
+    "focus_area": "Technical AI safety, AI governance, Forecasting",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/transitioning-back-into-ai-safety-after-ais-startups-writing-and-rsi-policy",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01514",
+    "title": "Long-form AI safety videos for Germany: hire an editor for 4 YouTube explainers",
+    "recipient": "Long-form AI safety videos for Germany: hire an editor for 4 YouTube explainers",
+    "amount": 2000,
+    "currency": "USD",
+    "date": "2026-12-15",
+    "grantmaker": "Manifund",
+    "description": "Global catastrophic risks, AI safety advocacy",
+    "category": "LTXR",
+    "focus_area": "Global catastrophic risks, AI safety advocacy",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/long-form-ai-safety-videos-for-germany-fund-an-editor-for-4-youtube-explainers",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01515",
+    "title": "Foundation for Secure AI",
+    "recipient": "Foundation for Secure AI",
+    "amount": 115773,
+    "currency": "USD",
+    "date": "2026-12-15",
+    "grantmaker": "Manifund",
+    "description": "",
+    "category": "LTXR",
+    "focus_area": "",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/org-foundation-for-secure-ai",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01512",
+    "title": "Digital Minds Introductory Course by Koalia",
+    "recipient": "Digital Minds Introductory Course by Koalia",
+    "amount": 2100,
+    "currency": "USD",
+    "date": "2026-12-16",
+    "grantmaker": "Manifund",
+    "description": "EA community, AI safety fieldbuilding, Digital minds",
+    "category": "LTXR",
+    "focus_area": "EA community, AI safety fieldbuilding, Digital minds",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/digital-minds-introductory-course-by-koalia",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
+  },
+  {
+    "id": "mf-01513",
+    "title": "Analyzing paths to state action reducing risks from frontier AI acceleration",
+    "recipient": "Analyzing paths to state action reducing risks from frontier AI acceleration",
+    "amount": 10000,
+    "currency": "USD",
+    "date": "2026-12-16",
+    "grantmaker": "Manifund",
+    "description": "AI governance",
+    "category": "LTXR",
+    "focus_area": "AI governance",
+    "fund": "Regrants",
+    "url": "https://manifund.org/projects/analyzing-paths-to-state-legislation-on-risks-from-frontier-ai-acceleration",
+    "regrant": true,
+    "regrant_of": [
+      "Manifund"
+    ]
   }
 ]

@@ -20,7 +20,8 @@ export interface ManifundFund {
   since: string;               // only scan projects created on or after this date
   outFile: string;             // e.g. 'aistof-regrants.json' under data/raw
   idPrefix: string;            // row id prefix, e.g. 'aistof'
-  regrantOf: string[];         // funders whose tracked grants to this fund are netted out
+  regrantOf?: string[];        // set only if a tracked funder gives to this fund; its grants
+                               // are then netted out. Omit for funds raised from individuals.
   focusFallback: string;
 }
 
@@ -89,8 +90,7 @@ export async function refreshFundShares(fund: ManifundFund, write: boolean): Pro
         focus_area: r.focus_area || fund.focusFallback,
         fund: 'Via Manifund',
         url: r.url,
-        regrant: true,
-        regrant_of: fund.regrantOf,
+        ...(fund.regrantOf ? { regrant: true, regrant_of: fund.regrantOf } : {}),
         manifund_id: r.id,
       });
     }

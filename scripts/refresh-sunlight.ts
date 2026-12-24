@@ -16,6 +16,5 @@ refreshFundShares({
   since: '2026-01-01', // launched Nov 2026; a margin for projects created before their grant
   outFile: 'sunlight-regrants.json',
   idPrefix: 'sunlight',
-  regrantOf: ['Sunlight Fund'],
   focusFallback: 'AI safety',
 }, process.argv.includes('--write')).catch(e => { console.error(e); process.exit(1); });

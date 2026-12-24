@@ -86,6 +86,12 @@ function fundedAmount(p: Project): number {
   return (p.txns || []).reduce((s, t) => s + (typeof t.amount === 'number' ? t.amount : 0), 0);
 }
 
+// Projects left out on purpose: their funding is not grants.
+const EXCLUDED_SLUGS = new Set([
+  // AISTOF's $250K is a SAFE investment in Act Write Here, Inc. (per the project's comments).
+  'building-an-infrastructure-to-create-high-impact-narratives',
+]);
+
 async function main() {
   const existing: Record_[] = JSON.parse(fs.readFileSync(OUT, 'utf8'));
   const haveSlug = new Set(existing.map(r => (r.url || '').replace(/^.*\/projects\//, '').toLowerCase()));
@@ -117,14 +123,15 @@ async function main() {
   for (const p of projects) {
     const title = (p.title || '').trim();
     const slug = (p.slug || '').toLowerCase();
-    if (!title || !slug) continue;
+    if (!title || !slug || EXCLUDED_SLUGS.has(slug)) continue;
     const amount = fundedAmount(p);
     if (amount <= 0) { skippedUnfunded++; continue; }
     const causes = (p.causes || []).map(c => (c.title || '').trim()).filter(Boolean);
     // ACX-funded projects are tracked separately under the "ACX Grants" grantmaker.
     if (/\bacx\b/i.test(causes.join(' ') + ' ' + title)) {
       skippedAcx++;
-      if (!acxHave.has(slug) && !acxHave.has('t:' + normTitle(title))) acxUnheld.push({ title, slug, amount, date: (p.created_at || '').slice(0, 10), causes: causes.join(', ') });
+      // Impact certificates ("cert") are funded by investors' trades, not ACX grants.
+      if (p.type !== 'cert' && !acxHave.has(slug) && !acxHave.has('t:' + normTitle(title))) acxUnheld.push({ title, slug, amount, date: (p.created_at || '').slice(0, 10), causes: causes.join(', ') });
       continue;
     }
     if (haveSlug.has(slug) || haveTitle.has(title.toLowerCase())) { skippedKnown++; continue; }

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-12T18:37:05.759Z",
+  "generated_at": "2026-12-24T18:02:03.987Z",
   "filings_fetched_at": "2026-12-12T15:24:49.333Z",
   "org_count": 103,
-  "filing_count": 945,
+  "filing_count": 947,
   "orgs": [
     {
       "name": "1Day Sooner",
@@ -1206,8 +1206,8 @@
         },
         {
           "year": 2026,
-          "income": 33623852,
-          "contributions": 33623852,
+          "income": 34410143,
+          "contributions": 34410143,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -7358,6 +7358,16 @@
           "net_assets": 6006473,
           "grants": 19950000,
           "grants_carryforward": false
+        },
+        {
+          "year": 2026,
+          "income": 21862439,
+          "contributions": 21862439,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
         }
       ]
     },
@@ -9522,8 +9532,8 @@
         },
         {
           "year": 2027,
-          "income": 795059,
-          "contributions": 795059,
+          "income": 1424980,
+          "contributions": 1424980,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -10232,8 +10242,8 @@
         },
         {
           "year": 2025,
-          "income": 5400000,
-          "contributions": 5400000,
+          "income": 11400000,
+          "contributions": 11400000,
           "expenses": null,
           "assets": null,
           "liabilities": null,
@@ -11361,6 +11371,16 @@
         },
         {
           "year": 2025,
+          "income": 3893667,
+          "contributions": 3893667,
+          "expenses": null,
+          "assets": null,
+          "liabilities": null,
+          "net_assets": null,
+          "inferred": true
+        },
+        {
+          "year": 2026,
           "income": 3893667,
           "contributions": 3893667,
           "expenses": null,
@@ -12538,8 +12558,8 @@
         },
         {
           "year": 2027,
-          "income": 1362793,
-          "contributions": 1362793,
+          "income": 7268305,
+          "contributions": 7268305,
           "expenses": null,
           "assets": null,
           "liabilities": null,

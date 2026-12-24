@@ -2,56 +2,56 @@
   "ace": {
     "grants": 330,
     "amount": 9786432,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "clr-fund": {
     "grants": 46,
     "amount": 1642103,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "coefficient-giving": {
-    "grants": 3616,
-    "amount": 5724354955,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "grants": 3665,
+    "amount": 5866839699,
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "cooperative-ai": {
     "grants": 22,
     "amount": 4663021,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "ea-funds": {
     "grants": 1834,
     "amount": 128742865,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "founders-pledge": {
-    "grants": 168,
-    "amount": 118240018,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "grants": 172,
+    "amount": 123728332,
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "givewell": {
     "grants": 585,
     "amount": 3045044385,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "lightcone-commons": {
     "grants": 112,
     "amount": 45066734,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "sentinel-bio": {
     "grants": 55,
     "amount": 19863016,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "sff": {
     "grants": 586,
-    "amount": 197304706,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "amount": 197354706,
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   },
   "supplemental": {
-    "grants": 341,
-    "amount": 164399942,
-    "updatedAt": "2026-12-12T05:44:12.534Z"
+    "grants": 343,
+    "amount": 164519942,
+    "updatedAt": "2026-12-24T18:01:49.082Z"
   }
 }

@@ -16,6 +16,5 @@ refreshFundShares({
   since: '2024-01-01', // AISTOF's first Manifund donations are in 2024
   outFile: 'aistof-regrants.json',
   idPrefix: 'aistof',
-  regrantOf: ['AI Safety Tactical Opportunities Fund', 'AISTOF'],
   focusFallback: 'AI safety',
 }, process.argv.includes('--write')).catch(e => { console.error(e); process.exit(1); });
