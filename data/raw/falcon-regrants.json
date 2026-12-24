@@ -1,0 +1,47 @@
+[
+ {
+  "id": "falcon-mf-01495",
+  "title": "American Food & Farm Alliance",
+  "recipient": "American Food & Farm Alliance",
+  "amount": 50000,
+  "currency": "USD",
+  "date": "2026-12-01",
+  "grantmaker": "Falcon Fund",
+  "description": "Falcon Fund",
+  "category": "AW",
+  "focus_area": "Falcon Fund",
+  "fund": "Via Manifund",
+  "url": "https://manifund.org/projects/american-food--farm-alliance",
+  "manifund_id": "mf-01495"
+ },
+ {
+  "id": "falcon-mf-01462",
+  "title": "Research Disease from Vulture-Population Crashes, and Prevention",
+  "recipient": "Research Disease from Vulture-Population Crashes, and Prevention",
+  "amount": 725,
+  "currency": "USD",
+  "date": "2026-09-21",
+  "grantmaker": "Falcon Fund",
+  "description": "Global health & development, Falcon Fund",
+  "category": "GH",
+  "focus_area": "Global health & development, Falcon Fund",
+  "fund": "Via Manifund",
+  "url": "https://manifund.org/projects/research-disease-from-vulture-population-crashes-and-prevention",
+  "manifund_id": "mf-01462"
+ },
+ {
+  "id": "falcon-mf-01463",
+  "title": "The AI–Animal Observatory",
+  "recipient": "The AI–Animal Observatory",
+  "amount": 60000,
+  "currency": "USD",
+  "date": "2026-09-16",
+  "grantmaker": "Falcon Fund",
+  "description": "AI governance, Animal welfare, Falcon Fund",
+  "category": "AW",
+  "focus_area": "AI governance, Animal welfare, Falcon Fund",
+  "fund": "Via Manifund",
+  "url": "https://manifund.org/projects/aianimal-observatory",
+  "manifund_id": "mf-01463"
+ }
+]
