@@ -32,10 +32,10 @@ records.
 | BlueDot Impact public grants API | BlueDot (regrants) | Publicly listed grantees and program totals. |
 | Manifund public API | Manifund | Public project data. |
 | Sentinel Bio grant pages; CLR Fund grantmaking page | Sentinel Bio, CLR Fund | Publicly published grant listings. |
-| Cooperative AI Foundation grant summaries; Macroscopic Ventures grants page; Manifund project pages | Cooperative AI Foundation, Macroscopic Ventures, AISTOF, Sunlight Fund | Publicly published grant listings and donation records. |
+| Cooperative AI Foundation grant summaries; Macroscopic Ventures grants page; Manifund project pages | Cooperative AI Foundation, Macroscopic Ventures, AISTOF, Sunlight Fund, Falcon Fund | Publicly published grant listings and donation records. |
 | ACX Grants results posts (astralcodexten.com) and Manifund project pages | ACX Grants | Publicly published grant announcements and donation records. |
 | Grantee announcements (METR, SecureBio) | The Audacious Project, OpenAI Foundation | Publicly published announcements by the grantees. |
-| IRS Form 990 filings via ProPublica | Lightcone Foundation, Navigation Fund | Public record. |
+| IRS Form 990 filings (ProPublica, IRS e-file XML) | Lightcone Foundation, Navigation Fund, Longview Philanthropy | Public record. |
 | FLI grant program pages | FLI | Publicly published grant listings; manually curated into `data/raw/supplemental/`. |
 | Meta Charity Funders; Navigation Fund | Meta Charity Funders, Navigation Fund | Publicly published grant listings; manually curated. |
 | Longview Emerging Challenges Fund reports (GWWC, longview.org, public Google Drive PDFs) | Longview Philanthropy | Publicly published grant reports; manually curated. |
@@ -308,22 +308,29 @@ pages of Manifund projects we hold (dated 2024+), filtered to that page's own pr
 `lib/aggregator.ts` subtracts AISTOF's share from the matching Manifund row (by URL) and
 drops rows AISTOF funded entirely, so the money moves to AISTOF rather than being added.
 This follows the ACX precedent (a funder's Manifund-hosted grants are tracked under that
-funder). AISTOF rows are also regrants (`regrant_of: ["AI Safety Tactical Opportunities
-Fund", "AISTOF"]`) in case grants to AISTOF are ever tracked. AISTOF reports 150+ grants;
+funder). AISTOF is funded by individual donors, none of them tracked, so its rows are not
+flagged as regrants and count in full. AISTOF reports 150+ grants;
 those made outside Manifund are not captured, and the anonymised rows on aisafety.fund
-have no public source.
+have no public source. Act Write Here (`building-an-infrastructure-to-create-high-impact-narratives`)
+is excluded in `refresh-manifund.ts`: AISTOF's $250K there is a SAFE investment, not a grant.
 
-### 5f. Longview Philanthropy (Emerging Challenges Fund)
+### 5f. Longview Philanthropy (Emerging Challenges Fund and US Form 990)
 
 | Field | Value |
 |-------|-------|
 | **Source** | ECF grant reports: Dec 2022 and Aug 2023 (GWWC, as the Longtermism Fund), Dec 2023 (longview.org), 2024 and 2025 annual reports (Google Drive PDFs linked from `longview.org/emerging-challenges-fund/`) |
-| **Data file** | `data/raw/supplemental/longview-grants.json` (curated, 28 grants, $3.67M) |
+| **Source (990)** | Longview Philanthropy USA (EIN 93-2664730) Form 990 Schedule I, from the IRS e-file XML (FY2025: object 202632619349300938, batch `2026_TEOS_XML_09A`) |
+| **Data file** | `data/raw/supplemental/longview-grants.json` (curated: 28 ECF grants, $3.67M; 13 Form 990 grants, $5.57M) |
 | **Category** | LTXR |
 
-Only the public ECF is included. Longview's private Frontier AI, Digital Sentience and
-Nuclear Weapons Policy funds and its donor advising (over $50M in 2025 by its own count)
-report only to donors. The Drive PDFs block downloads, so their grant lists were copied
+Longview's private Frontier AI, Digital Sentience and Nuclear Weapons Policy funds and its
+donor advising (over $50M in 2025 by its own count) report only to donors, but grants paid
+by its US entity appear on its Form 990. FY2025's Schedule I names 15 US grants ($6,187,483);
+its foreign grants ($6,411,747) are listed by region only and are not included. Those 990
+rows (`fund: "Longview Philanthropy USA (Form 990)"`, dated 2025-12-31) skip grants already
+in the ECF 2025 report: Panoplia ($97,000, exact match) and METR ($173,000, under the ECF's
+$450,000); Horizon Institute is entered as $1,250,000, its $1,600,000 less the ECF's $350,000.
+Only the public ECF reports are used before FY2025. The Drive PDFs block downloads, so their grant lists were copied
 from the viewer by hand. The 2024 and 2025 reports give only the year, so those grants
 are dated mid-year. The 2025 report gives Horizon Institute $350,000 on its summary page
 and $150,000 on the grant page; $350,000 is used because it matches the report's $1.5M total.
@@ -381,7 +388,7 @@ repeats (same recipient, close date, amount within 10%).
 
 ---
 
-### 5h. Sunlight Fund (regrants via Manifund)
+### 5h. Sunlight Fund and Falcon Fund (via Manifund)
 
 | Field | Value |
 |-------|-------|
@@ -394,6 +401,13 @@ Austin Chen and Caroline Ellison's fast early-stage AI safety fund, launched Nov
 mechanism as AISTOF (shared code in `scripts/manifund-fund-shares.ts`): the fund's share of each
 project is moved off the Manifund row by `lib/aggregator.ts`, so it counts once. Only completed
 donations are counted; the fund page's "recommended" total also includes grants not yet paid.
+Both are funded by individual donors (Sunlight: Scott Alexander personally, Keri Warr and
+others), none of them tracked, so their rows are not regrants and count in full.
+
+**Falcon Fund** (`manifund.org/funds/falcon`, username `falcon`): Marcus Abramovitch's animal
+welfare fund. `npm run refresh:falcon -- --write` → `data/raw/falcon-regrants.json`, same
+mechanism. Its fund page counts 6 grants; only those made as donations to Manifund projects
+are captured.
 
 ### 5i. Lightcone Foundation (Form 990)
 
@@ -515,6 +529,7 @@ npm run refresh:manifund -- --write  # Manifund projects + ACX review list
 npm run refresh:bluedot -- --write   # BlueDot rapid grants + career-transition total
 npm run refresh:aistof -- --write    # AISTOF's share of Manifund projects (after refresh:manifund)
 npm run refresh:sunlight -- --write  # Sunlight Fund's share of Manifund projects (after refresh:manifund)
+npm run refresh:falcon -- --write    # Falcon Fund's share of Manifund projects (after refresh:manifund)
 npm run refresh:orgs       # Org Financials filings: ProPublica + Charity Commission
 npm run tag:subcats        # list NEW recipients needing sub-categories
                            #   → tag them, then: npm run tag:subcats validate
@@ -543,8 +558,9 @@ the run if any source returns zero or regresses more than 10%.
 | **BlueDot** | `npm run refresh:bluedot -- --write` — BlueDot's own public API, the only source. Adds new rapid grants; drops held ones BlueDot no longer lists; follows the published career-transition total up or down. |
 | **AISTOF** | `npm run refresh:aistof -- --write` after `refresh:manifund` — re-reads AISTOF's donations from Manifund project pages. |
 | **Sunlight Fund** | `npm run refresh:sunlight -- --write` after `refresh:manifund` — same mechanism as AISTOF. |
+| **Falcon Fund** | `npm run refresh:falcon -- --write` after `refresh:manifund` — same mechanism as AISTOF. |
 | **Lightcone Foundation** | Each new Form 990 (filed roughly 10 months after the December year-end): add Schedule I grants to FLI / Beneficial AI Foundation (or other in-scope recipients) to `supplemental/lightcone-foundation-grants.json`. |
-| **Longview Philanthropy** | The ECF is winding down (final round for donations received by 30 Sep 2026). Add any final report's grants to `data/raw/supplemental/longview-grants.json`. |
+| **Longview Philanthropy** | The ECF is winding down (final round for donations received by 30 Sep 2026). Add any final report's grants to `data/raw/supplemental/longview-grants.json`. Each new Longview Philanthropy USA Form 990 (filed ~9 months after the December year-end): add its named Schedule I grants, skipping or netting ones already in an ECF report. |
 | **Lightcone Commons** | Automatic, but after each round check the scrape log: the archive should gain a round, and the LTFF-overlap warning lists grants to net out by hand. New recipients need sub-category tags (`npm run tag:subcats`). |
 | **Macroscopic Ventures** | Check `macroscopic.org/grants` for newly published amounts; add to `data/raw/supplemental/macroscopic-grants.json`. |
 | **ACX Grants** | `refresh:manifund` prints an **ACX REVIEW** list of funded ACX-tagged Manifund projects we don't hold. Manifund's API doesn't say which transactions were ACX's, so confirm ACX's grant (results post / project page) and add rows to `data/raw/supplemental/acx-grants.json` by hand. Some listed projects are ACX Forecasting mini-grants / impact certificates, not ACX Grants. |

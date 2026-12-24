@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
-  "totalGrants": 8450,
-  "totalAmount": 8425302579.1414385,
+  "totalGrants": 8463,
+  "totalAmount": 8425302579.141438,
   "grantmakers": [
     "Coefficient Giving",
     "Founders Pledge",
@@ -15,8 +15,8 @@
     "EA Funds",
     "CLR Fund",
     "ACX Grants",
-    "Cooperative AI Foundation",
     "Longview Philanthropy",
+    "Cooperative AI Foundation",
     "Meta Charity Funders",
     "Navigation Fund",
     "Lightcone Foundation",
@@ -25,19 +25,21 @@
     "BlueDot Impact",
     "Manifund",
     "AISTOF",
-    "Sunlight Fund"
+    "Sunlight Fund",
+    "Falcon Fund"
   ],
   "smallGrantmakerThreshold": 15000000,
   "smallGrantmakers": [
     "Manifund",
     "BlueDot Impact",
+    "Longview Philanthropy",
     "ACX Grants",
     "Cooperative AI Foundation",
     "AISTOF",
-    "Longview Philanthropy",
     "Meta Charity Funders",
     "CLR Fund",
-    "Sunlight Fund"
+    "Sunlight Fund",
+    "Falcon Fund"
   ],
   "categories": [
     "AW",
@@ -218,5 +220,5 @@
     "earliest": "2012-07-01",
     "latest": "2026-12-21"
   },
-  "lastUpdated": "2026-12-24T18:02:03.433Z"
+  "lastUpdated": "2026-12-24T19:03:59.096Z"
 }

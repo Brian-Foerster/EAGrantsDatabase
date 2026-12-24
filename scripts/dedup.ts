@@ -118,6 +118,7 @@ export function deduplicateGrants(grants: Grant[]): { grants: Grant[]; stats: De
 
         // Only match across different sources
         if (group[i].grantmaker === group[j].grantmaker) continue;
+        if (group[i].no_fuzzy_dedup || group[j].no_fuzzy_dedup) continue;
 
         // Must have similar amount and close dates
         if (amountsMatch(group[i].amount, group[j].amount) && datesClose(group[i].date, group[j].date)) {

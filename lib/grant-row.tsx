@@ -290,6 +290,7 @@ export const GRANTMAKER_COLORS: { [key: string]: string } = {
   'AISTOF': '#78716c',                // no published branding
   'Lightcone Foundation': '#8a6d3b',  // no branding of its own; a brown distinct from FLI and Lightcone Commons
   'Sunlight Fund': '#92400e',         // rust (gold darkened for white tag text came out nearly FLI's orange)
+  'Falcon Fund': '#4d7c0f',           // no published branding; olive, clear of SFF's green
 };
 
 // Fixed per-cause palette, matching the org-financials database so a funder's

@@ -355,7 +355,17 @@ export default function About({ stats }: { stats: AboutStats }) {
               AISTOF its share is moved off the Manifund entry rather than added on top.
             </p>
 
-            <h3 style={styles.subheading}>Longview Philanthropy (Emerging Challenges Fund)</h3>
+            <h3 style={styles.subheading}>Falcon Fund</h3>
+            <p style={styles.paragraph}>
+              Grants from the{' '}
+              <a href="https://manifund.org/funds/falcon" target="_blank" rel="noopener noreferrer" style={styles.link}>
+                Falcon Fund
+              </a>, Marcus Abramovitch's animal welfare fund. As with AISTOF and the Sunlight Fund, its
+              grants are donations to Manifund projects, so its share is moved off the Manifund entry.
+              Grants it makes outside Manifund are not captured.
+            </p>
+
+            <h3 style={styles.subheading}>Longview Philanthropy</h3>
             <p style={styles.paragraph}>
               Every grant in the public reports of Longview's{' '}
               <a href="https://www.longview.org/emerging-challenges-fund/" target="_blank" rel="noopener noreferrer" style={styles.link}>
@@ -364,7 +374,9 @@ export default function About({ stats }: { stats: AboutStats }) {
               2022 through 2025, manually curated. Reports that give only a year are dated mid-year.
               This fund is a small part of Longview's giving: its private Frontier AI, Digital
               Sentience and Nuclear Weapons Policy funds and its donor advising report only to
-              donors and are not included. Coefficient Giving and SFF have given Longview more than
+              donors. From 2025, the named US grants on Longview Philanthropy USA's Form 990 are
+              also included, less any already in the Emerging Challenges Fund report; its grants
+              abroad are listed only by region and are not included. Coefficient Giving and SFF have given Longview more than
               these grants total, so they are treated as regrants (see below) and add to the total
               only when those funders are filtered out.
             </p>

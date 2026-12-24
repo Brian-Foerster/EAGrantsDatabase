@@ -10,10 +10,11 @@ const REGRANT_PROTOTYPE_PATHS = [
   path.join(process.cwd(), 'data', 'raw', 'manifund-regrants.json'),
   path.join(process.cwd(), 'data', 'raw', 'aistof-regrants.json'),
   path.join(process.cwd(), 'data', 'raw', 'sunlight-regrants.json'),
+  path.join(process.cwd(), 'data', 'raw', 'falcon-regrants.json'),
 ];
 
 /**
- * Funds that give through Manifund (AISTOF, Sunlight Fund — rows with fund "Via Manifund")
+ * Funds that give through Manifund (AISTOF, Sunlight Fund, Falcon Fund — rows with fund "Via Manifund")
  * make donations to Manifund projects, which the Manifund rows already count at their
  * all-donor total. Move each fund's share off the matching Manifund row (by project URL)
  * so the money counts once, under the fund.
