@@ -776,6 +776,13 @@ export default function About({ stats }: { stats: AboutStats }) {
                 open an issue on GitHub
               </a>.
             </p>
+            <p style={styles.paragraph}>
+              Visits are counted with GoatCounter, which uses no cookies and does not identify
+              visitors. Returning visitors may see a one-question poll; to decide when to show
+              it, the site stores the dates of your visits and whether you have answered in your
+              browser's local storage, which never leaves your device. Poll answers are counted
+              anonymously.
+            </p>
           </AboutBody>
         </section>
 
