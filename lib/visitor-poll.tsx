@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react';
  *
  * Shown from a visitor's second day on the site (tracked in this browser's localStorage
  * only), a few seconds after the page loads, and never again once it is answered or
- * closed. Each answer is a GoatCounter event at `poll/<POLL_ID>/<option id>`; showing it
- * is counted at `poll/<POLL_ID>/shown` and closing it at `poll/<POLL_ID>/dismissed`, so the
- * dashboard gives the response rate too.
+ * closed, or after it has been ignored on MAX_SHOWS page loads. Each answer is a GoatCounter
+ * event at `poll/<POLL_ID>/<option id>`. Also counted, once per browser: `poll/<POLL_ID>/shown`
+ * (first time it appears), `poll/<POLL_ID>/dismissed` (closed with ×) and
+ * `poll/<POLL_ID>/ignored` (shown MAX_SHOWS times with no answer), so the dashboard gives the
+ * response rate too.
  *
  * To run a new poll, change POLL_ID (everyone who saw the old one sees the new one once).
  */
@@ -23,14 +25,19 @@ export const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSceNe8T97Z
 
 const VISITS_KEY = 'eagd-visits';
 const pollKey = (id: string) => `eagd-poll-${id}`;
+const seenKey = (id: string) => `eagd-poll-${id}-shows`;
 const SHOW_DELAY_MS = 4000;
+const MAX_SHOWS = 3; // stop asking someone who has ignored it on this many page loads
 
 type GoatCounter = { count: (v: { path: string; title?: string; event?: boolean }) => void };
 
-function countEvent(name: string) {
+/** Send a GoatCounter event, waiting up to ~10 s for its async script to load. */
+function countEvent(name: string, tries = 20) {
   const gc = (window as unknown as { goatcounter?: GoatCounter }).goatcounter;
   if (gc && typeof gc.count === 'function') {
     gc.count({ path: `poll/${POLL_ID}/${name}`, title: QUESTION, event: true });
+  } else if (tries > 0) {
+    setTimeout(() => countEvent(name, tries - 1), 500);
   }
 }
 
@@ -51,18 +58,28 @@ function recordVisitDay(): number | null {
   }
 }
 
+const remember = (value: string) => { try { localStorage.setItem(pollKey(POLL_ID), value); } catch { /* ignore */ } };
+
 export default function VisitorPoll() {
   const [state, setState] = useState<'hidden' | 'asking' | 'thanks'>('hidden');
 
   useEffect(() => {
     const days = recordVisitDay();
     if (days === null || days < 2) return;
-    try { if (localStorage.getItem(pollKey(POLL_ID))) return; } catch { return; }
-    const t = setTimeout(() => { setState('asking'); countEvent('shown'); }, SHOW_DELAY_MS);
+    let shows = 0;
+    try {
+      if (localStorage.getItem(pollKey(POLL_ID))) return;
+      shows = Number(localStorage.getItem(seenKey(POLL_ID))) || 0;
+    } catch { return; }
+    if (shows >= MAX_SHOWS) { remember('ignored'); countEvent('ignored'); return; }
+    const t = setTimeout(() => {
+      setState('asking');
+      try { localStorage.setItem(seenKey(POLL_ID), String(shows + 1)); } catch { /* ignore */ }
+      if (shows === 0) countEvent('shown');
+    }, SHOW_DELAY_MS);
     return () => clearTimeout(t);
   }, []);
 
-  const remember = (value: string) => { try { localStorage.setItem(pollKey(POLL_ID), value); } catch { /* ignore */ } };
   const answer = (id: string) => { countEvent(id); remember('answered'); setState('thanks'); };
   const close = () => {
     if (state === 'asking') { countEvent('dismissed'); remember('dismissed'); }
