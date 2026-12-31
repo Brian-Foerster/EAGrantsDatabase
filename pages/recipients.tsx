@@ -485,7 +485,7 @@ export default function Recipients() {
         <Link href="/recipients" style={{ ...styles.navLink, ...styles.navLinkActive }}>Org Financials</Link>
         <Link href="/about" style={styles.navLink}>About</Link>
       </nav>
-      <h1 style={{ ...styles.title, fontSize: isPhonePortrait ? '30px' : isMobile ? '34px' : '48px' }}>
+      <h1 style={{ ...styles.title, fontSize: isPhonePortrait ? 'clamp(30px, 9.2vw, 36px)' : isMobile ? '34px' : '48px' }}>
         Org Financials
       </h1>
       <p style={{ ...styles.subtitle, fontSize: isMobile ? '16px' : '18px' }}>

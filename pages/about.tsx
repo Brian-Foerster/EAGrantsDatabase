@@ -157,7 +157,7 @@ export default function About({ stats }: { stats: AboutStats }) {
           </nav>
           <h1 style={{
             ...styles.title,
-            fontSize: isPhonePortrait ? '30px' : isMobile ? '34px' : '48px'
+            fontSize: isPhonePortrait ? 'clamp(30px, 9.2vw, 36px)' : isMobile ? '34px' : '48px'
           }}>About</h1>
           <p style={{
             ...styles.subtitle,

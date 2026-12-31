@@ -1565,7 +1565,7 @@ export default function Home() {
               About
             </Link>
           </nav>
-          <h1 style={{ ...styles.title, fontSize: isPhonePortrait ? '30px' : isMobile ? '34px' : '48px' }}>EA Grants Database</h1>
+          <h1 style={{ ...styles.title, fontSize: isPhonePortrait ? 'clamp(30px, 9.2vw, 36px)' : isMobile ? '34px' : '48px' }}>EA Grants Database</h1>
           <p style={{ ...styles.subtitle, fontSize: isMobile ? '16px' : '18px' }}>
             {`${metadata.totalGrants.toLocaleString()} grants totaling $${(metadata.totalAmount / 1e9).toFixed(1)} billion from ${metadata.grantmakers.length} EA-aligned grantmakers (2012–present)`}
           </p>
